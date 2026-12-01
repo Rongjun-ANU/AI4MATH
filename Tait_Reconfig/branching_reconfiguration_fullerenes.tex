@@ -1,0 +1,394 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\definecolor{primary}{RGB}{24,68,120}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tcol}{\mathcal{T}}
+\newcommand{\Kcls}{\mathcal{K}}
+\newcommand{\Rgr}{\mathcal{R}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Trunc}{\mathrm{Trunc}}
+\newcommand{\bmin}{\beta_{\min}}
+\newcommand{\bconn}{\beta_{\mathrm{conn}}}
+\newcommand{\adjprev}{\mathrm{adj}_{\mathrm{prev}}}
+
+\title{\textbf{Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes}}
+\author{Revised Manuscript (Complete Verified Edition)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kempe equivalence of Tait colorings ($3$-edge-colorings) on cubic graphs corresponds to reconfiguring colorings along vertex-disjoint alternating cycles (zero branching vertices, $n_3 = 0$). When the Kempe reconfiguration graph is disconnected, any reconfiguration sequence between two Tait colorings $c_1, c_2$ in different Kempe classes must contain a move with a nonempty set $V_3$ of branching vertices at which all three incident edges change color. We introduce the graded reconfiguration graph $\Rgr_k(G)$ permitting moves with $n_3 \le k$, together with the minimum inter-class branching number $\bmin(G)$ and the reconfiguration branching threshold $\bconn(G)$.
+
+We establish four main results. First, any transition support decomposes uniquely into Kempe cycles and a subdivision of a loopless, bridgeless, properly $3$-edge-colored cubic multigraph on $n_3$ vertices; full vertex truncation satisfies $\bconn(\Trunc(G)) = 3\bconn(G)$, producing an infinite family of $3$-connected plane cubic graphs ($\lambda_c = 3$) with $\bconn(G) = \frac{3}{14}|V(G)| = \Theta(|V(G)|)$. Second, we prove the Vigneron--$\Theta$ Parity Invariance Theorem: on every $2$-connected plane cubic graph, $\pi(c) := N_+(c) \bmod 4$ satisfies $N_+(c) \equiv |V(G)|/2 \pmod 2$ and is invariant under $S_3$ permutations, Kempe moves ($n_3 = 0$), and $\Theta$-moves ($n_3 = 2$), forcing $\bconn(G) \ge 4$ whenever both admissible parities occur. Third, we prove exact thresholds for two infinite nanotube fullerene families: the $5$-fold family $C_{10k}$ ($k \ge 5$) has two Kempe classes at the admissible parities $\{k \bmod 2, (k \bmod 2)+2\}$ with $\bmin = \bconn = 4$, while the $6$-fold family $C_{12k}$ ($k \ge 2$) oscillates between $\bconn = 0$ (odd $k \ge 3$) and $\bmin = \bconn = 4$ (even $k \ge 2$). Fourth, we give exact structural profiles for $C_{20}$ and $C_{28}(T_d)$ (the unique peak $\bmin = \bconn = 6$ among all $812$ fullerenes with $20 \le n \le 50$), and analyze $4$-edge-cut gluings of $3$-edge-connected factors, showing both why compatible self-gluings break the $3$-edge-cut product mechanism and how heterogeneous $\lambda_c = 4$ gluings can exhibit boundary-type incompatibility.
+\end{abstract}
+
+%==============================================================================
+\section{Introduction and Basic Definitions}
+\label{sec:intro}
+%==============================================================================
+
+Let $G = (V, E)$ be a finite, simple, $2$-connected plane cubic graph on $n = |V|$ vertices (so $n$ is even and $|E| = 3n/2$). A \emph{Tait coloring} of $G$ is a proper $3$-edge-coloring $c \colon E \to \{1, 2, 3\}$. Identifying $\{1, 2, 3\}$ with the nonzero elements of the Klein four-group $\mathbb{Z}_2^2 = \{0, 1, 2, 3\}$, a map $c \colon E \to \mathbb{Z}_2^2 \setminus \{0\}$ is a Tait coloring if and only if the three incident edge colors at every vertex sum to $0$ in $\mathbb{Z}_2^2$. Let $\Tcol(G)$ denote the set of all Tait colorings of $G$.
+
+For two Tait colorings $c_1, c_2 \in \Tcol(G)$, define their difference $\Delta(c_1, c_2) := c_1 + c_2 \colon E \to \mathbb{Z}_2^2$ and its \emph{transition support}
+\[
+H = \supp(c_1 + c_2) := \{ e \in E : c_1(e) \neq c_2(e) \}.
+\]
+Because $c_1$ and $c_2$ both satisfy the $\mathbb{Z}_2^2$-flow condition at every vertex, $\Delta(c_1, c_2)$ is a nowhere-zero $\mathbb{Z}_2^2$-flow on $H$, which forbids degree-$1$ vertices in $H$. Thus every vertex $v \in V$ has degree $0$, $2$, or $3$ in $H$, partitioning $V$ into $V_0(H) \sqcup V_2(H) \sqcup V_3(H)$.
+
+\begin{definition}[Branching complexity and graded reconfiguration]
+\label{def:branching}
+For $c_1, c_2 \in \Tcol(G)$, the \emph{branching count} is $n_3(c_1, c_2) := |V_3(\supp(c_1 + c_2))|$. For any even integer $k \ge 0$, the \emph{graded reconfiguration graph} $\Rgr_k(G)$ has vertex set $\Tcol(G)$ and edges joining $c_1, c_2$ whenever $n_3(c_1, c_2) \le k$.
+\begin{itemize}
+  \item At $k = 0$, $H$ is a vertex-disjoint union of bicolored (Kempe) alternating cycles; the connected components of $\Rgr_0(G)$ (modulo global color permutations $S_3$) form the set $\Kcls(G)$ of \emph{Kempe equivalence classes}.
+  \item For two classes $K_i, K_j \in \Kcls(G)$, their \emph{inter-class branching distance} is
+  \[
+  b(K_i, K_j) := \min \{ n_3(c_1, \sigma \circ c_2) : c_1 \in K_i,\; c_2 \in K_j,\; \sigma \in S_3 \}.
+  \]
+  \item When $|\Kcls(G)| \le 1$, set $\bmin(G) = \bconn(G) = 0$. When $|\Kcls(G)| \ge 2$, define the \emph{minimum inter-class branching number} $\bmin(G) := \min_{i \neq j} b(K_i, K_j)$ and the \emph{reconfiguration branching threshold}
+  \[
+  \bconn(G) := \min \{ k \ge 0 : \Rgr_k(G) \text{ is connected} \},
+  \]
+  which equals the minimax spanning tree weight of the complete weighted graph on $\Kcls(G)$ with edge weights $b(K_i, K_j)$.
+\end{itemize}
+\end{definition}
+
+%==============================================================================
+\section{Branching Skeletons, Triangle Insertion, and Linear Growth at $\lambda_c = 3$}
+\label{sec:truncation}
+%==============================================================================
+
+\begin{lemma}[Branching skeleton decomposition]
+\label{lem:skeleton}
+For any $c_1, c_2 \in \Tcol(G)$, the support $H = \supp(c_1 + c_2)$ decomposes uniquely into a vertex-disjoint union of Kempe cycles ($2$-regular components) together with a subdivision of a loopless, bridgeless, properly $3$-edge-colored cubic multigraph $M$ on $n_3 = |V_3(H)|$ vertices. In particular, $n_3$ is always even, and $n_3 = 2$ occurs if and only if the branching component is a $\Theta$-subdivision.
+\end{lemma}
+
+\begin{proof}
+Every vertex of $H$ has degree $2$ or $3$, so $2|E(H)| = 2|V_2(H)| + 3|V_3(H)|$ forces $n_3 = |V_3(H)|$ to be even. Each $2$-regular component is an alternating bicolored cycle. Suppressing all degree-$2$ vertices in the remaining components yields a cubic multigraph $M$ on $V_3(H)$ whose edges inherit constant nonzero $\Delta$-labels in $\{1,2,3\}$. At every $v \in V_3(H)$, all three incident edges change color, so $c_1 \mapsto c_2$ acts as a $3$-cycle on $\{1,2,3\}$; hence the three incident $\Delta$-labels at $v$ are pairwise distinct, giving a proper $3$-edge-coloring of $M$. A loop would repeat a color at its endpoint, and a bridge would violate $\mathbb{Z}_2^2$-flow conservation across a $1$-edge cut. Thus $M$ is loopless and bridgeless. For $n_3 = 2$, the unique loopless bridgeless cubic multigraph is the $\Theta$-graph (two vertices joined by three parallel edges).
+\end{proof}
+
+\begin{theorem}[Triangle-insertion and truncation scaling]
+\label{thm:truncation}
+Let $G_v$ be obtained from a $2$-connected plane cubic graph $G$ by replacing a single vertex $v$ with a triangle $T_v = \{t_1, t_2, t_3\}$ attached to the three neighbors of $v$. Every Tait coloring $c \in \Tcol(G)$ lifts uniquely to a Tait coloring $\tilde{c} \in \Tcol(G_v)$, and for all $c_1, c_2 \in \Tcol(G)$,
+\[
+n_3(\tilde{c}_1, \tilde{c}_2) = n_3(c_1, c_2) + 2 \cdot \mathbf{1}\bigl[v \in V_3(\supp(c_1 + c_2))\bigr].
+\]
+Consequently, full truncation $\Trunc(G)$ (inserting a triangle at every vertex, $|V(\Trunc(G))| = 3|V(G)|$) satisfies $n_3(\tilde{c}_1, \tilde{c}_2) = 3 n_3(c_1, c_2)$ for all pairs, induces a canonical bijection $\Kcls(\Trunc(G)) \cong \Kcls(G)$, and yields
+\[
+\bmin(\Trunc(G)) = 3\bmin(G), \qquad \bconn(\Trunc(G)) = 3\bconn(G).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $e_1, e_2, e_3$ be the three edges incident to $v$ in $G$, attached to $t_1, t_2, t_3$ in $G_v$. In any Tait coloring of $G_v$, the three cut edges $\{e_1, e_2, e_3\}$ must carry three distinct colors by $\mathbb{Z}_2^2$-flow conservation, and each triangle edge $t_i t_j$ opposite $e_k$ is uniquely forced to receive color $c(e_k)$. Comparing two lifts $\tilde{c}_1, \tilde{c}_2$ locally on $T_v$:
+\begin{enumerate}
+  \item If $v \in V_0(H)$, no cut edge changes color, so no edge of $T_v$ changes ($0$ branching vertices in $T_v$).
+  \item If $v \in V_2(H)$, exactly two cut edges (say $e_1, e_2$) change color, so exactly two edges of $T_v$ ($t_2 t_3$ and $t_1 t_3$) change color; the degrees in $\supp(\tilde{c}_1 + \tilde{c}_2)$ of $t_1, t_2, t_3$ are $(2, 2, 2)$ ($0$ branching vertices in $T_v$).
+  \item If $v \in V_3(H)$, all three cut edges change color, so all three edges of $T_v$ change color, making all three vertices $t_1, t_2, t_3$ branching vertices (replacing $1$ branching vertex by $3$, a net increase of $+2$).
+\end{enumerate}
+Applying this local rule at every vertex of $G$ multiplies $n_3$ by exactly $3$ on all pairs (including relative $S_3$ permutations), establishing the exact scaling of $\Kcls$, $\bmin$, and $\bconn$.
+\end{proof}
+
+\begin{corollary}[Linear growth at cyclic edge-connectivity $\lambda_c = 3$]
+\label{cor:linear-growth}
+Let $G_0 = C_{28}(T_d)$ ($|V(G_0)| = 28$, $\bmin(G_0) = \bconn(G_0) = 6$ by Proposition~\ref{prop:c28}) and $G_r := \Trunc^r(G_0)$ for $r \ge 0$. Then $\{G_r\}_{r \ge 0}$ is an infinite family of $3$-connected plane cubic graphs (with $\lambda_c(G_r) = 3$ for $r \ge 1$) satisfying $|V(G_r)| = 28 \cdot 3^r$ and
+\[
+\bmin(G_r) = \bconn(G_r) = 6 \cdot 3^r = \frac{3}{14}|V(G_r)| = \Theta(|V(G_r)|).
+\]
+\end{corollary}
+
+%==============================================================================
+\section{The Vigneron--$\Theta$ Parity Invariance Theorem}
+\label{sec:parity}
+%==============================================================================
+
+For a $2$-connected plane cubic graph $G$ equipped with a fixed spherical embedding and a Tait coloring $c \in \Tcol(G)$, define the \emph{Vigneron vertex sign}~\cite{Vigneron1946} $\varepsilon_c(v) = +1$ if the colors $(1,2,3)$ appear in counter-clockwise (CCW) cyclic order around $v$, and $\varepsilon_c(v) = -1$ if they appear in clockwise (CW) order. Set $N_+(c) := |\{v \in V(G) : \varepsilon_c(v) = +1\}|$, $N_-(c) := n - N_+(c)$, and define the \emph{Vigneron parity}
+\[
+\pi(c) := N_+(c) \bmod 4 \in \{0, 1, 2, 3\}.
+\]
+
+\begin{theorem}[Vigneron--$\Theta$ Parity Invariance]
+\label{thm:parity}
+Let $G$ be a $2$-connected plane cubic graph on $n$ vertices.
+\begin{enumerate}
+  \item For every $c \in \Tcol(G)$, $N_+(c) - N_-(c) \equiv 0 \pmod 4$, or equivalently $N_+(c) \equiv n/2 \pmod 2$. In particular, $\pi(\sigma \circ c) = \pi(c)$ for every $\sigma \in S_3$, and only two residues modulo $4$ are admissible: $\{0, 2\}$ when $n \equiv 0 \pmod 4$ and $\{1, 3\}$ when $n \equiv 2 \pmod 4$.
+  \item If $c_1, c_2 \in \Tcol(G)$ satisfy $n_3(c_1, c_2) \le 2$ (in particular, across any Kempe move or $\Theta$-move), then $\pi(c_1) = \pi(c_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first record the elementary sign identity along an oriented $(1,2)$-alternating path or cycle $P$ of even order $|V(P)| = 2m$: as one traverses $P$, alternating edges of colors $1$ and $2$ alternate which side of $P$ carries the hanging color-$3$ edge whenever $\varepsilon_c$ stays constant, and keep the same side whenever $\varepsilon_c$ flips. If $a$ color-$3$ hanging edges leave $P$ to its left, pairing consecutive vertices along $P$ yields
+\begin{equation}
+\label{eq:path-congruence}
+\sum_{v \in P} \varepsilon_c(v) \equiv 2a \pmod 4.
+\end{equation}
+
+\emph{Proof of (1).} Partition $V(G)$ into $(1,2)$-alternating cycles $C_1, \dots, C_r$, each oriented CCW around its interior open disk $D_i$. For each $C_i$, every vertex on $C_i$ already uses both its color-$1$ and color-$2$ incident edges along $C_i$, so no color-$1$ edge enters $D_i$ from $C_i$. Consequently, the color-$1$ edges inside $D_i$ form a perfect matching on the strictly interior vertex set $V(G) \cap D_i$, forcing $|V(G) \cap D_i|$ to be even. Turning to color $3$, each interior vertex in $V(G) \cap D_i$ has degree $1$ in color $3$, while each color-$3$ chord across $D_i$ between two vertices of $C_i$ contributes $2$ to the number $a_i$ of color-$3$ half-edges hanging into $D_i$ from $C_i$; hence counting color-$3$ incidences yields $a_i \equiv |V(G) \cap D_i| \equiv 0 \pmod 2$. By~\eqref{eq:path-congruence}, $\sum_{v \in C_i} \varepsilon_c(v) \equiv 2a_i \equiv 0 \pmod 4$. Summing over $i = 1, \dots, r$ gives $N_+(c) - N_-(c) \equiv 0 \pmod 4$, i.e., $2N_+(c) \equiv n \pmod 4$ and $N_+(c) \equiv n/2 \pmod 2$. Even permutations $\sigma \in S_3$ preserve every $\varepsilon_c(v)$, while odd permutations negate every $\varepsilon_c(v)$, yielding $N_+(\sigma \circ c) = N_-(c) \equiv N_+(c) \pmod 4$.
+
+\emph{Proof of (2).} By Lemma~\ref{lem:skeleton}, $H = \supp(c_1 + c_2)$ decomposes into Kempe cycles plus either the empty graph ($n_3 = 0$) or a single $\Theta$-subdivision ($n_3 = 2$). Swapping a single Kempe cycle $C$ negates $\varepsilon_{c_1}$ on $V(C)$ and preserves it elsewhere, so $N_+(c_2) - N_+(c_1) = -\sum_{v \in C} \varepsilon_{c_1}(v) \equiv 0 \pmod 4$ by the argument of part~(1).
+
+Now suppose $H$ is a single $\Theta$-subdivision with $V_3(H) = \{u, v\}$ joined by three internally vertex-disjoint paths $P_1, P_2, P_3$ of constant $\Delta$-labels $1, 2, 3$, respectively. At $u$ and $v$, $c_1 \mapsto c_2$ is a $3$-cycle (even permutation), preserving $\varepsilon$. On each interior vertex set $I_j := V(P_j) \setminus \{u, v\}$, $c_1 \mapsto c_2$ swaps $\{1,2,3\} \setminus \{j\}$ (an odd permutation), negating $\varepsilon$. Thus
+\[
+N_+(c_2) - N_+(c_1) = -\sum_{j=1}^3 \sum_{w \in I_j} \varepsilon_{c_1}(w).
+\]
+By planarity, $P_1 \cup P_2 \cup P_3$ divides the sphere $S^2$ into three open disks $R_{12}, R_{23}, R_{31}$. Orient each $P_j$ from $u$ to $v$, and let $a_j, b_j$ be the numbers of color-$j$ hanging edges leaving $I_j$ into the two adjacent regions (say $a_1$ into $R_{12}$ and $b_1$ into $R_{31}$). On the boundary $\partial R_{12} = P_1 \cup P_2$, vertices of $I_1$ send only color-$1$ hanging edges into $R_{12}$, vertices of $I_2$ send only color-$2$ hanging edges into $R_{12}$, and $u, v$ send no edges into $R_{12}$ at all. In particular, no color-$3$ edge hangs into $R_{12}$ from its boundary. Thus the color-$3$ edges in $R_{12}$ match all strictly interior vertices $V(G) \cap R_{12}$ in pairs, so $|V(G) \cap R_{12}|$ is even. Counting color-$1$ incidences in $R_{12}$ (noting that any color-$1$ chord between two vertices of $I_1$ contributes $2$ to $a_1$) gives $a_1 \equiv |V(G) \cap R_{12}| \equiv 0 \pmod 2$; symmetrically, counting color-$2$ incidences in $R_{12}$ gives $b_2 \equiv 0 \pmod 2$. Applying the same argument to $R_{23}$ and $R_{31}$ shows that all six counts $a_j, b_j$ ($j \in \{1,2,3\}$) are even. Hence $|I_j| = a_j + b_j$ is even (forcing all three branch lengths $\ell_j = |I_j| + 1$ to be odd), and~\eqref{eq:path-congruence} gives $\sum_{w \in I_j} \varepsilon_{c_1}(w) \equiv 2a_j \equiv 0 \pmod 4$ for each $j$. Therefore $\pi(c_2) = \pi(c_1)$.
+\end{proof}
+
+\begin{corollary}[Dual-parity obstruction]
+\label{cor:dual-parity}
+If a $2$-connected plane cubic graph $G$ admits Tait colorings of both admissible Vigneron parities, then $\bconn(G) \ge 4$.
+\end{corollary}
+
+%==============================================================================
+\section{Geometric and Structural Obstructions in $C_{20}$ and $C_{28}(T_d)$}
+\label{sec:c20-c28}
+%==============================================================================
+
+\begin{theorem}[$C_{20}$ Inscribed-Tetrahedron Theorem]
+\label{thm:c20}
+Let $C_{20}$ be the dodecahedron graph ($n = 20$, $|\mathrm{Aut}(C_{20})| = 120$).
+\begin{enumerate}
+  \item Every $c \in \Tcol(C_{20})$ satisfies $\{N_+(c), N_-(c)\} = \{4, 16\}$ and $\pi(c) = 0$. Mapping $c$ to its $4$-element minority-sign vertex set $T(c) \subset V(C_{20})$ induces a canonical bijection between $\Tcol(C_{20})/S_3$ (consisting of $10$ singleton Kempe classes) and the $10$ inscribed regular tetrahedra of $C_{20}$ (vertex $4$-sets of pairwise graph distance $3$).
+  \item Under the rotational icosahedral group $A_5 \subset I_h = \mathrm{Aut}(C_{20})$, these $10$ tetrahedra split into two $5$-element orbits $\mathcal{O}_L, \mathcal{O}_R$, each partitioning $V(C_{20})$ into five disjoint tetrahedra.
+  \item For any two distinct classes $c_i, c_j \in \Tcol(C_{20})/S_3$, the inter-class branching distance and minimum number of changed edges attaining it are
+  \[
+  b(c_i, c_j) =
+  \begin{cases}
+  2 \text{ (min.\ $15$ edges)}, & \text{same } A_5\text{-orbit } (\mathcal{O}_L \text{ or } \mathcal{O}_R), \\
+  4 \text{ (min.\ $12$ edges)}, & \text{opposite } A_5\text{-orbits, } |T_i \cap T_j| = 1, \\
+  4 \text{ (min.\ $18$ edges)}, & \text{opposite } A_5\text{-orbits, antipodal } (T_j = -T_i).
+  \end{cases}
+  \]
+  Consequently, $\Rgr_2(C_{20})/S_3 \cong K_5 \sqcup K_5$, and $\bmin(C_{20}) = 2 < \bconn(C_{20}) = 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts~(1) and~(2) follow from direct enumeration of the $10$ colorings in $\Tcol(C_{20})/S_3$, the $10$ distance-$3$ inscribed tetrahedra, and the $60$ orientation-preserving automorphisms of $C_{20}$ in \texttt{verify\_all.py} (with coloring count, class count, and branching thresholds independently cross-checked by \texttt{fullerene\_beta\_census.cpp}; cf.\ Khovanov--Robert~\cite{KR2020}). For part~(3), the $\binom{10}{2} = 45$ unordered pairs split under $I_h$ into three orbits: $20$ same-orbit pairs ($|T_i \cap T_j| = 0$), $20$ non-antipodal opposite-orbit pairs ($|T_i \cap T_j| = 1$), and $5$ antipodal opposite-orbit pairs ($T_j = -T_i$, $|T_i \cap T_j| = 0$).
+
+We first rule out same-majority $\Theta$-bridges analytically. If $N_+(c_1) = N_+(c_2) = 16$ and $n_3 = 2$, then $c_1 \mapsto c_2$ preserves $\varepsilon$ on $V_0(H) \cup V_3(H)$ and negates $\varepsilon$ on $V_2(H)$, forcing $V_2(H) = T(c_1) \triangle T(c_2)$ and hence $|V_2(H)| \le 8$. By the proof of Theorem~\ref{thm:parity}(2), all three branch lengths $\ell_1, \ell_2, \ell_3$ of a planar $\Theta$-move are odd. Since $C_{20}$ has girth $5$ and no $6$-cycles, every pair of branches forms an even cycle of length $\ell_i + \ell_j \ge 8$, giving $\ell_1 + \ell_2 + \ell_3 \ge 12$; parity forces $\ell_1 + \ell_2 + \ell_3 \ge 13$, so $|V_2(H)| = \sum_{j=1}^3 (\ell_j - 1) \ge 10 > 8$, a contradiction.
+
+Exhaustive enumeration over all $45 \times 6 = 270$ relative colorings confirms that opposite-majority $\Theta$-bridges ($15$ changed edges, branch lengths $5,5,5$, $|V_2(H)| = 12$) occur exclusively among the $20$ same-orbit pairs, yielding $\Rgr_2(C_{20})/S_3 \cong K_5 \sqcup K_5$. All $25$ opposite-orbit pairs have minimum branching count $n_3 = 4$: the $20$ non-antipodal pairs ($|T_i \cap T_j| = 1$) attain $n_3 = 4$ with $12$ changed edges, whereas for the $5$ antipodal pairs ($T_j = -T_i$, so $T_i \cap T_j = \emptyset$), the sign partition forces $n_2 = |V_2(H)| \in \{8, 12\}$ and therefore $|E(H)| = (3n_3 + 2n_2)/2 = n_2 + 6 \in \{14, 18\}$ at $n_3 = 4$, immediately ruling out $12$ edges; the exact minimum is $18$ changed edges, attained by six paths of length $3$. Thus $\bmin(C_{20}) = 2 < \bconn(C_{20}) = 4$.
+\end{proof}
+
+\begin{proposition}[Rigidity profile of $C_{28}(T_d)$]
+\label{prop:c28}
+The tetrahedral fullerene $C_{28}(T_d)$ ($|\mathrm{Aut}| = 24$, consisting of four tetrahedral triples of pentagons and four isolated hexagons) has $|\Tcol(C_{28}(T_d))|/6 = 30$ Tait colorings modulo $S_3$, partitioning into two Kempe equivalence classes $K_0, K_1$:
+\begin{itemize}
+  \item $|K_0| = 10$ (Vigneron parity $\pi = 0$): the single-swap Kempe graph on $K_0$ has degree sequence $(9, 3, 3, 3, 3, 3, 3, 3, 3, 3)$ and is isomorphic to $K_1 \vee 3K_3$ (three copies of $K_4$ sharing a single central vertex). The central vertex is the unique $T_d$-invariant Tait coloring (Kempe cycle spectrum $[8^6, 12^3]$), and removing it leaves three disjoint triangles among the $9$ remaining colorings (each with spectrum $[8^2, 12, 28^2]$).
+  \item $|K_1| = 20$ (Vigneron parity $\pi = 2$): $8$ colorings have Kempe cycle spectrum $[8^3, 20^3]$ and $12$ have $[8^2, 14^2, 20^2]$.
+  \item \emph{Zero $2$-colored hexagons}: none of the $30$ colorings contains a $2$-colored hexagonal face (every Kempe cycle has length $\ge 8$).
+  \item \emph{Exact cross-class $n_3$ distribution}: across all $20 \times 10 \times 6 = 1{,}200$ ordered cross-class pairs $(c_1, \sigma \circ c_2)$ ($c_1 \in K_1$, $c_2 \in K_0$, $\sigma \in S_3$), the counts are $n_3 = 6$: $120$; $n_3 = 8$: $432$; $n_3 = 10$: $400$; $n_3 = 12$: $224$; $n_3 = 14$: $24$; and $0$ pairs with $n_3 \le 4$. Hence $\bmin(C_{28}(T_d)) = \bconn(C_{28}(T_d)) = 6$, attained at $23$ changed edges.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+Verified in \texttt{verify\_all.py} (which checks Euler characteristic $V - E + F = 28 - 42 + 16 = 2$, exact single-cycle Kempe adjacency, all four Kempe cycle spectra, the $24$ automorphisms of $C_{28}(T_d)$ confirming uniqueness of the $T_d$-invariant center, and the full $1{,}200$-pair $n_3$ histogram), with coloring count, class sizes, Vigneron parities, $\bmin = \bconn = 6$, and the $23$-edge minimum independently cross-checked by \texttt{fullerene\_beta\_census.cpp}.
+\end{proof}
+
+%==============================================================================
+\section{Exact Branching Thresholds for Two Infinite Nanotube Families}
+\label{sec:nanotubes}
+%==============================================================================
+
+In stark contrast to the linear divergence $\bconn = \Theta(n)$ at $\lambda_c = 3$, we determine exact thresholds for two infinite families of cyclically $5$-edge-connected nanotube fullerenes and prove that $\bconn \le 4$ throughout both families.
+
+\subsection{The $5$-fold $(5,0)$ Nanotube Family $C_{10k}$}
+
+\begin{theorem}[Infinite $5$-fold $(5,0)$ nanotube family $C_{10k}$]
+\label{thm:nanotube5}
+Let $C_{10k}$ ($k \ge 2$) be the $5$-fold $(5,0)$ zigzag nanotube fullerene consisting of $k - 2$ zigzag hexagonal belts capped at both ends by $6$-pentagon $C_{20}$ bowls.
+\begin{enumerate}
+  \item For $k = 2, 3, 4$: $\bconn(C_{20}) = 4$; $\bconn(C_{30}) = 0$ ($|\Tcol|/6 = 40$, $|\Kcls| = 1$, $\pi = 3$); and $\bmin(C_{40}) = \bconn(C_{40}) = 4$ ($|\Tcol|/6 = 200$, $|\Kcls| = 6$, with one class of size $160$ at $\pi = 2$ and five classes of size $8$ at $\pi = 0$).
+  \item For every integer $k \ge 5$, $C_{10k}$ has \emph{exactly two} Kempe equivalence classes, one for each admissible Vigneron parity $\pi \in \{k \bmod 2,\; (k \bmod 2) + 2\}$ (i.e., $\{0, 2\}$ for even $k$ and $\{1, 3\}$ for odd $k$), and satisfies $\bmin(C_{10k}) = \bconn(C_{10k}) = 4$.
+\end{enumerate}
+In particular, $\bconn(C_{10k}) \le 4$ for all $k \ge 2$.
+\end{theorem}
+
+\begin{proof}
+Part~(1) and the base case $k = 5$ ($C_{50}$: $|\Tcol(C_{50})|/6 = 1{,}040$, $|\Kcls(C_{50})| = 2$, with $720$ colorings at $\pi = 1$ and $320$ at $\pi = 3$, matching $N_+ \equiv 50/2 = 25 \equiv 1 \pmod 2$, and $\bmin = \bconn = 4$) are verified directly by exhaustive enumeration in \texttt{verify\_all.py} and \texttt{fullerene\_beta\_census.cpp}.
+
+For $k \ge 6$, let $\mathrm{Cap}_L$ ($L \ge 1$) denote the north cap consisting of the north pentagon bowl plus $L - 1$ zigzag hexagonal belts (so $\mathrm{Cap}_L$ has $2L + 1$ five-vertex rings, $5(2L+1)$ internal vertices, and $5$ open boundary edges $E_{2L}$). By $\mathbb{Z}_2^2$-flow conservation across a $5$-edge cut, every admissible boundary color vector $v \in \{1,2,3\}^5$ has odd multiplicities $(3, 1, 1)$ up to $S_3$; there are $60$ admissible vectors forming two $D_5 \times S_3$-orbits represented by $(1,1,1,2,3)$ and $(1,1,2,1,3)$. Let $Z_1(u, v)$ denote a single zigzag belt ($10$ vertices) with top boundary $u$ and bottom boundary $v$, and let $Z_2(u, v)$ denote two consecutive zigzag belts ($20$ vertices) with top boundary $u$ and bottom boundary $v$. For a fixed bottom boundary $v$, let $\adjprev(v) := \{ w : Z_1(w, v) \text{ admits a filling} \}$.
+
+The proof uses four finite local lemmas, each verified exhaustively in \texttt{verify\_all.py}:
+\begin{itemize}
+  \item \textbf{Lemma A (Single-belt uniqueness).} Across all $60^2 = 3{,}600$ admissible pairs $(u, v)$, $Z_1(u, v)$ admits at most one valid Tait filling ($300$ pairs admit a unique filling; $3{,}300$ admit none).
+  \item \textbf{Lemma B (Base caps $\mathrm{Cap}_3$ and $\mathrm{Cap}_4$).} For each $v \in \{(1,1,1,2,3), (1,1,2,1,3)\}$ and each $L \in \{3, 4\}$, $\mathrm{Cap}_L$ with fixed boundary $v$ admits two internal Vigneron parities ($N_+^{\mathrm{cap}} \bmod 4$, differing by $2$) and partitions under internal Kempe moves (cycles disjoint from $E_{2L}$) into \emph{exactly two} internal Kempe classes, one per parity:
+  \begin{itemize}
+    \item $\mathrm{Cap}_3$ ($35$ vertices): $(1,1,1,2,3)$ has $40$ fillings $[32(\pi_{\mathrm{cap}}=2),\, 8(\pi_{\mathrm{cap}}=0)]$; $(1,1,2,1,3)$ has $64$ fillings $[40(\pi_{\mathrm{cap}}=1),\, 24(\pi_{\mathrm{cap}}=3)]$.
+    \item $\mathrm{Cap}_4$ ($45$ vertices): $(1,1,1,2,3)$ has $208$ fillings $[144(\pi_{\mathrm{cap}}=1),\, 64(\pi_{\mathrm{cap}}=3)]$; $(1,1,2,1,3)$ has $336$ fillings $[192(\pi_{\mathrm{cap}}=0),\, 144(\pi_{\mathrm{cap}}=2)]$.
+  \end{itemize}
+  Moreover, on $\mathrm{Cap}_3$ with boundary $(1,1,1,2,3)$, among the $8 \times 32 = 256$ cross-parity pairs, exactly $4$ attain $n_3 = 4$ with $18$ changed edges (disjoint from $E_6$); suppressing degree-$2$ vertices in their support yields the $4$-vertex cubic multigraph with two pairs of parallel edges (edge-multiplicity multiset $\{1,1,2,2\}$). The shortest actual $K_4$-subdivision bridge on this cap has $20$ changed edges ($4$ such pairs).
+  \item \textbf{Lemma C ($Z_2$-flip graph connectivity).} For each $v \in \{(1,1,1,2,3), (1,1,2,1,3)\}$, define the $Z_2$-flip graph on $\adjprev(v)$ by joining $w, w' \in \adjprev(v)$ whenever there exists an admissible top vector $u$ such that $Z_2(u, v)$ admits two fillings with middle-cut vectors $w$ and $w'$ connected by internal Kempe moves (disjoint from both boundaries of $Z_2$). This graph is connected for both orbits: $|\adjprev((1,1,1,2,3))| = 4$ (one component of size $4$) and $|\adjprev((1,1,2,1,3))| = 6$ (one component of size $6$).
+  \item \textbf{Lemma D (South-pentagon reduction).} Exactly $30$ of the $60$ admissible $5$-vectors admit a valid filling of the $5$-vertex south pentagon, and each such filling is unique. Restricting to the $10$ admissible south-pentagon vectors with majority color $1$ (represented by $v^* = (1,1,1,2,3)$), join two such south vectors if there exists a top boundary $u$ and an internal Kempe move inside the $2$-belt south cap ($25$ vertices), preserving that $u$, between fillings inducing the two vectors. The resulting graph on the $10$ south states is connected.
+\end{itemize}
+
+\emph{Step 1 (Cap induction for all $L \ge 3$).} First observe that for any fixed $L \ge 3$ and admissible boundary vector $u$, gluing any filling $c_{\mathrm{cap}}$ of $\mathrm{Cap}_L$ with boundary $u$ to a fixed compatible exterior Tait coloring $c_{\mathrm{ext}}$ yields a closed $2$-connected plane cubic graph on $n$ vertices. By Theorem~\ref{thm:parity}(1), $N_+^{\mathrm{cap}}(c_{\mathrm{cap}}) + N_+^{\mathrm{ext}}(c_{\mathrm{ext}}) \equiv n/2 \pmod 2$, so $N_+^{\mathrm{cap}}(c_{\mathrm{cap}}) \bmod 2$ is uniquely determined by $(L, u)$ and independent of the interior filling. Hence at most two residues modulo $4$ (differing by $2$) can occur for boundary $u$; whenever two distinct residues modulo $4$ are realized, they exhaust all admissible internal parities for $u$.
+
+We now prove by induction on $L \ge 3$ the statement $P(L)$: for every admissible boundary vector $v$, $\mathrm{Cap}_L$ with boundary $v$ realizes both admissible internal parities and partitions under internal Kempe moves into \emph{exactly two} internal Kempe classes, one per parity. The base cases $L = 3, 4$ hold by Lemma~B and $D_5 \times S_3$ symmetry. For the inductive step $L \to L + 1$ ($L \ge 4$), fix a boundary $v_{L+1}$ and two fillings $c_1, c_2$ of $\mathrm{Cap}_{L+1}$ having the same internal parity $\pi_{\mathrm{cap}}$. Let $w_1, w_2 \in \adjprev(v_{L+1})$ be their layer-$L$ cut vectors.
+\begin{enumerate}
+  \item If $w_1 = w_2$, then by Lemma~A the bottom belt $Z_1(w_1, v_{L+1})$ has identical fillings in $c_1$ and $c_2$, so $c_1|_{\mathrm{Cap}_L}$ and $c_2|_{\mathrm{Cap}_L}$ have the same boundary $w_1$ and the same internal parity; by $P(L)$, they are connected by internal Kempe moves inside $\mathrm{Cap}_L$.
+  \item For any edge $(w, w')$ of the $Z_2$-flip graph on $\adjprev(v_{L+1})$ witnessed by a top vector $u$ and internal Kempe moves in $Z_2(u, v_{L+1})$, since $L - 1 \ge 3$, $P(L-1)$ (together with the fixed-boundary parity exhaustion above) provides a filling of $\mathrm{Cap}_{L-1}$ with boundary $u$ whose internal parity matches $\pi_{\mathrm{cap}}$ after gluing to the $Z_2(u, v_{L+1})$ witness (with middle layer $w$), producing a coloring $c^*$ of $\mathrm{Cap}_{L+1}$ at parity $\pi_{\mathrm{cap}}$. By part~(1), any filling of parity $\pi_{\mathrm{cap}}$ with middle layer $w$ can be aligned to $c^*$ inside $\mathrm{Cap}_L$, after which the internal Kempe moves of $Z_2(u, v_{L+1})$ transform $w$ to $w'$ while preserving both $v_{L+1}$ and $\pi_{\mathrm{cap}}$.
+\end{enumerate}
+By Lemma~C, the $Z_2$-flip graph on $\adjprev(v_{L+1})$ is connected, so all fillings of $\mathrm{Cap}_{L+1}$ with boundary $v_{L+1}$ and parity $\pi_{\mathrm{cap}}$ form a single internal Kempe class. Moreover, choosing any $w \in \adjprev(v_{L+1})$ and gluing both parity classes of $\mathrm{Cap}_L$ with boundary $w$ to the unique belt $Z_1(w, v_{L+1})$ realizes both admissible internal parities on $\mathrm{Cap}_{L+1}$. This completes the induction for $P(L)$.
+
+\emph{Step 2 (Global Kempe classes of $C_{10k}$ for $k \ge 6$).} Let $c_1, c_2 \in \Tcol(C_{10k})$ have the same global Vigneron parity $\pi$. Applying a global $S_3$ permutation (a composition of Kempe moves preserving $\pi$ by Theorem~\ref{thm:parity}), we may assume the south-pentagon boundary vectors $v_1, v_2$ of $c_1, c_2$ both have majority color $1$. By Lemma~D, $v_1$ and $v_2$ lie in the $10$-element connected component containing $v^* = (1,1,1,2,3)$. Along each edge $(w_a, w_b)$ of this component witnessed by an internal Kempe move inside the $2$-belt south cap with top boundary $u$, since $k - 3 \ge 3$, $P(k-3)$ provides a filling of the north cap $\mathrm{Cap}_{k-3}$ with boundary $u$ matching global parity $\pi$. Using $P(k-1)$ on the north cap above the south pentagon aligns the coloring to this witness, and the internal Kempe move in the $2$-belt south cap transforms $w_a$ to $w_b$. Repeating along a path to $v^*$ (whose south-pentagon filling is unique by Lemma~D) and applying $P(k-1)$ once more connects $c_1$ to $c_2$ by Kempe moves. Thus $|\Kcls(C_{10k})| = 2$, with one class at each admissible parity $\pi \in \{k \bmod 2, (k \bmod 2)+2\}$.
+
+\emph{Step 3 (Exact threshold $\bmin = \bconn = 4$).} Corollary~\ref{cor:dual-parity} forces $\bmin(C_{10k}) = \bconn(C_{10k}) \ge 4$. Conversely, the period-$2$ sequence $(1,1,1,2,3) \to (1,1,1,3,2) \to (1,1,1,2,3)$ extends along the tube to the south pentagon, so $C_{10k}$ admits a global coloring whose $E_6$ cut vector is $(1,1,1,2,3)$. Applying the $18$-edge internal $n_3 = 4$ transition of Lemma~B inside $\mathrm{Cap}_3$ while keeping all edges below $E_6$ fixed yields a cross-class move with $n_3 = 4$. Therefore $\bmin(C_{10k}) = \bconn(C_{10k}) = 4$.
+\end{proof}
+
+\subsection{The $6$-fold $(6,0)$ Nanotube Family $C_{12k}$}
+
+\begin{theorem}[Infinite $6$-fold $(6,0)$ nanotube family $C_{12k}$]
+\label{thm:nanotube6}
+Let $C_{12k}$ ($k \ge 2$) be the $6$-fold $(6,0)$ zigzag nanotube fullerene capped at both ends by polar hexagons surrounded by six pentagons.
+\begin{enumerate}
+  \item For every odd $k \ge 3$, $|\Kcls(C_{12k})| = 1$ (with unique parity $\pi = 2$) and $\bmin(C_{12k}) = \bconn(C_{12k}) = 0$.
+  \item For every even $k \ge 2$, $|\Kcls(C_{12k})| = 2$ (one class at each parity $\pi \in \{0, 2\}$) and $\bmin(C_{12k}) = \bconn(C_{12k}) = 4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The base cases $k = 2, 3, 4$ are verified directly by exhaustive enumeration in \texttt{verify\_all.py} and \texttt{fullerene\_beta\_census.cpp}: $C_{24}$ has $|\Tcol|/6 = 20$ with classes $[16(\pi=2), 4(\pi=0)]$ and $\bconn = 4$; $C_{36}$ has $|\Tcol|/6 = 152$ with a single class at $\pi = 2$ and $\bconn = 0$; $C_{48}$ has $|\Tcol|/6 = 1{,}056$ with classes $[992(\pi=0), 64(\pi=2)]$ and $\bconn = 4$.
+
+\emph{Step 1 (Sector conservation and parity of $(6,0,0) \cup (4,2,0)$).} Across any $6$-edge vertical cut $E_{2r}$ of $C_{12k}$, $\mathbb{Z}_2^2$-flow conservation requires all three color multiplicities to be even, yielding $183$ admissible $6$-vectors partitioned into three color-multiplicity sectors: $(6,0,0)$ ($3$ vectors), $(4,2,0)$ ($90$ vectors), and $(2,2,2)$ ($90$ vectors). Exhaustive verification of the single $6$-fold zigzag belt $Z_1^{(6)}$ in \texttt{verify\_all.py} shows strict sector conservation: every admissible transition $(u, v)$ satisfies $\mathrm{sector}(u) = \mathrm{sector}(v)$, with $2$ fillings for each of the $3$ pairs in $(6,0,0)$, a unique filling for each of the $180$ pairs in $(4,2,0)$, and a unique filling for each of the $804$ pairs in $(2,2,2)$. Thus $\Tcol(C_{12k})$ partitions into three global sectors.
+
+Every belt filling in $(6,0,0)$ or $(4,2,0)$ has $N_+^{\mathrm{belt}} \equiv 0 \pmod 4$, and every filling of the polar cap $\mathrm{Cap}_1^{(6)}$ ($18$ vertices) with boundary in $(6,0,0) \cup (4,2,0)$ has $N_+^{\mathrm{cap}} \equiv 3 \pmod 4$. Hence every coloring of $C_{12k}$ in $(6,0,0) \cup (4,2,0)$ has global Vigneron parity $\pi \equiv 3 + 3 \equiv 2 \pmod 4$ for all $k \ge 2$.
+
+\emph{Step 2 (Connectivity of $(6,0,0) \cup (4,2,0)$ for all $k \ge 2$).} In Sector $(6,0,0)$, all $6$ edges of every vertical cut carry the same color (say $1$); the two polar $6$-cycles and the $k - 1$ alternating $12$-cycles between consecutive vertical cuts are independent $(2,3)$-alternating cycles (giving $2^{k+1}$ colorings for a fixed spoke color, hence $2^k$ colorings modulo $S_3$ after quotienting by the global $(2,3)$-swap), so all colorings in Sector $(6,0,0)$ lie in a single Kempe equivalence class by flipping each $(2,3)$-cycle individually. In Sector $(4,2,0)$, $\mathrm{Cap}_1^{(6)}$ admits only adjacent-pair $(4,2,0)$ vectors (where the two minority-color edges are cyclically adjacent, such as $(1,1,1,1,2,2)$), and $Z_1^{(6)}$ preserves the adjacent-pair subset ($36$ vectors, with $(1,1,1,1,2,2)$ transitioning only to $(1,1,1,1,2,2)$ or $(2,1,1,1,1,2)$). In every resulting coloring, the two minority-color edges per cut close inside the two polar caps into a single longitudinal $(1,2)$-alternating cycle; swapping colors along this cycle converts the coloring directly into Sector $(6,0,0)$ in one Kempe move. Hence all colorings in $(6,0,0) \cup (4,2,0)$ lie in a single Kempe equivalence class of parity $\pi = 2$ for all $k \ge 2$.
+
+\emph{Step 3 (Connectivity of Sector $(2,2,2)$ for all $k \ge 5$).} The $90$ vectors of Sector $(2,2,2)$ form five $D_6 \times S_3$-orbits represented by $(1,1,2,2,3,3)$, $(1,1,2,3,2,3)$, $(1,1,2,3,3,2)$, $(1,2,1,3,2,3)$, and $(1,2,3,1,2,3)$. Exhaustive verification in \texttt{verify\_all.py} establishes four finite facts on Sector $(2,2,2)$:
+\begin{enumerate}
+  \item Single-belt uniqueness: $Z_1^{(6)}(u, v)$ has at most one filling for every $(u, v)$ in Sector $(2,2,2)$.
+  \item Non-emptiness of $\mathrm{Cap}_2^{(6)}$ ($30$ vertices): all five orbits are realized ($4, 20, 20, 40, 60$ fillings, each with a unique internal parity).
+  \item Base cap $\mathrm{Cap}_3^{(6)}$ ($42$ vertices): all five orbits have \emph{exactly one} internal Kempe class (with $120$, $240$, $128$, $480$, and $608$ fillings, each at a unique internal parity).
+  \item $Z_2^{(6)}$-flip connectivity: for all five orbits, the $Z_2^{(6)}$-flip graph on $\adjprev(v) \cap (2,2,2)$ is connected (component sizes $[4], [8], [6], [14], [18]$).
+\end{enumerate}
+By the same cap induction as in Theorem~\ref{thm:nanotube5} (using single-belt uniqueness, $Z_2^{(6)}$-flip connectivity, and non-emptiness of $\mathrm{Cap}_{L-1}^{(6)}$ for $L - 1 \ge 2$), $\mathrm{Cap}_L^{(6)}$ has \emph{exactly one} internal Kempe class for every boundary vector in Sector $(2,2,2)$ and every $L \ge 3$.
+
+Now let $k \ge 5$ and split $C_{12k}$ into the north cap $\mathrm{Cap}_{k-2}^{(6)}$ (which has $k - 2 \ge 3$, hence one internal Kempe class per boundary vector) and the south polar cap $\mathrm{Cap}_1^{(6)}$ ($18$ vertices, which has $36$ distinct fillings modulo $S_3$ in Sector $(2,2,2)$). Exhaustive verification in \texttt{verify\_all.py} confirms that joining two south $\mathrm{Cap}_1^{(6)}$ states whenever there exists a top boundary $u$ and an internal Kempe move inside the south $\mathrm{Cap}_2^{(6)}$ ($30$ vertices), preserving that $u$, between fillings inducing them yields a single connected component of size $36$. Because the complementary north cap $\mathrm{Cap}_{k-3}^{(6)}$ satisfies $k - 3 \ge 2$ and is therefore nonempty for every $u$ in Sector $(2,2,2)$, every transition edge between south $\mathrm{Cap}_1^{(6)}$ states lifts to a global Kempe move in $C_{12k}$ after aligning the north cap via $\mathrm{Cap}_{k-2}^{(6)}$. Thus all colorings in Sector $(2,2,2)$ lie in a single Kempe equivalence class (and hence share a single global Vigneron parity) for every $k \ge 2$.
+
+\emph{Step 4 (Period-$2$ inter-sector transitions for arbitrary $k$).}
+\begin{itemize}
+  \item \emph{Odd $k \ge 3$}: In $C_{36}$ ($k = 3$), there is a single Kempe swap ($n_3 = 0$) joining a Sector-$(2,2,2)$ coloring with cut vectors $(1,1,2,2,3,3) \to (1,2,2,1,3,3)$ to a Sector-$(4,2,0)$ coloring with constant cut vector $(1,1,1,1,3,3)$. Direct verification in \texttt{verify\_all.py} confirms that the $2$-belt repeating unit $(1,1,2,2,3,3) \to (1,2,2,1,3,3) \to (1,1,2,2,3,3)$ versus $(1,1,1,1,3,3) \to (1,1,1,1,3,3) \to (1,1,1,1,3,3)$ has $n_3 = 0$ on all $24$ vertices of the two belts. Inserting $(k-3)/2$ copies of this $2$-belt unit extends the single Kempe cycle to every odd $k \ge 3$, merging Sector $(2,2,2)$ with $(6,0,0) \cup (4,2,0)$ so that $|\Kcls(C_{12k})| = 1$ and $\bmin(C_{12k}) = \bconn(C_{12k}) = 0$.
+  \item \emph{Even $k \ge 2$}: In $C_{48}$ ($k = 4$), there is an explicit $n_3 = 4$ cross-class transition joining a Sector-$(2,2,2)$ coloring with period-$2$ cut sequence $(3,1,2,3,1,2) \to (1,3,2,1,3,2) \to (3,1,2,3,1,2)$ to a Sector-$(6,0,0)$ coloring with constant cut vector $(3,3,3,3,3,3)$, in which all $4$ branching vertices lie strictly on the two polar hexagons (rings $0$ and $2k-1$) and the $2$-belt repeating unit has $n_3 = 0$ on all $24$ vertices. Because the two inserted belts along this period-$2$ Sector-$(2,2,2)$ coloring contribute $4 + 8 = 12 \equiv 0 \pmod 4$ positive vertex signs (directly verified with closed caps in \texttt{verify\_all.py} for $k = 4, 6, 8$, alongside closed $n_3 = 0$ witnesses for $k = 3, 5, 7$), repeating them preserves the global parity $\pi = 0 \neq 2$; hence Sector $(2,2,2)$ and $(6,0,0) \cup (4,2,0)$ have opposite parities for every even $k \ge 2$, forcing $|\Kcls(C_{12k})| = 2$ and $\bmin(C_{12k}) = \bconn(C_{12k}) \ge 4$ by Corollary~\ref{cor:dual-parity}. Repeating the $2$-belt unit $(k-2)/2$ times gives an explicit $n_3 = 4$ transition for every even $k \ge 2$, establishing $\bmin(C_{12k}) = \bconn(C_{12k}) = 4$. \qedhere
+\end{itemize}
+\end{proof}
+
+%==============================================================================
+\section{Fullerene Census and $4$-Edge-Cut Gluings at $\lambda_c = 4$}
+\label{sec:census}
+%==============================================================================
+
+\subsection{Summary of the $20 \le n \le 50$ and IPR Fullerene Censuses}
+
+Across all $812$ fullerene isomers with $20 \le n \le 50$ (OEIS A007894, sourced from the House of Graphs catalogue~\cite{HoG}), exhaustive brute-force enumeration in \texttt{fullerene\_beta\_census.cpp} (with the parity shortcut disabled) over $198{,}869{,}382$ relative cross-class comparisons confirms zero opposite-parity transitions with $n_3 \le 2$ and yields the exact threshold distribution:
+\begin{align*}
+\bconn &= 0:\; 5 \text{ isomers}, &
+\bconn &= 2:\; 4 \text{ isomers}, \\
+\bconn &= 4:\; 802 \text{ isomers } (98.8\%), &
+\bconn &= 6:\; 1 \text{ isomer } \bigl(C_{28}(T_d)\bigr).
+\end{align*}
+For the $18$ isolated-pentagon-rule (IPR) fullerenes with $60 \le n \le 80$ together with $C_{84}(T_d) = \mathrm{Le}(C_{28}(T_d))$, all $19/19$ isomers exhibit both admissible Vigneron parities—namely $\{0, 2\}$ when $n \equiv 0 \pmod 4$ and $\{1, 3\}$ when $n \equiv 2 \pmod 4$ (specifically for $C_{70}, C_{74}, C_{78}$)—and satisfy $\bconn = 4$ (with lower bound $\bconn \ge 4$ by Corollary~\ref{cor:dual-parity} and explicit $n_3 = 4$ witnesses found by the C++ engine \texttt{fullerene\_beta\_census.cpp} using the \texttt{--use-parity-lower-bound} flag).
+
+\subsection{$4$-Edge-Cut Gluings at $\lambda_c = 4$: Compatibility, Counterexamples, and Self-Gluings}
+\label{sec:4cut}
+
+To understand why the linear-growth mechanism at $\lambda_c = 3$ (Corollary~\ref{cor:linear-growth}) does not carry over naively to $\lambda_c = 4$, we analyze $4$-edge-cut gluings $G_1 \#_4 G_2$ obtained by deleting the endpoints of an edge $e_i = u_i v_i$ from each of two simple $3$-edge-connected planar cubic graphs and joining their four open half-edges planarly.
+
+\begin{proposition}[Admissibility of equal-pair boundary colorings on a single factor]
+\label{prop:4cut-equal-pair}
+Let $G_1$ be a simple $3$-edge-connected planar cubic graph and let $e = uv \in E(G_1)$. Deleting $u$ and $v$ leaves a planar $4$-boundary gadget with open half-edges $a_1, a_2$ formerly incident to $u$ and $b_1, b_2$ formerly incident to $v$. Then this gadget always admits a Tait coloring satisfying $c(a_1) = c(a_2)$ and $c(b_1) = c(b_2)$.
+\end{proposition}
+
+\begin{proof}
+Form a planar cubic multigraph $G_1^{\parallel}$ from $G_1 - \{u,v\}$ by joining $a_1$ to $a_2$ as a single edge $e_a$ and $b_1$ to $b_2$ as a single edge $e_b$. Since $G_1$ is simple, neither $e_a$ nor $e_b$ is a loop. Suppose for contradiction that $G_1^{\parallel}$ contains a bridge $f$. If $f = e_a$, then $e_b$ lies in a single component of $G_1^{\parallel} - e_a$, so removing $a_1$ alone disconnects $G_1$, contradicting $3$-edge-connectivity. If $f \notin \{e_a, e_b\}$, then $f \in E(G_1 - \{u,v\})$ must separate $e_a$ from $e_b$ (otherwise $f$ is already a bridge of $G_1$), making $\{e, f\}$ a $2$-edge cut of $G_1$, again contradicting $3$-edge-connectivity. Hence $G_1^{\parallel}$ is a loopless, bridgeless planar cubic graph; by the Four Color Theorem (Tait's theorem), $G_1^{\parallel}$ admits a Tait coloring, whose restriction to $G_1 - \{u,v\}$ satisfies $c(a_1) = c(a_2)$ and $c(b_1) = c(b_2)$.
+\end{proof}
+
+\begin{remark}[Sharpness of $3$-edge-connectivity]
+The $3$-edge-connectivity hypothesis in Proposition~\ref{prop:4cut-equal-pair} cannot be weakened to $2$-edge-connectivity: taking two copies of $K_4$, deleting an edge $x_i y_i$ from each, and joining them by $x_1 x_2$ and $y_1 y_2$ yields a simple bridgeless planar cubic graph in which deleting the endpoints of $e = x_1 x_2$ forces $c(a_1) + c(a_2) + c(y_1 y_2) = 0$ in $\mathbb{Z}_2^2$, hence $c(a_1) \neq c(a_2)$ in every valid filling.
+\end{remark}
+
+Equal-pair boundary colorings of a single cut-open factor divide into two types: \emph{Type~I} (monochromatic cut, $c(a_1) = c(a_2) = c(b_1) = c(b_2)$) and \emph{Type~II} (distinct-pair cut, $c(a_1) = c(a_2) \neq c(b_1) = c(b_2)$). Proposition~\ref{prop:4cut-equal-pair} guarantees that each factor admits \emph{at least one} of Type~I or Type~II; consequently, an endpoint-pair-preserving gluing $(G_1, e_1) \#_4 (G_2, e_2)$ admits matched-pair boundary colorings whenever the two marked cut edges $(G_1, e_1)$ and $(G_2, e_2)$ share a common admissible type—in particular, \textbf{for every endpoint-pair-preserving self-gluing $(G, e) \#_4 (G, e)$ along corresponding marked edges} (cutting both copies at the same edge $e$, or at edges related by an automorphism of $G$), introducing cross-cut Kempe cycles that break the $3$-edge-cut Cartesian-product structure.
+
+\begin{remark}[Type incompatibility in heterogeneous $\lambda_c = 4$ gluings]
+When $G_1 \neq G_2$, matched-pair colorings need \emph{not} survive gluing even at cyclic edge-connectivity $\lambda_c = 4$. Take the cube $Q_3$ and the pentagonal prism $P_5$, delete the endpoints of a rim edge in each, and apply the endpoint-pair-preserving gluing. Both factors and the resulting $14$-vertex graph $Q_3 \#_4 P_5$ have $\lambda_c = 4$. Because $Q_3$ is bipartite, bipartition balance forces every equal-pair coloring of the cut-open cube to be Type~I. Conversely, on the cut-open pentagonal prism, assigning all four cut edges the same color leaves four remaining vertices inducing $K_{1,3}$, which has no perfect matching in that color, forcing every equal-pair coloring of the prism to be Type~II. Thus the two factors have disjoint admissible equal-pair types, and exhaustive enumeration in \texttt{verify\_all.py} confirms that $Q_3 \#_4 P_5$ has $9$ Tait colorings modulo $S_3$ and \emph{zero} matched-pair colorings. The same incompatibility can even arise when gluing two copies of the \emph{same} graph along \emph{different} non-equivalent edges: in the $14$-vertex graph $H_{14}$ obtained by the endpoint-pair-splitting gluing of $Q_3$ and $P_5$, one edge admits only Type~I while another admits only Type~II, and the endpoint-pair-preserving gluing of two copies of $H_{14}$ along these two edges yields $\lambda_c = 4$, $14$ Tait colorings modulo $S_3$, and \emph{zero} matched-pair colorings (verified in \texttt{verify\_all.py}).
+\end{remark}
+
+For self-gluings $(G, e) \#_4 (G, e)$, reversing the cyclic boundary order $(a_1, a_2, b_1, b_2)$ around the deleted edge yields four cyclic planar shifts: two \emph{endpoint-pair-preserving} bijections (matching $\{a_1,a_2\}$ with $\{a'_1,a'_2\}$ or $\{b'_1,b'_2\}$) and two \emph{endpoint-pair-splitting} bijections (rotating by one or three steps). Note that $C_{28}(T_d)$ has \emph{three} distinct edge orbits: $12$ apex-incident edges (shared by two pentagons), $24$ hexagon-boundary edges (pentagon--hexagon), and $6$ inter-hexagon edges (shared by two pentagons joining distinct hexagons). Table~\ref{tab:4cut} records the exact results verified in \texttt{verify\_all.py} across all three orbits for both endpoint-pair types, using the direct-reversal preserving bijection $(a_1,a_2,b_1,b_2) \mapsto (b'_2,b'_1,a'_2,a'_1)$ and its one-step left cyclic rotation $(b'_1,a'_2,a'_1,b'_2)$ as representative bijections.
+
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{\linewidth}{lXrrrr}
+\toprule
+Self-gluing & Edge orbit \& boundary bijection & $n$ & $|\Tcol|/6$ & $|\Kcls|$ & $\bconn$ \\
+\midrule
+$C_{20} \#_4 C_{20}$ & Any edge, endpoint-pair-preserving ($\lambda_c = 4$) & $36$ & $96$ & $2$ & $2$ \\
+$C_{20} \#_4 C_{20}$ & Any edge, endpoint-pair-splitting ($\lambda_c = 4$) & $36$ & $92$ & $45$ & $4$ \\
+$C_{28}(T_d) \#_4 C_{28}(T_d)$ & Apex-incident $(5,5)$, pair-preserving & $52$ & $1{,}296$ & $3$ & $4$ \\
+$C_{28}(T_d) \#_4 C_{28}(T_d)$ & Apex-incident $(5,5)$, pair-splitting & $52$ & $972$ & $3$ & $4$ \\
+$C_{28}(T_d) \#_4 C_{28}(T_d)$ & Hexagon-boundary $(5,6)$, pair-preserving & $52$ & $576$ & $3$ & $4$ \\
+$C_{28}(T_d) \#_4 C_{28}(T_d)$ & Hexagon-boundary $(5,6)$, pair-splitting & $52$ & $572$ & $3$ & $4$ \\
+$C_{28}(T_d) \#_4 C_{28}(T_d)$ & Inter-hexagon $(5,5)$, pair-preserving & $52$ & $1{,}216$ & $1$ & $0$ \\
+$C_{28}(T_d) \#_4 C_{28}(T_d)$ & Inter-hexagon $(5,5)$, pair-splitting & $52$ & $1{,}212$ & $6$ & $4$ \\
+\bottomrule
+\end{tabularx}
+\caption{Exact Tait-coloring counts, Kempe-class counts, and branching thresholds for representative endpoint-pair-preserving and endpoint-pair-splitting planar $4$-edge-cut self-gluings of $C_{20}$ and all three edge orbits of $C_{28}(T_d)$ (all verified in \texttt{verify\_all.py}).}
+\label{tab:4cut}
+\end{table}
+
+Thus, while both the edge orbit and boundary bijection markedly affect $|\Kcls|$ and $\bconn$ (for instance, on an inter-hexagon edge of $C_{28}(T_d)$, pair-preserving gluing collapses to $\bconn = 0$ whereas pair-splitting gives $\bconn = 4$), none of these $\lambda_c = 4$ self-gluings amplify $\bconn$ beyond the factor threshold.
+
+%==============================================================================
+\section{Conjectures and Reproducibility}
+\label{sec:conjectures}
+%==============================================================================
+
+\begin{conjecture}[Universal fullerene branching bound]
+\label{conj:universal}
+Every fullerene graph $G$ satisfies $\bconn(G) \le 6$, with equality achieved only when $G$ contains tetrahedral pentagon triples (as in $C_{28}(T_d)$); every IPR fullerene satisfies $\bconn(G) \le 4$.
+\end{conjecture}
+
+\paragraph{Reproducibility.}
+The companion script \texttt{verify\_all.py} (Python~3 standard library only, runtime $\approx 10$\,s, with always-active runtime checks) verifies the finite base graphs ($C_{20}$, $C_{28}(T_d)$, single-triangle insertion on $C_{20}$, $C_{30}$--$C_{50}$, and $C_{24}$--$C_{48}$), all cap/belt counts and exact internal parity-class pairings for Lemmas~A--D, the sixfold local sign counts, sector/cap connectivity, and closed periodic witnesses, the $2K_4$, $Q_3 \#_4 P_5$, and $H_{14}$ counterexamples, and all representative self-gluings in Table~\ref{tab:4cut}. The C++17 census engine \texttt{fullerene\_beta\_census.cpp} independently verifies the self-test suite and processes \texttt{planar\_code} catalogues in exact brute-force mode (default) or parity-lower-bound mode (\texttt{--use-parity-lower-bound}).
+
+\begin{thebibliography}{9}
+\bibitem{KR2020}
+M.~Khovanov and L.-H.~Robert, \emph{Foam evaluation and Kronheimer--Mrowka theories}, Adv.\ Math.\ \textbf{376} (2021), 107433.
+
+\bibitem{Vigneron1946}
+L.~Vigneron, \emph{Remarques sur les r\'eseaux cubiques de classe 3 associ\'es au probl\`eme des 4 couleurs}, C.\ R.\ Acad.\ Sci.\ Paris \textbf{223} (1946), 770--772.
+
+\bibitem{HoG}
+K.~Coolsaet, S.~D'hondt, and J.~Goedgebeur, \emph{House of Graphs 2.0: A database of interesting graphs and more}, Discrete Appl.\ Math.\ \textbf{325} (2023), 97--107.
+\end{thebibliography}
+
+\end{document}

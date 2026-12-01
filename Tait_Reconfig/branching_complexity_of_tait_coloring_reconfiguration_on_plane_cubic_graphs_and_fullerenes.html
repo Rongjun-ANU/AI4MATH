@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian Deep Research · answer-first compact hero · thesis -> growth vs nanotubes -> parity -> C20/C28 -> census -> 4-edge cuts -> conjectures & references · Space Grotesk + IBM Plex Sans + IBM Plex Mono · Crisp White #FFFFFF + Cobalt #1D4ED8 / #163A70 + Teal #0F766E · 0px radius · single hero numeral · full-bleed dark census band · SVG line/step comparison + horizontal bar chart */
+
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #0F766E;
+  --accent-2-text: #115E59;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  padding: 64px clamp(24px, 10.4vw, 112px) 96px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.span-12 { grid-column: 1 / -1; }
+.span-8  { grid-column: 1 / span 8; }
+.span-7  { grid-column: 1 / span 7; }
+.span-5  { grid-column: 8 / -1; }
+.span-4  { grid-column: 1 / span 4; }
+.span-8r { grid-column: 5 / -1; }
+
+.measure { max-width: 68ch; }
+
+/* Typography */
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(36px, 4.4vw, 54px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.deck {
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink2);
+  max-width: 66ch;
+}
+
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(24px, 2.5vw, 31px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+
+p { margin-bottom: 14px; color: var(--ink2); }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--ink); font-weight: 600; }
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.num {
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap;
+}
+
+/* Section spacing (Utilitarian density) */
+.sec {
+  margin-top: 68px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Hero split: answer-first headline left, single emphasis metric right */
+.hero-metric {
+  border-left: 2px solid var(--accent);
+  padding-left: 24px;
+  align-self: end;
+}
+
+.hero-numeral {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(52px, 5.4vw, 72px);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+}
+
+.hero-caption {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: var(--ink2);
+}
+
+/* Open multi-column strip (0 cards) */
+.strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+
+.strip-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 20px;
+}
+
+.stat-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+
+.stat-val.teal { color: var(--accent-2-text); }
+
+/* Lists */
+ul.clean, ol.clean {
+  margin: 12px 0 16px;
+  padding-left: 20px;
+  color: var(--ink2);
+}
+ul.clean li, ol.clean li {
+  margin-bottom: 8px;
+}
+
+/* Open tables (max 3) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+thead th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--mute);
+  padding: 10px 12px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+thead th.r, tbody td.r {
+  text-align: right;
+  padding-right: 0;
+  padding-left: 12px;
+}
+
+tbody td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+tbody td.strong { color: var(--ink); font-weight: 600; }
+
+/* Figures & inline SVG */
+figure {
+  margin: 28px 0 8px;
+  width: 100%;
+}
+
+.fig-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Formula line */
+.eq {
+  margin: 16px 0;
+  padding: 12px 0 12px 18px;
+  border-left: 2px solid var(--accent);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14.5px;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+/* Single full-bleed band (high contrast dark slate) */
+.band {
+  margin: 68px calc(-1 * clamp(24px, 10.4vw, 112px)) 0;
+  padding: 56px clamp(24px, 10.4vw, 112px);
+  background: #0F172A;
+  color: #F8FAFC;
+}
+
+.band h2 { color: #FFFFFF; }
+.band p { color: #CBD5E1; }
+.band strong { color: #FFFFFF; }
+.band .fig-title { color: #FFFFFF; }
+.band figcaption { color: #CBD5E1; }
+.band .stat-val { color: #93C5FD; }
+.band .stat-val.teal { color: #5EEAD4; }
+.band .strip-3 { border-top-color: #334155; }
+
+/* Pull quote / Conjecture callout (open, 0 boxes) */
+blockquote.conjecture {
+  margin: 24px 0 16px;
+  padding: 6px 0 6px 24px;
+  border-left: 3px solid var(--accent-2);
+  font-size: 20px;
+  line-height: 1.48;
+  color: var(--ink);
+  max-width: 64ch;
+}
+
+@media (max-width: 900px) {
+  .span-8, .span-7, .span-5, .span-4, .span-8r { grid-column: 1 / -1; }
+  .hero-metric { margin-top: 28px; }
+  .strip-3, .strip-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- HERO (Answer-first Utilitarian layout) -->
+  <header class="grid">
+    <div class="span-7">
+      <h1>Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes</h1>
+      <p class="deck">
+        When the Kempe reconfiguration graph of a 2-connected plane cubic graph is disconnected, moving between Tait colorings in different Kempe classes requires branching vertices where all three incident edges change color. Cyclic edge-connectivity separates unbounded linear growth at &lambda;<sub>c</sub>&nbsp;=&nbsp;3 from bounded thresholds (&beta;<sub>conn</sub>&nbsp;&le;&nbsp;4) across two infinite fullerene nanotube families.
+      </p>
+    </div>
+    <div class="span-5 hero-metric">
+      <div class="hero-numeral">3n / 14 vs. &le; 4</div>
+      <p class="hero-caption">
+        Exact contrast between full vertex truncation of <strong>C<sub>28</sub>(T<sub>d</sub>)</strong> (&lambda;<sub>c</sub>&nbsp;=&nbsp;3, &beta;<sub>conn</sub>&nbsp;=&nbsp;3|V|/14) and both infinite nanotube fullerene families <strong>C<sub>10k</sub></strong> and <strong>C<sub>12k</sub></strong> (&lambda;<sub>c</sub>&nbsp;=&nbsp;5, &beta;<sub>conn</sub>&nbsp;&le;&nbsp;4 for all k&nbsp;&ge;&nbsp;2).
+      </p>
+    </div>
+  </header>
+
+  <!-- CORE FINDINGS STRIP (Open 3-column strip, 0 cards) -->
+  <section class="strip-3">
+    <div>
+      <div class="stat-val">&pi;(c) mod 4</div>
+      <p><strong>Vigneron–&Theta; Parity Invariance (Theorem 3.1):</strong> On every 2-connected plane cubic graph, N<sub>+</sub>(c)&nbsp;&equiv;&nbsp;n/2 (mod 2) and &pi;(c) is invariant under S<sub>3</sub>, Kempe moves (n<sub>3</sub>=0), and &Theta;-moves (n<sub>3</sub>=2), forcing &beta;<sub>conn</sub>&nbsp;&ge;&nbsp;4 whenever both admissible parities occur.</p>
+    </div>
+    <div>
+      <div class="stat-val teal">802 / 812</div>
+      <p><strong>Small Fullerene Census (20&nbsp;&le;&nbsp;n&nbsp;&le;&nbsp;50):</strong> Exhaustive brute-force search over 198,869,382 cross-class comparisons gives 5, 4, 802 (98.8%), and 1 isomer at &beta;<sub>conn</sub>&nbsp;=&nbsp;0, 2, 4, 6, with zero opposite-parity transitions at n<sub>3</sub>&nbsp;&le;&nbsp;2.</p>
+    </div>
+    <div>
+      <div class="stat-val">&beta;<sub>conn</sub> = 6</div>
+      <p><strong>Unique Rigid Peak C<sub>28</sub>(T<sub>d</sub>):</strong> Has 30 colorings mod S<sub>3</sub> in two classes: |K<sub>0</sub>|=10 (&pi;=0, Kempe graph K<sub>1</sub>&or;3K<sub>3</sub>) and |K<sub>1</sub>|=20 (&pi;=2), with zero 2-colored hexagons and minimum cross-class transition at n<sub>3</sub>=6 (23 edges).</p>
+    </div>
+  </section>
+
+  <!-- SECTION 1: LINEAR GROWTH VS NANOTUBE BOUNDEDNESS -->
+  <section class="sec grid">
+    <div class="span-4">
+      <h2>Truncation scales branching linearly while nanotubes stay bounded at 4</h2>
+      <p>Any transition support H&nbsp;=&nbsp;supp(c<sub>1</sub>+c<sub>2</sub>) decomposes uniquely into Kempe cycles plus a subdivision of a loopless, bridgeless, properly 3-edge-colored cubic multigraph on n<sub>3</sub> vertices (Lemma 2.1). Replacing a vertex v by a triangle adds +2 to n<sub>3</sub> if and only if v&nbsp;&isin;&nbsp;V<sub>3</sub>(H), so full truncation multiplies both &beta;<sub>min</sub> and &beta;<sub>conn</sub> by exactly 3 (Theorem 2.2).</p>
+      <p>Starting from G<sub>0</sub>&nbsp;=&nbsp;C<sub>28</sub>(T<sub>d</sub>) (&beta;<sub>min</sub>=&beta;<sub>conn</sub>=6), iterating G<sub>r</sub>&nbsp;=&nbsp;Trunc<sup>r</sup>(G<sub>0</sub>) yields 3-connected plane cubic graphs with |V(G<sub>r</sub>)|&nbsp;=&nbsp;28&middot;3<sup>r</sup> and &beta;<sub>conn</sub>(G<sub>r</sub>)&nbsp;=&nbsp;6&middot;3<sup>r</sup>&nbsp;=&nbsp;(3/14)|V(G<sub>r</sub>)|. In contrast, both 5-fold (C<sub>10k</sub>) and 6-fold (C<sub>12k</sub>) zigzag nanotube fullerenes never exceed &beta;<sub>conn</sub>&nbsp;=&nbsp;4.</p>
+    </div>
+    <div class="span-8r">
+      <figure>
+        <div class="fig-title">Branching threshold diverges linearly under truncation (&lambda;<sub>c</sub> = 3) but remains &le; 4 on both infinite nanotube families</div>
+        <svg class="chart" viewBox="0 0 700 410" role="img" aria-label="Comparison of beta_conn versus vertex count n for truncation family and 5-fold and 6-fold nanotube families">
+          <!-- Plot area: x in [72, 610], y in [34, 340] -->
+          <!-- Horizontal gridlines: beta_conn = 0, 10, 20, 30, 40, 50, 60 -->
+          <g stroke="#CBD5E1" stroke-width="1">
+            <line x1="72" y1="340" x2="610" y2="340"/>
+            <line x1="72" y1="289" x2="610" y2="289"/>
+            <line x1="72" y1="238" x2="610" y2="238"/>
+            <line x1="72" y1="187" x2="610" y2="187"/>
+            <line x1="72" y1="136" x2="610" y2="136"/>
+            <line x1="72" y1="85"  x2="610" y2="85"/>
+            <line x1="72" y1="34"  x2="610" y2="34"/>
+          </g>
+          <!-- Y-axis ticks -->
+          <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569" text-anchor="end">
+            <text x="62" y="344">0</text>
+            <text x="62" y="293">10</text>
+            <text x="62" y="242">20</text>
+            <text x="62" y="191">30</text>
+            <text x="62" y="140">40</text>
+            <text x="62" y="89">50</text>
+            <text x="62" y="38">60</text>
+          </g>
+          <!-- X-axis ticks: n = 0, 50, 100, 150, 200, 250 (scale: x = 72 + n * 2.1) -->
+          <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#475569" text-anchor="middle">
+            <text x="72"  y="364">0</text>
+            <text x="177" y="364">50</text>
+            <text x="282" y="364">100</text>
+            <text x="387" y="364">150</text>
+            <text x="492" y="364">200</text>
+            <text x="597" y="364">250</text>
+          </g>
+          <!-- Axis titles -->
+          <text x="341" y="394" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#334155" text-anchor="middle">Vertex count n = |V(G)|</text>
+          <text x="18" y="187" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#334155" text-anchor="middle" transform="rotate(-90 18 187)">Branching threshold &beta;_conn(G)</text>
+
+          <!-- Series 1: Trunc^r(C_28(T_d)): (28,6), (84,18), (252,54) -->
+          <!-- x = 72 + 2.1*n; y = 340 - 5.1*beta -->
+          <!-- (28,6)->(130.8, 309.4); (84,18)->(248.4, 248.2); (252,54)->(601.2, 64.6) -->
+          <polyline fill="none" stroke="#1D4ED8" stroke-width="3" points="130.8,309.4 248.4,248.2 601.2,64.6"/>
+          <circle cx="130.8" cy="309.4" r="5.5" fill="#1D4ED8"/>
+          <circle cx="248.4" cy="248.2" r="5.5" fill="#1D4ED8"/>
+          <circle cx="601.2" cy="64.6"  r="5.5" fill="#1D4ED8"/>
+          <text x="592" y="50" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600" fill="#1E3A8A" text-anchor="end">Trunc^r(C_28(T_d)): 3n / 14</text>
+          <text x="256" y="236" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#1E3A8A">(84, 18)</text>
+          <text x="139" y="299" font-family="IBM Plex Mono, monospace" font-size="12.5" fill="#1E3A8A">C_28 (28, 6)</text>
+
+          <!-- Series 2: 5-fold C_{10k}: k=2(20,4), k=3(30,0), k=4(40,4), k=5..24(50..240, 4) -->
+          <!-- (20,4)->(114,319.6); (30,0)->(135,340); (40,4)->(156,319.6); (240,4)->(576,319.6) -->
+          <polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="114,319.6 135,340 156,319.6 576,319.6"/>
+          <circle cx="114" cy="319.6" r="4" fill="#0F766E"/>
+          <circle cx="135" cy="340"   r="4" fill="#0F766E"/>
+          <circle cx="177" cy="319.6" r="4" fill="#0F766E"/>
+          <circle cx="576" cy="319.6" r="4" fill="#0F766E"/>
+          <text x="586" y="315" font-family="IBM Plex Sans, sans-serif" font-size="13.5" font-weight="600" fill="#115E59" text-anchor="start">C_10k (&beta;=4)</text>
+
+          <!-- Series 3: 6-fold C_{12k}: oscillates 4 (even k) and 0 (odd k>=3) -->
+          <!-- k=2(24,4)->(122.4,319.6), k=3(36,0)->(147.6,340), k=4(48,4)->(172.8,319.6), k=5(60,0)->(198,340), k=6(72,4)->(223.2,319.6), k=7(84,0)->(248.4,340), k=8(96,4)->(273.6,319.6), k=9(108,0)->(298.8,340), k=10(120,4)->(324,319.6) -->
+          <polyline fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5,4" points="122.4,319.6 147.6,340 172.8,319.6 198,340 223.2,319.6 248.4,340 273.6,319.6 298.8,340 324,319.6 349.2,340 374.4,319.6 399.6,340 424.8,319.6 450,340 475.2,319.6 500.4,340 525.6,319.6 550.8,340 576,319.6"/>
+          <text x="586" y="344" font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="#475569" text-anchor="start">C_12k (0 / 4)</text>
+        </svg>
+        <figcaption>Exact values from Corollary 2.3, Theorem 5.1, and Theorem 5.2. The 6-fold family C<sub>12k</sub> oscillates between 0 (odd k&nbsp;&ge;&nbsp;3) and 4 (even k&nbsp;&ge;&nbsp;2).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 2: VIGNERON-THETA PARITY INVARIANCE -->
+  <section class="sec grid">
+    <div class="span-4">
+      <h2>Vigneron parity blocks all cross-parity moves with n<sub>3</sub> &le; 2</h2>
+    </div>
+    <div class="span-8r measure">
+      <p>Assign each vertex v sign &varepsilon;<sub>c</sub>(v)&nbsp;=&nbsp;+1 if colors (1,2,3) appear counter-clockwise around v and &minus;1 if clockwise (Vigneron 1946). Setting &pi;(c)&nbsp;:=&nbsp;N<sub>+</sub>(c)&nbsp;mod&nbsp;4, Theorem 3.1 proves two invariants on every 2-connected plane cubic graph on n vertices:</p>
+      <div class="eq">N<sub>+</sub>(c) &minus; N<sub>&minus;</sub>(c) &equiv; 0 (mod 4) &nbsp;&nbsp;&hArr;&nbsp;&nbsp; N<sub>+</sub>(c) &equiv; n/2 (mod 2) &nbsp;&nbsp;&rArr;&nbsp;&nbsp; &pi;(c) &isin; {0,2} if 4|n, else {1,3}</div>
+      <p><strong>Why &Theta;-moves preserve parity:</strong> A planar &Theta;-subdivision splits the sphere into three open disks R<sub>12</sub>, R<sub>23</sub>, R<sub>31</sub>. On &part;R<sub>12</sub>&nbsp;=&nbsp;P<sub>1</sub>&cup;P<sub>2</sub>, interior vertices of P<sub>1</sub> emit only color-1 hanging edges, interior vertices of P<sub>2</sub> emit only color-2 hanging edges, and the two branching vertices emit none into R<sub>12</sub>. Hence no color-3 edge enters R<sub>12</sub> from its boundary, so color-3 edges match all strictly interior vertices V(G)&cap;R<sub>12</sub> in pairs, forcing |V(G)&cap;R<sub>12</sub>| to be even. Incidence counting then makes all six hanging-edge counts a<sub>j</sub>, b<sub>j</sub> even, forcing all three branch lengths to be odd and each branch sign sum &sum;&varepsilon;<sub>c<sub>1</sub></sub>&nbsp;&equiv;&nbsp;2a<sub>j</sub>&nbsp;&equiv;&nbsp;0&nbsp;(mod&nbsp;4). Consequently, any dual-parity graph must satisfy <strong>&beta;<sub>conn</sub>(G)&nbsp;&ge;&nbsp;4</strong> (Corollary 3.2).</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: C20 AND C28(Td) STRUCTURAL PROFILES -->
+  <section class="sec">
+    <div class="measure">
+      <h2>Exact structural profiles of C<sub>20</sub> and C<sub>28</sub>(T<sub>d</sub>)</h2>
+      <p>In the dodecahedron <strong>C<sub>20</sub></strong> (Theorem 4.1), all 10 colorings mod S<sub>3</sub> have &pi;=0 and {N<sub>+</sub>, N<sub>&minus;</sub>}={4, 16}; their 4-vertex minority-sign sets biject canonically onto the 10 inscribed regular tetrahedra (distance-3 4-sets), splitting under A<sub>5</sub> (|A<sub>5</sub>|=60) into two 5-tetrahedron partitions of V(C<sub>20</sub>). Same-majority &Theta;-bridges are barred analytically (girth 5 and no 6-cycles force |V<sub>2</sub>|&ge;10&gt;8), and for the 5 antipodal pairs, handshaking |E(H)|=n<sub>2</sub>+6 with n<sub>2</sub>&isin;{8,12} rules out 12 edges—giving an exact minimum of 18 changed edges (six paths of length 3).</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Graph / Class Pair</th>
+            <th>Symmetry &amp; Structure</th>
+            <th class="r">Count</th>
+            <th class="r">Parity &pi;</th>
+            <th class="r">Min n<sub>3</sub></th>
+            <th class="r">Min Changed Edges</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="strong">C<sub>20</sub>: same A<sub>5</sub>-orbit</td>
+            <td>Opposite-majority &Theta;-bridge (branch lengths 5, 5, 5); forms K<sub>5</sub> &sqcup; K<sub>5</sub></td>
+            <td class="r num">20 pairs</td>
+            <td class="r num">0 &harr; 0</td>
+            <td class="r num">2</td>
+            <td class="r num">15</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>20</sub>: opposite orbits, |T<sub>i</sub>&cap;T<sub>j</sub>|=1</td>
+            <td>Non-antipodal tetrahedron pairs</td>
+            <td class="r num">20 pairs</td>
+            <td class="r num">0 &harr; 0</td>
+            <td class="r num">4</td>
+            <td class="r num">12</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>20</sub>: opposite orbits, T<sub>j</sub>=&minus;T<sub>i</sub></td>
+            <td>Antipodal disjoint tetrahedra; six paths of length 3</td>
+            <td class="r num">5 pairs</td>
+            <td class="r num">0 &harr; 0</td>
+            <td class="r num">4</td>
+            <td class="r num">18</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>28</sub>(T<sub>d</sub>): class K<sub>0</sub></td>
+            <td>Kempe graph K<sub>1</sub>&or;3K<sub>3</sub>, deg (9, 3<sup>9</sup>); unique T<sub>d</sub>-invariant center [8<sup>6</sup>,12<sup>3</sup>] + 9 outer [8<sup>2</sup>,12,28<sup>2</sup>]</td>
+            <td class="r num">10 colorings</td>
+            <td class="r num">0</td>
+            <td class="r num">&mdash;</td>
+            <td class="r num">&mdash;</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>28</sub>(T<sub>d</sub>): class K<sub>1</sub></td>
+            <td>8 colorings [8<sup>3</sup>,20<sup>3</sup>] and 12 colorings [8<sup>2</sup>,14<sup>2</sup>,20<sup>2</sup>]; zero 2-colored hexagons</td>
+            <td class="r num">20 colorings</td>
+            <td class="r num">2</td>
+            <td class="r num">&mdash;</td>
+            <td class="r num">&mdash;</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>28</sub>(T<sub>d</sub>): K<sub>1</sub> &harr; K<sub>0</sub> cross-class</td>
+            <td>1,200 relative pairs: {6:120, 8:432, 10:400, 12:224, 14:24}; &beta;<sub>min</sub>=&beta;<sub>conn</sub>=6</td>
+            <td class="r num">1,200 pairs</td>
+            <td class="r num">2 &harr; 0</td>
+            <td class="r num">6</td>
+            <td class="r num">23</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TWO INFINITE NANOTUBE FAMILIES -->
+  <section class="sec">
+    <div class="measure">
+      <h2>Computer-assisted induction settles both infinite nanotube families</h2>
+      <p><strong>5-fold (5,0) nanotubes C<sub>10k</sub> (Theorem 5.1):</strong> For k&nbsp;&ge;&nbsp;5, C<sub>10k</sub> has exactly two Kempe classes at the admissible parities {k&nbsp;mod&nbsp;2, (k&nbsp;mod&nbsp;2)+2}—for example C<sub>50</sub> splits 720 at &pi;=1 and 320 at &pi;=3—with &beta;<sub>min</sub>=&beta;<sub>conn</sub>=4. Induction on cap length L&nbsp;&ge;&nbsp;3 combines four finite lemmas: single-belt uniqueness (300/3,600 pairs), exact base caps Cap<sub>3</sub>/Cap<sub>4</sub> (Lemma B), Z<sub>2</sub>-flip connectivity (components [4] and [6]), and 2-belt south-cap connectivity across the 10 majority-1 south states (Lemma D, where each move may use its own fixed top boundary u). On Cap<sub>3</sub> with boundary (1,1,1,2,3), four cross-parity pairs attain n<sub>3</sub>=4 at 18 changed edges whose suppressed skeleton has two pairs of parallel edges ({1,1,2,2}), while the shortest actual K<sub>4</sub>-subdivision uses 20 edges (4 pairs).</p>
+      <p><strong>6-fold (6,0) nanotubes C<sub>12k</sub> (Theorem 5.2):</strong> Single 6-fold belts strictly conserve color-multiplicity sectors (6,0,0), (4,2,0), and (2,2,2). Every non-balanced belt (186 fillings per orientation) contributes 0&nbsp;mod&nbsp;4 to N<sub>+</sub> and every non-balanced polar cap Cap<sub>1</sub><sup>(6)</sup> (84 fillings) contributes 3&nbsp;mod&nbsp;4, locking (6,0,0)&cup;(4,2,0) at &pi;=2. Within (6,0,0), two polar 6-cycles and k&minus;1 alternating 12-cycles give 2<sup>k</sup> colorings mod S<sub>3</sub> in one Kempe class, and every (4,2,0) coloring swaps directly into (6,0,0). Sector (2,2,2) forms a single Kempe class via Cap<sub>3</sub><sup>(6)</sup> and 36-state south-cap connectivity. Repeating period-2 two-belt units merges both classes at n<sub>3</sub>=0 for odd k&nbsp;&ge;&nbsp;3 (verified closed for k=3,5,7), while for even k&nbsp;&ge;&nbsp;2 each inserted 2-belt block contributes 4+8=12&equiv;0&nbsp;(mod&nbsp;4) positive signs with 4 polar-hexagon branching vertices (verified closed for k=4,6,8), keeping &pi;=0&ne;2 and &beta;<sub>min</sub>=&beta;<sub>conn</sub>=4.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Family / Base Cap</th>
+            <th>Scope / Boundary</th>
+            <th class="r">Fillings (mod S<sub>3</sub>)</th>
+            <th>Exact Class &amp; Parity Breakdown</th>
+            <th class="r">&beta;<sub>conn</sub></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="strong">5-fold C<sub>30</sub>, C<sub>40</sub>, C<sub>50</sub></td>
+            <td>k = 3, 4, 5</td>
+            <td class="r num">40 / 200 / 1,040</td>
+            <td>C<sub>30</sub>: [40(&pi;=3)] &middot; C<sub>40</sub>: [160(&pi;=2), 8(&pi;=0)&times;5] &middot; C<sub>50</sub>: [720(&pi;=1), 320(&pi;=3)]</td>
+            <td class="r num">0 / 4 / 4</td>
+          </tr>
+          <tr>
+            <td class="strong">5-fold C<sub>10k</sub> (all k &ge; 5)</td>
+            <td>Infinite family</td>
+            <td class="r num">grows exp.</td>
+            <td>2 Kempe classes at {k mod 2, (k mod 2)+2}</td>
+            <td class="r num">4</td>
+          </tr>
+          <tr>
+            <td class="strong">Lemma B: Cap<sub>3</sub> (35v)</td>
+            <td>(1,1,1,2,3) / (1,1,2,1,3)</td>
+            <td class="r num">40 / 64</td>
+            <td>[32(&pi;<sub>cap</sub>=2), 8(&pi;<sub>cap</sub>=0)] &middot; [40(&pi;<sub>cap</sub>=1), 24(&pi;<sub>cap</sub>=3)]; 18-edge {1,1,2,2} bridge</td>
+            <td class="r num">&le; 4</td>
+          </tr>
+          <tr>
+            <td class="strong">Lemma B: Cap<sub>4</sub> (45v)</td>
+            <td>(1,1,1,2,3) / (1,1,2,1,3)</td>
+            <td class="r num">208 / 336</td>
+            <td>[144(&pi;<sub>cap</sub>=1), 64(&pi;<sub>cap</sub>=3)] &middot; [192(&pi;<sub>cap</sub>=0), 144(&pi;<sub>cap</sub>=2)]</td>
+            <td class="r num">&le; 4</td>
+          </tr>
+          <tr>
+            <td class="strong">6-fold C<sub>12k</sub> (odd k &ge; 3)</td>
+            <td>Infinite family</td>
+            <td class="r num">C<sub>36</sub>: 152</td>
+            <td>1 Kempe class at &pi; = 2 (period-2 Kempe cycle merges sectors)</td>
+            <td class="r num">0</td>
+          </tr>
+          <tr>
+            <td class="strong">6-fold C<sub>12k</sub> (even k &ge; 2)</td>
+            <td>Infinite family</td>
+            <td class="r num">C<sub>24</sub>: 20, C<sub>48</sub>: 1,056</td>
+            <td>2 Kempe classes: (6,0,0)&cup;(4,2,0) at &pi;=2 vs. (2,2,2) at &pi;=0</td>
+            <td class="r num">4</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FULL-BLEED DARK BAND: 812 + 19 FULLERENE CENSUS -->
+  <section class="band">
+    <div class="grid">
+      <div class="span-12">
+        <h2>98.8% of all 812 fullerenes up to 50 vertices sit at &beta;<sub>conn</sub> = 4</h2>
+        <p class="measure">Exact brute-force enumeration in <span class="mono" style="color:#E2E8F0">fullerene_beta_census.cpp</span> across all 812 fullerene isomers (20&nbsp;&le;&nbsp;n&nbsp;&le;&nbsp;50, OEIS A007894) executed <strong>198,869,382</strong> relative cross-class comparisons with zero opposite-parity violations at n<sub>3</sub>&nbsp;&le;&nbsp;2. Every one of the 18 IPR fullerenes (60&nbsp;&le;&nbsp;n&nbsp;&le;&nbsp;80) plus C<sub>84</sub>(T<sub>d</sub>) exhibits both admissible parities ({0,2} when 4|n; {1,3} for C<sub>70</sub>, C<sub>74</sub>, C<sub>78</sub>) and satisfies &beta;<sub>conn</sub>&nbsp;=&nbsp;4.</p>
+      </div>
+      <div class="span-12">
+        <figure>
+          <div class="fig-title">C<sub>28</sub>(T<sub>d</sub>) is the sole isomer exceeding &beta;<sub>conn</sub> = 4 across all 812 fullerenes with 20 &le; n &le; 50</div>
+          <svg class="chart" viewBox="0 0 700 280" role="img" aria-label="Horizontal bar chart of beta_conn distribution across 812 fullerenes">
+            <!-- Rows at y = 40, 96, 152, 208 (height 30 each, row pitch 56 >= 48) -->
+            <!-- Max count = 802 -> scale x from 140 to 570 (width 430) -->
+            <g font-family="IBM Plex Mono, monospace" font-size="14" fill="#E2E8F0" text-anchor="end">
+              <text x="126" y="60">&beta;_conn = 0</text>
+              <text x="126" y="116">&beta;_conn = 2</text>
+              <text x="126" y="172">&beta;_conn = 4</text>
+              <text x="126" y="228">&beta;_conn = 6</text>
+            </g>
+            <!-- Bars -->
+            <rect x="140" y="40"  width="5"   height="30" fill="#94A3B8"/>
+            <rect x="140" y="96"  width="4"   height="30" fill="#94A3B8"/>
+            <rect x="140" y="152" width="430" height="30" fill="#60A5FA"/>
+            <rect x="140" y="208" width="3"   height="30" fill="#5EEAD4"/>
+            <!-- End labels -->
+            <g font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#F8FAFC">
+              <text x="155" y="60">5 isomers (0.6%)</text>
+              <text x="155" y="116">4 isomers (0.5%)</text>
+              <text x="580" y="172" font-weight="600" fill="#93C5FD">802 (98.8%)</text>
+              <text x="155" y="228" font-weight="600" fill="#5EEAD4">1 isomer — C_28(T_d) unique peak</text>
+            </g>
+          </svg>
+          <figcaption>House of Graphs fullerene catalogue (OEIS A007894), 20 &le; n &le; 50; independently reproduced in exact brute-force mode.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 4-EDGE-CUT GLUINGS AT LAMBDA_C = 4 -->
+  <section class="sec">
+    <div class="measure">
+      <h2>Why 4-edge-cut gluings fail to replicate &lambda;<sub>c</sub> = 3 amplification</h2>
+      <p>By Proposition 6.1, deleting the endpoints of an edge e&nbsp;=&nbsp;uv from any simple <strong>3-edge-connected</strong> planar cubic graph leaves a 4-boundary gadget admitting an equal-pair coloring (c(a<sub>1</sub>)=c(a<sub>2</sub>), c(b<sub>1</sub>)=c(b<sub>2</sub>))—either <strong>Type I</strong> (monochromatic cut) or <strong>Type II</strong> (distinct-pair cut). The 3-edge-connectivity hypothesis is sharp: joining two copies of K<sub>4</sub>&minus;e by a 2-edge cut forces c(a<sub>1</sub>)&ne;c(a<sub>2</sub>) in every filling.</p>
+      <p>An endpoint-pair-preserving gluing (G<sub>1</sub>, e<sub>1</sub>)&nbsp;#<sub>4</sub>&nbsp;(G<sub>2</sub>, e<sub>2</sub>) admits matched-pair colorings whenever both marked cut edges share a common admissible type—in particular, <strong>for every endpoint-pair-preserving self-gluing (G, e)&nbsp;#<sub>4</sub>&nbsp;(G, e) along corresponding marked edges</strong>. Heterogeneous gluings or non-equivalent-edge self-gluings can fail even at &lambda;<sub>c</sub>=4: the cube Q<sub>3</sub> (Type I only) glued to the pentagonal prism P<sub>5</sub> (Type II only) gives 9 colorings mod S<sub>3</sub> and <strong>zero</strong> matched-pair colorings; similarly, gluing two copies of the 14-vertex pair-splitting graph H<sub>14</sub> along edges (0,6) (Type I only) and (1,10) (Type II only) gives &lambda;<sub>c</sub>=4, 14 colorings mod S<sub>3</sub>, and <strong>zero</strong> matched-pair colorings.</p>
+      <p>For self-gluings (G, e)&nbsp;#<sub>4</sub>&nbsp;(G, e), reversing the cyclic boundary (a<sub>1</sub>, a<sub>2</sub>, b<sub>1</sub>, b<sub>2</sub>) yields four planar cyclic shifts (two preserving, two splitting). Below are the exact results across all three edge orbits of C<sub>28</sub>(T<sub>d</sub>) and C<sub>20</sub> using the representative direct-reversal preserving bijection (b'<sub>2</sub>, b'<sub>1</sub>, a'<sub>2</sub>, a'<sub>1</sub>) and its one-step left cyclic rotation (b'<sub>1</sub>, a'<sub>2</sub>, a'<sub>1</sub>, b'<sub>2</sub>):</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Self-Gluing</th>
+            <th>Edge Orbit &amp; Representative Bijection</th>
+            <th class="r">n</th>
+            <th class="r">|T|/6</th>
+            <th class="r">|K|</th>
+            <th class="r">&beta;<sub>conn</sub></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="strong">C<sub>20</sub> #<sub>4</sub> C<sub>20</sub></td>
+            <td>Any edge, endpoint-pair-preserving (&lambda;<sub>c</sub> = 4)</td>
+            <td class="r num">36</td>
+            <td class="r num">96</td>
+            <td class="r num">2</td>
+            <td class="r num">2</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>20</sub> #<sub>4</sub> C<sub>20</sub></td>
+            <td>Any edge, endpoint-pair-splitting (&lambda;<sub>c</sub> = 4)</td>
+            <td class="r num">36</td>
+            <td class="r num">92</td>
+            <td class="r num">45</td>
+            <td class="r num">4</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>28</sub>(T<sub>d</sub>) #<sub>4</sub> C<sub>28</sub>(T<sub>d</sub>)</td>
+            <td>Apex-incident (5,5), pair-preserving</td>
+            <td class="r num">52</td>
+            <td class="r num">1,296</td>
+            <td class="r num">3</td>
+            <td class="r num">4</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>28</sub>(T<sub>d</sub>) #<sub>4</sub> C<sub>28</sub>(T<sub>d</sub>)</td>
+            <td>Apex-incident (5,5), pair-splitting</td>
+            <td class="r num">52</td>
+            <td class="r num">972</td>
+            <td class="r num">3</td>
+            <td class="r num">4</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>28</sub>(T<sub>d</sub>) #<sub>4</sub> C<sub>28</sub>(T<sub>d</sub>)</td>
+            <td>Hexagon-boundary (5,6), pair-preserving</td>
+            <td class="r num">52</td>
+            <td class="r num">576</td>
+            <td class="r num">3</td>
+            <td class="r num">4</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>28</sub>(T<sub>d</sub>) #<sub>4</sub> C<sub>28</sub>(T<sub>d</sub>)</td>
+            <td>Hexagon-boundary (5,6), pair-splitting</td>
+            <td class="r num">52</td>
+            <td class="r num">572</td>
+            <td class="r num">3</td>
+            <td class="r num">4</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>28</sub>(T<sub>d</sub>) #<sub>4</sub> C<sub>28</sub>(T<sub>d</sub>)</td>
+            <td>Inter-hexagon (5,5), pair-preserving</td>
+            <td class="r num">52</td>
+            <td class="r num">1,216</td>
+            <td class="r num">1</td>
+            <td class="r num">0</td>
+          </tr>
+          <tr>
+            <td class="strong">C<sub>28</sub>(T<sub>d</sub>) #<sub>4</sub> C<sub>28</sub>(T<sub>d</sub>)</td>
+            <td>Inter-hexagon (5,5), pair-splitting</td>
+            <td class="r num">52</td>
+            <td class="r num">1,212</td>
+            <td class="r num">6</td>
+            <td class="r num">4</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CONJECTURE, REPRODUCIBILITY & REFERENCES -->
+  <section class="sec grid">
+    <div class="span-7">
+      <h2>Universal fullerene bound remains an open conjecture</h2>
+      <blockquote class="conjecture">
+        <strong>Conjecture 7.1.</strong> Every fullerene graph G satisfies &beta;<sub>conn</sub>(G)&nbsp;&le;&nbsp;6, with equality achieved only when G contains tetrahedral pentagon triples (as in C<sub>28</sub>(T<sub>d</sub>)); every IPR fullerene satisfies &beta;<sub>conn</sub>(G)&nbsp;&le;&nbsp;4.
+      </blockquote>
+      <h3>Reproducibility</h3>
+      <p class="measure">
+        The companion script <span class="mono">verify_all.py</span> (Python 3 standard library only, runtime &approx;10&nbsp;s, always-active runtime checks) verifies the finite base graphs (C<sub>20</sub>, C<sub>28</sub>(T<sub>d</sub>), single-triangle insertion on C<sub>20</sub>, C<sub>30</sub>–C<sub>50</sub>, and C<sub>24</sub>–C<sub>48</sub>), all cap/belt counts and exact internal parity-class pairings for Lemmas A–D, the sixfold local sign counts, sector/cap connectivity, and closed periodic witnesses, the 2K<sub>4</sub>, Q<sub>3</sub>#<sub>4</sub>P<sub>5</sub>, and H<sub>14</sub> counterexamples, and all representative self-gluings in the table above. The C++17 engine <span class="mono">fullerene_beta_census.cpp</span> independently verifies the self-test suite and processes <span class="mono">planar_code</span> and plain-text <span class="mono">--adj</span> catalogues in exact brute-force mode or parity-lower-bound mode.
+      </p>
+    </div>
+    <div class="span-5">
+      <h2>References</h2>
+      <ol class="clean">
+        <li>M. Khovanov and L.-H. Robert, <em>Foam evaluation and Kronheimer–Mrowka theories</em>, Adv. Math. <strong>376</strong> (2021), 107433.</li>
+        <li>L. Vigneron, <em>Remarques sur les réseaux cubiques de classe 3 associés au problème des 4 couleurs</em>, C. R. Acad. Sci. Paris <strong>223</strong> (1946), 770–772.</li>
+        <li>K. Coolsaet, S. D'hondt, and J. Goedgebeur, <em>House of Graphs 2.0: A database of interesting graphs and more</em>, Discrete Appl. Math. <strong>325</strong> (2023), 97–107.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
