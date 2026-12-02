@@ -1,0 +1,11 @@
+name = "taitReconfiguration"
+version = "0.1.0"
+defaultTargets = ["Tait"]
+
+[[require]]
+name = "FourColorTheorem"
+git = "https://github.com/Harry-Tech-Guide/Lean-4-Four-Color-Theorem-Formalization.git"
+rev = "dfbd6a983161c9dc3e16f79d8d02af7d1183e1aa"
+
+[[lean_lib]]
+name = "Tait"

@@ -1,0 +1,17 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url":
+   "https://github.com/Harry-Tech-Guide/Lean-4-Four-Color-Theorem-Formalization.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "dfbd6a983161c9dc3e16f79d8d02af7d1183e1aa",
+   "name": "FourColorTheorem",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "dfbd6a983161c9dc3e16f79d8d02af7d1183e1aa",
+   "inherited": false,
+   "configFile": "lakefile.lean"}],
+ "name": "taitReconfiguration",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

@@ -8,6 +8,7 @@ AI4MATH collects fully AI-generated mathematics research as an experiment. The m
 
 - **Manuscript** · [PDF](Tait_Reconfig/Branching_Complexity_of_Tait_Coloring_Reconfiguration_on_Plane_Cubic_Graphs_and_Fullerenes.pdf) · [English](Tait_Reconfig/branching_reconfiguration_fullerenes.md) · [简体中文](Tait_Reconfig/branching_reconfiguration_fullerenes_cn.md)
 - **Interactive guides (HTML)** · [English](Tait_Reconfig/interactive_guide_branching_complexity_of_tait_coloring_reconfiguration_on_plane_cubic_graphs_and_fullerenes.html) · [简体中文](Tait_Reconfig/interactive_guide_branching_complexity_of_tait_coloring_reconfiguration_on_plane_cubic_graphs_and_fullerenes_CN.html). Download an HTML file from GitHub and open it in a browser with internet access.
+- **Lean 4 formalization** · [Build instructions, theorem index, and verification scope](Tait_Reconfig/lean/README.md) · [Lean source and audit scripts](Tait_Reconfig/lean/). The project covers the ten numbered results in Sections 2–6, including Proposition 6.1 via a pinned formalization of the Four Color Theorem. Some finite checks use `native_decide`. Conjecture 7.1 remains open.
 - **Source and verification code** · [LaTeX manuscript](Tait_Reconfig/branching_reconfiguration_fullerenes.tex) · [LaTeX and code (ZIP)](Tait_Reconfig/Branching_Complexity_of_Tait_Coloring_Reconfiguration_on_Plane_Cubic_Graphs_and_Fullerenes.zip) · [Python verification script](Tait_Reconfig/verify_all.py) · [C++ fullerene census](Tait_Reconfig/fullerene_beta_census.cpp)
 
 Future experiments may explore other mathematical problems.
