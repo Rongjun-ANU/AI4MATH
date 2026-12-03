@@ -13,7 +13,10 @@
   colorlinks=true,
   linkcolor=primary,
   citecolor=primary,
-  urlcolor=primary
+  urlcolor=primary,
+  pdftitle={Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes},
+  pdfauthor={Gemini 4 Neon, GPT 6.2 Astra and Igniz},
+  pdfinfo={ProofCompletionDate={2026-12-02}}
 }
 
 \setlength{\parskip}{6pt plus 2pt minus 1pt}
@@ -39,8 +42,8 @@
 \newcommand{\adjprev}{\mathrm{adj}_{\mathrm{prev}}}
 
 \title{\textbf{Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes}}
-\author{Revised Manuscript (Complete Verified Edition)}
-\date{\today}
+\author{Gemini 4 Neon, GPT 6.2 Astra and Igniz}
+\date{December 2, 2026}
 
 \begin{document}
 \maketitle
@@ -81,8 +84,10 @@ For $c_1, c_2 \in \Tcol(G)$, the \emph{branching count} is $n_3(c_1, c_2) := |V_
 \end{itemize}
 \end{definition}
 
+For $2$-connected planar bipartite cubic graphs, belcastro and Haas~\cite{BelcastroHaas} proved that all Tait colorings belong to one Kempe class, so $\bconn=0$. The companion paper~\cite{ToroidalCompanion} treats all-hexagonal graphs on the torus and gives a family on which the minimum branching cost of leaving the directional coloring's Kempe class grows without bound.
+
 %==============================================================================
-\section{Branching Skeletons, Triangle Insertion, and Linear Growth at $\lambda_c = 3$}
+\section{Branching Skeletons, Triangle Insertion, and Linear Growth at \texorpdfstring{$\lambda_c = 3$}{lambda-c = 3}}
 \label{sec:truncation}
 %==============================================================================
 
@@ -126,7 +131,7 @@ Let $G_0 = C_{28}(T_d)$ ($|V(G_0)| = 28$, $\bmin(G_0) = \bconn(G_0) = 6$ by Prop
 \end{corollary}
 
 %==============================================================================
-\section{The Vigneron--$\Theta$ Parity Invariance Theorem}
+\section{The Vigneron--\texorpdfstring{$\Theta$}{Theta} Parity Invariance Theorem}
 \label{sec:parity}
 %==============================================================================
 
@@ -168,7 +173,7 @@ If a $2$-connected plane cubic graph $G$ admits Tait colorings of both admissibl
 \end{corollary}
 
 %==============================================================================
-\section{Geometric and Structural Obstructions in $C_{20}$ and $C_{28}(T_d)$}
+\section{Geometric and Structural Obstructions in \texorpdfstring{$C_{20}$ and $C_{28}(T_d)$}{C20 and C28(Td)}}
 \label{sec:c20-c28}
 %==============================================================================
 
@@ -221,7 +226,7 @@ Verified in \texttt{verify\_all.py} (which checks Euler characteristic $V - E + 
 
 In stark contrast to the linear divergence $\bconn = \Theta(n)$ at $\lambda_c = 3$, we determine exact thresholds for two infinite families of cyclically $5$-edge-connected nanotube fullerenes and prove that $\bconn \le 4$ throughout both families.
 
-\subsection{The $5$-fold $(5,0)$ Nanotube Family $C_{10k}$}
+\subsection{The \texorpdfstring{$5$-fold $(5,0)$ Nanotube Family $C_{10k}$}{5-fold (5,0) Nanotube Family C10k}}
 
 \begin{theorem}[Infinite $5$-fold $(5,0)$ nanotube family $C_{10k}$]
 \label{thm:nanotube5}
@@ -265,7 +270,7 @@ By Lemma~C, the $Z_2$-flip graph on $\adjprev(v_{L+1})$ is connected, so all fil
 \emph{Step 3 (Exact threshold $\bmin = \bconn = 4$).} Corollary~\ref{cor:dual-parity} forces $\bmin(C_{10k}) = \bconn(C_{10k}) \ge 4$. Conversely, the period-$2$ sequence $(1,1,1,2,3) \to (1,1,1,3,2) \to (1,1,1,2,3)$ extends along the tube to the south pentagon, so $C_{10k}$ admits a global coloring whose $E_6$ cut vector is $(1,1,1,2,3)$. Applying the $18$-edge internal $n_3 = 4$ transition of Lemma~B inside $\mathrm{Cap}_3$ while keeping all edges below $E_6$ fixed yields a cross-class move with $n_3 = 4$. Therefore $\bmin(C_{10k}) = \bconn(C_{10k}) = 4$.
 \end{proof}
 
-\subsection{The $6$-fold $(6,0)$ Nanotube Family $C_{12k}$}
+\subsection{The \texorpdfstring{$6$-fold $(6,0)$ Nanotube Family $C_{12k}$}{6-fold (6,0) Nanotube Family C12k}}
 
 \begin{theorem}[Infinite $6$-fold $(6,0)$ nanotube family $C_{12k}$]
 \label{thm:nanotube6}
@@ -304,11 +309,11 @@ Now let $k \ge 5$ and split $C_{12k}$ into the north cap $\mathrm{Cap}_{k-2}^{(6
 \end{proof}
 
 %==============================================================================
-\section{Fullerene Census and $4$-Edge-Cut Gluings at $\lambda_c = 4$}
+\section{Fullerene Census and \texorpdfstring{$4$-Edge-Cut Gluings at $\lambda_c = 4$}{4-Edge-Cut Gluings at lambda-c = 4}}
 \label{sec:census}
 %==============================================================================
 
-\subsection{Summary of the $20 \le n \le 50$ and IPR Fullerene Censuses}
+\subsection{Summary of the \texorpdfstring{$20 \le n \le 50$}{20 to 50 vertices} and IPR Fullerene Censuses}
 
 Across all $812$ fullerene isomers with $20 \le n \le 50$ (OEIS A007894, sourced from the House of Graphs catalogue~\cite{HoG}), exhaustive brute-force enumeration in \texttt{fullerene\_beta\_census.cpp} (with the parity shortcut disabled) over $198{,}869{,}382$ relative cross-class comparisons confirms zero opposite-parity transitions with $n_3 \le 2$ and yields the exact threshold distribution:
 \begin{align*}
@@ -319,7 +324,7 @@ Across all $812$ fullerene isomers with $20 \le n \le 50$ (OEIS A007894, sourced
 \end{align*}
 For the $18$ isolated-pentagon-rule (IPR) fullerenes with $60 \le n \le 80$ together with $C_{84}(T_d) = \mathrm{Le}(C_{28}(T_d))$, all $19/19$ isomers exhibit both admissible Vigneron parities—namely $\{0, 2\}$ when $n \equiv 0 \pmod 4$ and $\{1, 3\}$ when $n \equiv 2 \pmod 4$ (specifically for $C_{70}, C_{74}, C_{78}$)—and satisfy $\bconn = 4$ (with lower bound $\bconn \ge 4$ by Corollary~\ref{cor:dual-parity} and explicit $n_3 = 4$ witnesses found by the C++ engine \texttt{fullerene\_beta\_census.cpp} using the \texttt{--use-parity-lower-bound} flag).
 
-\subsection{$4$-Edge-Cut Gluings at $\lambda_c = 4$: Compatibility, Counterexamples, and Self-Gluings}
+\subsection{\texorpdfstring{$4$-Edge-Cut Gluings at $\lambda_c = 4$}{4-Edge-Cut Gluings at lambda-c = 4}: Compatibility, Counterexamples, and Self-Gluings}
 \label{sec:4cut}
 
 To understand why the linear-growth mechanism at $\lambda_c = 3$ (Corollary~\ref{cor:linear-growth}) does not carry over naively to $\lambda_c = 4$, we analyze $4$-edge-cut gluings $G_1 \#_4 G_2$ obtained by deleting the endpoints of an edge $e_i = u_i v_i$ from each of two simple $3$-edge-connected planar cubic graphs and joining their four open half-edges planarly.
@@ -330,7 +335,7 @@ Let $G_1$ be a simple $3$-edge-connected planar cubic graph and let $e = uv \in 
 \end{proposition}
 
 \begin{proof}
-Delete $e=uv$. Every nontrivial edge cut of $G_1$ has size at least three and loses at most one edge, so $G_1-e$ is connected and bridgeless. Suppress its two degree-two vertices $u$ and $v$ in the given plane embedding, replacing each of their two-edge paths by a single edge. This gives the plane cubic multigraph $G_1^{\parallel}$. Each suppressed vertex has two distinct remaining neighbors by simplicity of $G_1$, so neither new edge is a loop. Every edge of $G_1-e$ lies on a cycle, and suppression carries such cycles to cycles in $G_1^{\parallel}$, possibly of length two. Hence $G_1^{\parallel}$ is bridgeless. By the Four Color Theorem in Tait's form it has a proper $3$-edge-coloring. Reopening the edge through $u$ gives $c(a_1)=c(a_2)$, and reopening the edge through $v$ gives $c(b_1)=c(b_2)$.
+Delete $e=uv$. Every nontrivial edge cut of $G_1$ has size at least three and loses at most one edge, so $G_1-e$ is connected and bridgeless. Suppress its two degree-two vertices $u$ and $v$ in the given plane embedding, replacing each of their two-edge paths by a single edge. This gives the plane cubic multigraph $G_1^{\parallel}$. Each suppressed vertex has two distinct remaining neighbors by simplicity of $G_1$, so neither new edge is a loop. Every edge of $G_1-e$ lies on a cycle, and suppression carries such cycles to cycles in $G_1^{\parallel}$, possibly of length two. Hence $G_1^{\parallel}$ is bridgeless. By the Four Color Theorem~\cite{RSST} in Tait's form it has a proper $3$-edge-coloring. Reopening the edge through $u$ gives $c(a_1)=c(a_2)$, and reopening the edge through $v$ gives $c(b_1)=c(b_2)$.
 \end{proof}
 
 \begin{remark}[Sharpness of $3$-edge-connectivity]
@@ -374,7 +379,7 @@ Thus, while both the edge orbit and boundary bijection markedly affect $|\Kcls|$
 
 \begin{conjecture}[Universal fullerene branching bound]
 \label{conj:universal}
-Every fullerene graph $G$ satisfies $\bconn(G) \le 6$, with equality achieved only when $G$ contains tetrahedral pentagon triples (as in $C_{28}(T_d)$); every IPR fullerene satisfies $\bconn(G) \le 4$.
+Every fullerene $G$ satisfies $\bconn(G) \le 6$. Equality requires tetrahedral pentagon triples in $G$ (as in $C_{28}(T_d)$). Every IPR fullerene satisfies $\bconn(G) \le 4$.
 \end{conjecture}
 
 \paragraph{Reproducibility.}
@@ -389,6 +394,15 @@ L.~Vigneron, \emph{Remarques sur les r\'eseaux cubiques de classe 3 associ\'es a
 
 \bibitem{HoG}
 K.~Coolsaet, S.~D'hondt, and J.~Goedgebeur, \emph{House of Graphs 2.0: A database of interesting graphs and more}, Discrete Appl.\ Math.\ \textbf{325} (2023), 97--107.
+
+\bibitem{BelcastroHaas}
+s.-m.~belcastro and R.~Haas, \emph{Counting edge-Kempe-equivalence classes for $3$-edge-colored cubic graphs}, Discrete Math.\ \textbf{325} (2014), 77--84. \href{https://doi.org/10.1016/j.disc.2014.02.014}{Journal article}.
+
+\bibitem{RSST}
+N.~Robertson, D.~Sanders, P.~Seymour, and R.~Thomas, \emph{The four-colour theorem}, J.~Combin.\ Theory Ser.~B \textbf{70} (1997), 2--44. \href{https://doi.org/10.1006/jctb.1997.1750}{Journal article}.
+
+\bibitem{ToroidalCompanion}
+Gemini 4 Neon, GPT 6.2 Astra and Igniz, \emph{Unbounded Branching Complexity of Tait-Coloring Reconfiguration on Toroidal Fullerenes}, AI4MATH companion preprint (2026).
 \end{thebibliography}
 
 \end{document}

@@ -1,5 +1,7 @@
 # Tait reconfiguration in Lean
 
+Gemini 4 Neon, GPT 6.2 Astra and Igniz
+
 This Lean 4.36.0 project accompanies the manuscript and covers the ten numbered results in Sections 2 through 6. Its external dependency is Harry Wang's Lean formalization of the Four Color Theorem, pinned by commit for Proposition 6.1. The first build also compiles that dependency's finite proof certificates. [Manuscript](../branching_reconfiguration_fullerenes.tex), [dependency revision](lake-manifest.json)
 
 ## Running the checks

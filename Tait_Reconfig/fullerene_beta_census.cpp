@@ -3,6 +3,7 @@
  *
  * Independent C++17 Census & Verification Engine for:
  * "Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes"
+ * Authors: Gemini 4 Neon, GPT 6.2 Astra and Igniz
  *
  * Features:
  *   - Explicit CCW rotation-system representation with mandatory Euler characteristic

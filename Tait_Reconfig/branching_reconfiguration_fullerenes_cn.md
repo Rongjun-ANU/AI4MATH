@@ -1,6 +1,8 @@
 # 平面立方图与富勒烯上泰特着色重构的分叉复杂度
 
-**修订终稿（已通过审稿验证版）**
+**Gemini 4 Neon, GPT 6.2 Astra and Igniz**
+
+2026 年 12 月 2 日
 
 ## 摘要
 
@@ -24,6 +26,8 @@ $$H = \mathrm{supp}(c_1 + c_2) := \{ e \in E : c_1(e) \neq c_2(e) \}。$$
 - 当 $k = 0$ 时，$H$ 是若干互不相交的双色（Kempe）交替圈之并；$\mathcal{R}_0(G)$ 模全局颜色置换 $S_3$ 的连通分量构成 *Kempe 等价类*集合 $\mathcal{K}(G)$。
 - 对两个类 $K_i, K_j \in \mathcal{K}(G)$，定义*类间分叉距离* $b(K_i, K_j) := \min \{ n_3(c_1, \sigma \circ c_2) : c_1 \in K_i,\; c_2 \in K_j,\; \sigma \in S_3 \}$。
 - 当 $|\mathcal{K}(G)| \le 1$ 时令 $\beta_{\min}(G) = \beta_{\mathrm{conn}}(G) = 0$；当 $|\mathcal{K}(G)| \ge 2$ 时，定义 $\beta_{\min}(G) := \min_{i \neq j} b(K_i, K_j)$，以及*重构分叉阈值* $\beta_{\mathrm{conn}}(G) := \min \{ k \ge 0 : \mathcal{R}_k(G) \text{ 连通} \}$，其等于以 $b(K_i, K_j)$ 为边权的完全图在 $\mathcal{K}(G)$ 上的极小极大生成树权值。
+
+belcastro 和 Haas [4] 证明，任何 $2$-连通平面二分立方图的所有泰特着色都属于同一个 Kempe 等价类，因此 $\beta_{\mathrm{conn}}=0$。配套论文 [6] 研究环面上各面均为六边形的图，并构造了一个图族，其中离开方向着色所属 Kempe 类所需的最小分叉数趋于无穷。
 
 ---
 
@@ -159,7 +163,7 @@ $$\pi(c) := N_+(c) \bmod 4 \in \{0, 1, 2, 3\}。$$
 
 **命题 6.1（单因子同色对边界着色的存在性）。** 设 $G_1$ 为简单 $3$-边连通平面立方图，$e = uv \in E(G_1)$。删去 $u, v$ 得到带开放半边 $a_1, a_2$（原连 $u$）与 $b_1, b_2$（原连 $v$）的平面 $4$-边界构件。则该构件恒允许满足 $c(a_1) = c(a_2)$ 且 $c(b_1) = c(b_2)$ 的泰特着色。
 
-*证明。* 删去 $e=uv$。$G_1$ 的每个非平凡边割至多失去一条边，故仍至少含两条边。沿原平面嵌入缩并 $G_1-e$ 的两个二度顶点 $u,v$，得到平面立方多重图 $G_1^{\parallel}$。由 $G_1$ 的简单性，每个被缩并的顶点均有两个不同的剩余邻点，故新边均非自环。$G_1-e$ 的每条边均在某个圈上，缩并后这些圈仍为圈，其中可能出现长度为二的圈。因此 $G_1^{\parallel}$ 无桥。由四色定理的 Tait 形式，该图存在正常 $3$-边着色。将两条新边分别切开，即得 $c(a_1)=c(a_2)$ 和 $c(b_1)=c(b_2)$。$\square$
+*证明。* 删去 $e=uv$。$G_1$ 的每个非平凡边割至多失去一条边，故仍至少含两条边。沿原平面嵌入缩并 $G_1-e$ 的两个二度顶点 $u,v$，得到平面立方多重图 $G_1^{\parallel}$。由 $G_1$ 的简单性，每个被缩并的顶点均有两个不同的剩余邻点，故新边均非自环。$G_1-e$ 的每条边均在某个圈上，缩并后这些圈仍为圈，其中可能出现长度为二的圈。因此 $G_1^{\parallel}$ 无桥。由四色定理 [5] 的 Tait 形式，该图存在正常 $3$-边着色。将两条新边分别切开，即得 $c(a_1)=c(a_2)$ 和 $c(b_1)=c(b_2)$。$\square$
 
 - **$3$-边连通性的紧致性（$2K_4$ 反例）：** 将两份 $K_4 - e$ 用 $x_1 x_2, y_1 y_2$ 相连得简单无桥平面立方图；删去 $x_1 x_2$ 端点后流守恒强制 $c(a_1) + c(a_2) + c(y_1 y_2) = 0$，故所有填充均满足 $c(a_1) \neq c(a_2)$。
 - **Type I 与 Type II 兼容性：** 同色对边界着色分 **Type I**（四边全同色）与 **Type II**（两对各同色但彼此异色）。保端点配对粘合 $(G_1, e_1) \#_4 (G_2, e_2)$ 允许匹配对着色，当且仅当两条标记割边共享同一种允许类型——特别地，**对任意简单 $3$-边连通平面立方图沿对应标记边的保配对自粘合 $(G, e) \#_4 (G, e)$ 恒成立**。
@@ -184,7 +188,7 @@ $$\pi(c) := N_+(c) \bmod 4 \in \{0, 1, 2, 3\}。$$
 
 ## 7. 猜想与可复现性
 
-**猜想 7.1（富勒烯通用分叉上界）。** 所有富勒烯图 $G$ 均满足 $\beta_{\mathrm{conn}}(G) \le 6$，且仅当 $G$ 包含四面体五边形三元组（如 $C_{28}(T_d)$）时取等号；所有 IPR 富勒烯均满足 $\beta_{\mathrm{conn}}(G) \le 4$。
+**猜想 7.1（富勒烯通用分叉上界）。** 所有富勒烯图 $G$ 均满足 $\beta_{\mathrm{conn}}(G) \le 6$。取等号时，$G$ 必须包含四面体五边形三元组（如 $C_{28}(T_d)$）。所有 IPR 富勒烯均满足 $\beta_{\mathrm{conn}}(G) \le 4$。
 
 **可复现性。** 配套脚本 `verify_all.py`（仅依赖 Python 3 标准库，运行耗时约 $10\text{ s}$，采用永不因 `-O` 禁用的运行时校验）验证了所有基础有限图（$C_{20}$、$C_{28}(T_d)$、$C_{20}$ 单三角插入、$C_{30}$–$C_{50}$ 与 $C_{24}$–$C_{48}$）、引理 A–D 的全部帽/带计数与精确内部宇称-类大小配对、6-重局部符号计数、扇区/帽连通性与闭图周期见证、$2K_4$/$Q_3 \#_4 P_5$/$H_{14}$ 反例，以及表 1 中的全部代表性自粘合。C++17 普查引擎 `fullerene_beta_census.cpp` 独立验证内置自测集，并支持在纯暴力模式（默认）或宇称下界加速模式（`--use-parity-lower-bound`）下处理 `planar_code` 与纯文本 `--adj` 图库。
 
@@ -195,3 +199,6 @@ $$\pi(c) := N_+(c) \bmod 4 \in \{0, 1, 2, 3\}。$$
 1. M. Khovanov and L.-H. Robert, *Foam evaluation and Kronheimer–Mrowka theories*, Adv. Math. **376** (2021), 107433.
 2. L. Vigneron, *Remarques sur les réseaux cubiques de classe 3 associés au problème des 4 couleurs*, C. R. Acad. Sci. Paris **223** (1946), 770–772.
 3. K. Coolsaet, S. D'hondt, and J. Goedgebeur, *House of Graphs 2.0: A database of interesting graphs and more*, Discrete Appl. Math. **325** (2023), 97–107.
+4. s.-m. belcastro and R. Haas, *Counting edge-Kempe-equivalence classes for $3$-edge-colored cubic graphs*, Discrete Math. **325** (2014), 77–84. [DOI](https://doi.org/10.1016/j.disc.2014.02.014).
+5. N. Robertson, D. Sanders, P. Seymour, and R. Thomas, *The four-colour theorem*, J. Combin. Theory Ser. B **70** (1997), 2–44. [DOI](https://doi.org/10.1006/jctb.1997.1750).
+6. Gemini 4 Neon, GPT 6.2 Astra and Igniz, *Unbounded Branching Complexity of Tait-Coloring Reconfiguration on Toroidal Fullerenes*, AI4MATH 配套预印本 (2026).

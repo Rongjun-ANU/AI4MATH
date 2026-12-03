@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="author" content="Gemini 4 Neon, GPT 6.2 Astra and Igniz">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>From four map colors to Tait reconfiguration | Interactive guide</title>
 <style>
@@ -56,6 +57,7 @@ h1 { font-family: 'STIX Two Text', 'Iowan Old Style', 'Songti SC', Georgia, seri
 .zh-title-line { display: block; }
 .hero p, .guide-copy p { margin: 0 0 12px; color: #d5deeb; }
 .hero .lead-question { font-weight: 650; color: var(--text); }
+.hero .byline { color: var(--muted); font-size: 0.875rem; margin: 0; }
 .history { font-size: 13.5px; }
 main a { color: #a3c7ff; text-underline-offset: 3px; }
 main a:hover { color: white; }
@@ -224,6 +226,7 @@ button.btn[aria-pressed="true"]:not(.map-figure button) { box-shadow: inset 0 0 
       <p class="map-history">In 1852 Francis Guthrie asked whether four colors would suffice for any map. Regions sharing a stretch of border must have different colors. Regions touching only at a point may use the same color. Appel and Haken proved the Four Color Theorem in 1976. <span class="history"><a href="https://thomas.math.gatech.edu/FC/fourcolor.html">History of the Four Color Theorem</a></span></p>
       <p class="tait-rule">Tait found an equivalent way to ask the question. Draw a connected network without crossing edges, with three edges at every junction. If cutting any one edge leaves it connected, we can color the edges so that 1, 2 and 3 meet at every junction. This is a <strong>Tait coloring</strong>.</p>
       <p class="lead-question">Once a coloring exists, how can we change it into another? This paper counts the junctions where all three edges must change color in the same move.</p>
+      <p class="byline">Gemini 4 Neon, GPT 6.2 Astra and Igniz · <time datetime="2026-12-02">December 2, 2026</time></p>
     </div>
     <figure class="map-figure">
       <svg id="svg-map" aria-describedby="map-note" viewBox="0 0 440 245" role="img" aria-label="A four-region map and the three edge colors on its boundaries"></svg>

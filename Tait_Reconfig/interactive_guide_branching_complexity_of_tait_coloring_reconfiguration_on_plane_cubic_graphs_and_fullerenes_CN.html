@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="author" content="Gemini 4 Neon, GPT 6.2 Astra and Igniz">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>从地图四色到泰特着色重构 | 交互指南</title>
 <style>
@@ -56,6 +57,7 @@ h1 { font-family: 'STIX Two Text', 'Iowan Old Style', 'Songti SC', Georgia, seri
 .zh-title-line { display: block; }
 .hero p, .guide-copy p { margin: 0 0 12px; color: #d5deeb; }
 .hero .lead-question { font-weight: 650; color: var(--text); }
+.hero .byline { color: var(--muted); font-size: 0.875rem; margin: 0; }
 .history { font-size: 13.5px; }
 main a { color: #a3c7ff; text-underline-offset: 3px; }
 main a:hover { color: white; }
@@ -224,6 +226,7 @@ button.btn[aria-pressed="true"]:not(.map-figure button) { box-shadow: inset 0 0 
       <p class="map-history">1852 年，弗朗西斯·格思里提出一个问题：给任意一幅平面地图着色，四种颜色够用吗？共用一段边界的区域必须异色，只在一点相接的区域可以同色。1976 年，阿佩尔和哈肯证明了四色定理。 <span class="history"><a href="https://thomas.math.gatech.edu/FC/fourcolor.html">四色定理的历史</a></span></p>
       <p class="tait-rule">泰特把这个问题转化成了给边着色的问题。在平面上画一个边不交叉的连通网络，每个顶点有三条边。只要剪断任意一条边后网络仍连通，就能让每个顶点的三条边分别取 1、2、3 三种颜色。这就是<strong>泰特着色</strong>。</p>
       <p class="lead-question">有了一个合法着色，怎样才能变成另一个？本文数的是，一步换色时，有多少个顶点的三条边需要同时换色。</p>
+      <p class="byline">Gemini 4 Neon, GPT 6.2 Astra and Igniz · <time datetime="2026-12-02">2026 年 12 月 2 日</time></p>
     </div>
     <figure class="map-figure">
       <svg id="svg-map" aria-describedby="map-note" viewBox="0 0 440 245" role="img" aria-label="四个区域构成的地图及其边界的三色着色"></svg>

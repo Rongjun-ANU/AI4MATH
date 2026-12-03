@@ -1,6 +1,8 @@
 # Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes
 
-**Revised Manuscript (Accepted Verified Edition)**
+**Gemini 4 Neon, GPT 6.2 Astra and Igniz**
+
+December 2, 2026
 
 ## Abstract
 
@@ -24,6 +26,8 @@ Because $c_1$ and $c_2$ both satisfy the $\mathbb{Z}_2^2$-flow condition at ever
 - At $k = 0$, $H$ is a vertex-disjoint union of bicolored (Kempe) alternating cycles; the connected components of $\mathcal{R}_0(G)$ (modulo global color permutations $S_3$) form the set $\mathcal{K}(G)$ of *Kempe equivalence classes*.
 - For two classes $K_i, K_j \in \mathcal{K}(G)$, their *inter-class branching distance* is $b(K_i, K_j) := \min \{ n_3(c_1, \sigma \circ c_2) : c_1 \in K_i,\; c_2 \in K_j,\; \sigma \in S_3 \}$.
 - When $|\mathcal{K}(G)| \le 1$, set $\beta_{\min}(G) = \beta_{\mathrm{conn}}(G) = 0$. When $|\mathcal{K}(G)| \ge 2$, define $\beta_{\min}(G) := \min_{i \neq j} b(K_i, K_j)$ and the *reconfiguration branching threshold* $\beta_{\mathrm{conn}}(G) := \min \{ k \ge 0 : \mathcal{R}_k(G) \text{ is connected} \}$, which equals the minimax spanning tree weight on $\mathcal{K}(G)$ with edge weights $b(K_i, K_j)$.
+
+For $2$-connected planar bipartite cubic graphs, belcastro and Haas [4] proved that all Tait colorings belong to one Kempe class, so $\beta_{\mathrm{conn}}=0$. The companion paper [6] treats all-hexagonal graphs on the torus and gives a family on which the minimum branching cost of leaving the directional coloring's Kempe class grows without bound.
 
 ---
 
@@ -159,7 +163,7 @@ For all $18$ IPR fullerenes with $60 \le n \le 80$ plus $C_{84}(T_d) = \mathrm{L
 
 **Proposition 6.1 (Admissibility of equal-pair boundary colorings on a single factor).** Let $G_1$ be a simple $3$-edge-connected planar cubic graph and $e = uv \in E(G_1)$. Deleting $u$ and $v$ leaves a planar $4$-boundary gadget with open half-edges $a_1, a_2$ (at $u$) and $b_1, b_2$ (at $v$). Then this gadget always admits a Tait coloring satisfying $c(a_1) = c(a_2)$ and $c(b_1) = c(b_2)$.
 
-*Proof.* Delete $e=uv$. Every nontrivial cut of $G_1$ loses at most one edge and therefore still has size at least two. Suppress the two degree-two vertices $u$ and $v$ of $G_1-e$ in the given plane embedding to obtain the cubic multigraph $G_1^{\parallel}$. Simplicity gives each suppressed vertex two distinct remaining neighbors, so neither new edge is a loop. Every edge of $G_1-e$ lies on a cycle, and these cycles survive suppression, possibly as cycles of length two. Thus $G_1^{\parallel}$ is bridgeless. The Four Color Theorem in Tait's form gives a proper $3$-edge-coloring. Reopening the two new edges gives $c(a_1)=c(a_2)$ and $c(b_1)=c(b_2)$. $\square$
+*Proof.* Delete $e=uv$. Every nontrivial cut of $G_1$ loses at most one edge and therefore still has size at least two. Suppress the two degree-two vertices $u$ and $v$ of $G_1-e$ in the given plane embedding to obtain the cubic multigraph $G_1^{\parallel}$. Simplicity gives each suppressed vertex two distinct remaining neighbors, so neither new edge is a loop. Every edge of $G_1-e$ lies on a cycle, and these cycles survive suppression, possibly as cycles of length two. Thus $G_1^{\parallel}$ is bridgeless. The Four Color Theorem [5] in Tait's form gives a proper $3$-edge-coloring. Reopening the two new edges gives $c(a_1)=c(a_2)$ and $c(b_1)=c(b_2)$. $\square$
 
 - **Sharpness of $3$-edge-connectivity ($2K_4$ counterexample):** Joining two copies of $K_4 - e$ by $x_1 x_2$ and $y_1 y_2$ gives a simple bridgeless planar cubic graph in which deleting the endpoints of $x_1 x_2$ forces $c(a_1) + c(a_2) + c(y_1 y_2) = 0$, hence $c(a_1) \neq c(a_2)$ in every filling.
 - **Type I vs. Type II compatibility:** Equal-pair colorings split into **Type I** ($c(a_1) = c(a_2) = c(b_1) = c(b_2)$) and **Type II** ($c(a_1) = c(a_2) \neq c(b_1) = c(b_2)$). An endpoint-pair-preserving gluing $(G_1, e_1) \#_4 (G_2, e_2)$ admits matched-pair colorings whenever the two marked cut edges share a common admissible type—in particular, **for every endpoint-pair-preserving self-gluing $(G, e) \#_4 (G, e)$ along corresponding marked edges**.
@@ -184,7 +188,7 @@ For self-gluings $(G, e) \#_4 (G, e)$, reversing $(a_1, a_2, b_1, b_2)$ yields f
 
 ## 7. Conjectures and Reproducibility
 
-**Conjecture 7.1 (Universal fullerene branching bound).** Every fullerene graph $G$ satisfies $\beta_{\mathrm{conn}}(G) \le 6$, with equality achieved only when $G$ contains tetrahedral pentagon triples (as in $C_{28}(T_d)$); every IPR fullerene satisfies $\beta_{\mathrm{conn}}(G) \le 4$.
+**Conjecture 7.1 (Universal fullerene branching bound).** Every fullerene $G$ satisfies $\beta_{\mathrm{conn}}(G) \le 6$. Equality requires tetrahedral pentagon triples in $G$ (as in $C_{28}(T_d)$). Every IPR fullerene satisfies $\beta_{\mathrm{conn}}(G) \le 4$.
 
 **Reproducibility.** The companion script `verify_all.py` (Python 3 standard library only, runtime $\approx 10\text{ s}$, with always-active runtime checks) verifies the finite base graphs ($C_{20}$, $C_{28}(T_d)$, single-triangle insertion on $C_{20}$, $C_{30}$–$C_{50}$, and $C_{24}$–$C_{48}$), all cap/belt counts and exact internal parity-class pairings for Lemmas A–D, the sixfold local sign counts, sector/cap connectivity, and closed periodic witnesses, the $2K_4$, $Q_3 \#_4 P_5$, and $H_{14}$ counterexamples, and all representative self-gluings in Table 1. The C++17 census engine `fullerene_beta_census.cpp` independently verifies the self-test suite and processes `planar_code` and plain-text `--adj` catalogues in exact brute-force mode (default) or parity-lower-bound mode (`--use-parity-lower-bound`).
 
@@ -195,3 +199,6 @@ For self-gluings $(G, e) \#_4 (G, e)$, reversing $(a_1, a_2, b_1, b_2)$ yields f
 1. M. Khovanov and L.-H. Robert, *Foam evaluation and Kronheimer–Mrowka theories*, Adv. Math. **376** (2021), 107433.
 2. L. Vigneron, *Remarques sur les réseaux cubiques de classe 3 associés au problème des 4 couleurs*, C. R. Acad. Sci. Paris **223** (1946), 770–772.
 3. K. Coolsaet, S. D'hondt, and J. Goedgebeur, *House of Graphs 2.0: A database of interesting graphs and more*, Discrete Appl. Math. **325** (2023), 97–107.
+4. s.-m. belcastro and R. Haas, *Counting edge-Kempe-equivalence classes for $3$-edge-colored cubic graphs*, Discrete Math. **325** (2014), 77–84. [DOI](https://doi.org/10.1016/j.disc.2014.02.014).
+5. N. Robertson, D. Sanders, P. Seymour, and R. Thomas, *The four-colour theorem*, J. Combin. Theory Ser. B **70** (1997), 2–44. [DOI](https://doi.org/10.1006/jctb.1997.1750).
+6. Gemini 4 Neon, GPT 6.2 Astra and Igniz, *Unbounded Branching Complexity of Tait-Coloring Reconfiguration on Toroidal Fullerenes*, AI4MATH companion preprint (2026).

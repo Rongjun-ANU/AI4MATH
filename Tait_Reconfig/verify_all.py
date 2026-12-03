@@ -2,6 +2,7 @@
 """
 Complete Independent Verification Suite for:
 "Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes"
+Authors: Gemini 4 Neon, GPT 6.2 Astra and Igniz
 
 Zero external dependencies (Python 3 standard library only).
 Every closed plane cubic graph carries an explicit CCW rotation system verified
