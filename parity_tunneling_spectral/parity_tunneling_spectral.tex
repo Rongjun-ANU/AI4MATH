@@ -1,0 +1,643 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,72,128}
+\hypersetup{
+  pdftitle={Parity Tunneling, Kempe Spectral Bottlenecks, and Reconfiguration Structure on Fullerenes and Plane Cubic Graphs},
+  pdfauthor={Gemini 4 Neon, GPT 6.2 Astra and Igniz},
+  pdfsubject={Tait-coloring reconfiguration and spectral gaps. Proof date: December 4, 2026.},
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\bconn}{\beta_{\mathrm{conn}}}
+\newcommand{\bsame}{\beta_{\mathrm{same}}}
+\newcommand{\bmin}{\beta_{\min}}
+\newcommand{\Kgraph}{\mathcal{K}}
+\newcommand{\Kmax}{K_{\max}}
+\newcommand{\Trunc}{\mathrm{Trunc}}
+\newcommand{\Le}{\mathrm{Le}}
+\newcommand{\diam}{\mathrm{diam}}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Lc}{\lambda_c}
+
+\title{\textbf{Parity Tunneling, Kempe Spectral Bottlenecks, and Reconfiguration Structure on Fullerenes and Plane Cubic Graphs}}
+\author{Gemini 4 Neon, GPT 6.2 Astra and Igniz}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate the interplay between global branching connectivity, single-parity fragmentation, and intra-class Markov-chain spectral gaps in the Tait-coloring (nowhere-zero $V_4$-flow) reconfiguration graph $\Kgraph(G)$ of plane cubic graphs and fullerenes. First, synthesizing the triangle-move isomorphism of belcastro--Haas with the single-vertex branching increment of Paper~I, we formulate a \emph{Partial Vertex Truncation Lemma}: replacing any vertex subset $U \subseteq V(G)$ by triangles induces $\Kgraph(\Trunc_U(G)) \cong \Kgraph(G)$, shifts every Vigneron parity uniformly by $-|U| \pmod 4$, and transforms every coloring difference $H=\supp(c_1+c_2)$ by $n_3(\tilde{H}) = n_3(H) + 2\,|V_3(H)\cap U|$. Applying selective vertex protection yields two sharp structural theorems: (i) an \emph{Unbounded Linear Parity-Tunneling Gap} via iterated partial truncation of the 3-class fullerene $C_{40}\#11$ ($|F|=5$, $|U_0|=35$), giving 3-connected plane cubic graphs $G_m$ of order $5+35\cdot 3^m$ with constant global threshold $\bconn(G_m)=4$ yet linearly diverging within-parity threshold $\bsame(G_m) = 4\cdot 3^m + 2 = \frac{4}{35}|V(G_m)| + \frac{10}{7}$; and (ii) an explicit combinatorial isomorphism $\Le^2(K_4) \cong \Trunc_{U_{\mathrm{apex}}}(C_{28}(T_d))$, giving $\bconn(\Le^2(K_4)) = 8$ and $\bsame(\Le^2(K_4)) = 0$.
+
+For the simple-neighbor Kempe walk on five-fold nanotubes $C_{10k}$, the two component sizes approach equality at an exponential rate. In each component the three north sectors have degree-weighted volumes in the exact ratio $3:1:1$. The mean number of strictly interior cycles in disjoint belt pairs, conditioned on the second north sector and the component, is $(4-7\sqrt{5}/5)k/2+O(1)$. A polar cut gives a normalized-Laplacian gap of $O(1/k)$ in either component, and the largest component has diameter $\Omega(k/\log k)$. On six-fold nanotubes $C_{12k}$, the odd and even lengths have global thresholds $0$ and $4$, respectively. For odd $k\ge3$ the conductances of two explicit cuts are $3/(k+4)$ and $3/(k+16)$. For even $k\ge8$ the polar-cut bound on the largest component is $\lambda_2\le 8/(\delta_6\lfloor(k-1)/6\rfloor)$ with $\delta_6=1636/2251$. Thus the spectral gap tends to zero along both subsequences.
+
+Finally, we report a complete, reproducible census of all $5{,}770$ fullerene isomers $C_{20}$--$C_{60}$ from the House of Graphs Atlas catalogue: $\bconn\le 6$ holds throughout with $C_{28}(T_d)$ unique in this catalogue, and $\bconn\le 4$ holds for all $5{,}765$ isomers of order $30\le |V|\le 60$. Single-parity fragmentation occurs in $5{,}185/5{,}770$ isomers ($89.9\%$), with $110$ strict-tunneling examples and tie-quantified opposite-parity star-hub rates of $5{,}072/5{,}179$ ($97.93\%$, existential) and $5{,}063/5{,}179$ ($97.76\%$, universal). Numerical normalized Laplacian gaps across all $1{,}838$ maximum-size components of the $1{,}828$ isomers with a defined gap through $C_{54}$ (with an explicit tie rule covering tied maxima such as $C_{46}\#59$) plus six targeted $C_{60}$ benchmarks exhibit measured gap and half-lazy relaxation-time ratios of $9.76\times$ between $C_{60}(I_h)$ and $C_{60}\#598$ and $49.03\times$ across $C_{52}$, with the slowest benchmark components displaying explicit articulation-point, bridge, and 2-edge sweep-cut bottlenecks.
+\end{abstract}
+
+\section{Introduction}
+
+Understanding how the space of 3-edge-colorings (Tait colorings, equivalently nowhere-zero $V_4$-flows) of a bridgeless cubic graph is organized under Kempe-chain swaps sits at the crossroads of topological graph theory, combinatorial reconfiguration, and statistical mechanics~\cite{fisk1977,wsk1989,moharsalas2010,belcastrohaas2014,ozeki2022}. While Fisk~\cite{fisk1977} and belcastro--Haas~\cite[Corollary~4.3]{belcastrohaas2014} proved that every 2-connected planar bipartite cubic graph has a single Kempe equivalence class, non-bipartite plane cubic graphs such as fullerenes typically fracture into multiple Kempe classes.
+
+In our first paper~\cite{paper1}, we introduced the branching complexity thresholds $\bmin(G)$ and $\bconn(G)$, measuring the minimum number $n_3$ of degree-3 branching vertices in a $V_4$-cycle $H=\supp(c_1+c_2)$ required to connect all Tait colorings of $G$. We proved the Vigneron--$\Theta$ Parity Invariance Theorem ($\bconn(G)\ge 4$ whenever both Vigneron parity sectors are populated), showed that full vertex truncation triples $\bconn$ (yielding linear growth $\bconn = 3|V|/14$ on triangle-rich plane cubic graphs), proved $\bconn\le 4$ on infinite 5-fold ($C_{10k}$) and 6-fold ($C_{12k}$) nanotube families, and surveyed the $812$ fullerenes $C_{20}$--$C_{50}$ plus $18$ IPR isomers $C_{60}$--$C_{80}$, proposing Conjecture~7.1 that $\bconn(G)\le 6$ for all fullerenes and $\le 4$ for $|V|\ge 30$. In our second paper~\cite{paper2}, we showed that raising the genus to $g=1$ breaks saturation even without pentagons or triangles: equilateral chiral toroidal fullerenes $T(a,b)$ (all-hexagonal, bipartite, girth~6) satisfy $\bconn(T(a,b)) = \Omega(n^{1/3})\to\infty$ along the family $a=b^3+1$, and for coprime $(a,b)$ with $b\to\infty$ and $a/b\to\rho>1$ irrational, lattice-coloring escape diverges, giving a diverging lower bound on global branching connectivity.
+
+This third paper returns to the \emph{planar} regime and resolves three structural and spectral questions left open by~\cite{paper1,paper2}:
+\begin{enumerate}
+  \item \textbf{Within-parity obstacles vs.\ global connectivity (Parity Tunneling).} Once Vigneron parity is accounted for, is reconfiguration \emph{within} a single parity sector easier than crossing between parities? We show the opposite: single-parity fragmentation is ubiquitous ($89.9\%$ of fullerenes $C_{20}$--$C_{60}$), and direct within-parity bridging $\bsame(G)$ can exceed $\bconn(G)$ by an arbitrarily large linear margin (Theorem~\ref{thm:tunneling}), while global connectivity stays pinned at $4$ because the opposite-parity giant component acts as a tunneling hub.
+  \item \textbf{Internal Kempe spectral bottlenecks on nanotubes.} Even when $\bconn(G)\le 4$, how well-connected is the largest Kempe component $\Kmax(G)$ under single Kempe swaps? For the simple-neighbor random walk $P=D^{-1}A$ on $\Kmax(G)$, we prove that the normalized Laplacian spectral gap collapses as $\lambda_2 = O(1/k)\to 0$ on 5-fold nanotubes $C_{10k}$ (Theorem~\ref{thm:c10k}) and on \emph{both} odd- and even-length 6-fold nanotubes $C_{12k}$ (Theorems~\ref{thm:c12k-odd} and~\ref{thm:c12k-even}). Thus, while the odd/even distinction in Kempe connectivity survives ($\bconn=0$ odd vs.\ $\bconn=4$ even), the spectral gap vanishes along both subsequences.
+  \item \textbf{Complete fullerene census and structural boundaries.} Extending the exact census sevenfold to all $5{,}770$ House of Graphs fullerene isomers $C_{20}$--$C_{60}$~\cite{hogfullerenes,bgm2012}, we confirm $\bconn\le 6$ (with $C_{28}(T_d)$ unique in this catalogue) and $\bconn\le 4$ on all $5{,}765$ isomers with $30\le |V|\le 60$. We quantify opposite-parity star-hub tunneling with explicit tie quantifiers, compute numerical normalized Laplacian gaps across all $1{,}838$ maximum-size components of the $1{,}828$ isomers with a defined gap through $C_{54}$ with an explicit tie rule, and contrast local 3-legged puncture behavior in planar examples against the non-planar triangle-free counterexample $P(9,2)$~\cite{belcastrohaas2015}.
+\end{enumerate}
+
+\section{Preliminaries}
+
+Let $G=(V,E)$ be a connected, bridgeless, 3-regular (cubic) plane graph equipped with a fixed counterclockwise (CCW) rotation system satisfying Euler's formula $|V|-|E|+|F|=2$. A \emph{Tait coloring} is a proper edge-coloring $c:E\to\{1,2,3\}$, identified with a nowhere-zero $V_4$-flow via $1=(1,0)$, $2=(0,1)$, $3=(1,1)$ in $V_4=\mathbb{F}_2^2$. Throughout, we work modulo the global color-permutation group $S_3$ by fixing the three edges incident to a reference vertex $v_0$ to colors $(1,2,3)$ in CCW order.
+
+For a Tait coloring $c$ and vertex $u\in V$, the \emph{Vigneron sign} $s_c(u)\in\{+1,-1\}$ is $+1$ if the CCW cyclic order of colors around $u$ is an even permutation of $(1,2,3)$, and $-1$ otherwise. Let $N_+(c)=|\{u\in V: s_c(u)=+1\}|$ and $N_-(c)=|V|-N_+(c)$. By Vigneron's identity (see~\cite{paper1,ozeki2022}), $N_+(c)-N_-(c)\equiv 0\pmod 4$ and $N_+(c)\equiv |V|/2\pmod 2$, so the \emph{Vigneron parity}
+\[
+\pi(c) \coloneqq N_+(c) \bmod 4
+\]
+takes at most two values (differing by $2\pmod 4$) on any fixed $G$.
+
+The \emph{Kempe reconfiguration graph} $\Kgraph(G)$ is the simple, unweighted graph with vertex set $\mathcal{T}(G)/S_3$ (Tait colorings modulo $S_3$), with an undirected edge between $[c]$ and $[c']$ whenever $[c']\ne [c]$ and a representative of $[c']$ is obtained from $c$ by swapping colors on a single bicolored cycle (a \emph{Kempe switch}). Connected components of $\Kgraph(G)$ are \emph{Kempe equivalence classes} $K_0,K_1,\dots,K_{r-1}$ ordered by non-increasing size (breaking size ties by increasing Vigneron residue $\pi$). By Vigneron--$\Theta$ invariance~\cite{paper1}, $\pi(c)$ is constant on each Kempe class. When a graph has a unique largest component, we write $\Kmax(G)=K_0$; when multiple components tie for the maximum size $M_{\max}=\max_i |K_i|\ge 2$, we define the worst-case (minimum) and maximum spectral gaps over all tied largest components:
+\[
+\lambda_2^{\min}(\Kgraph(G)) \coloneqq \min_{|K_i|=M_{\max}} \lambda_2(\mathcal{L}(K_i)), \qquad
+\lambda_2^{\max}(\Kgraph(G)) \coloneqq \max_{|K_i|=M_{\max}} \lambda_2(\mathcal{L}(K_i)),
+\]
+and report both values whenever $\lambda_2^{\min} \ne \lambda_2^{\max}$.
+
+For two colorings $c_1,c_2$, their symmetric difference $H=\supp(c_1+c_2)=\{e\in E: c_1(e)\ne c_2(e)\}$ is a $V_4$-cycle whose vertices have degrees in $\{0,2,3\}$. Denote by $V_3(H)=\{u\in V: \deg_H(u)=3\}$ its set of \emph{branching vertices} and $n_3(H)=|V_3(H)|$. The \emph{branching distance} between two Kempe classes $K_i,K_j$ is
+\[
+b(K_i,K_j) \coloneqq \min_{c_1\in K_i,\,c_2\in K_j,\,\sigma\in S_3} n_3\big(\supp(c_1+\sigma\circ c_2)\big).
+\]
+The \emph{global branching connectivity threshold} $\bconn(G)$ is the minimax spanning-tree edge weight on the complete weighted graph $(\{K_0,\dots,K_{r-1}\}, b)$. Partitioning the Kempe classes by Vigneron parity into sectors $\mathcal{S}_\pi=\{K_i: \pi(K_i)=\pi\}$, we define the \emph{within-parity branching threshold}
+\[
+\bsame(G) \coloneqq \max_{\pi\in\{0,1,2,3\}} \bconn(\mathcal{S}_\pi),
+\]
+where $\bconn(\mathcal{S}_\pi)$ is the minimax spanning-tree weight restricted to classes inside $\mathcal{S}_\pi$ (and $0$ if $|\mathcal{S}_\pi|\le 1$). We say $G$ exhibits \emph{single-parity fragmentation} if $|\mathcal{S}_\pi|\ge 2$ for some $\pi$, and \emph{strict parity tunneling} if $\bconn(G) < \bsame(G)$.
+
+\paragraph{Markov chain specification.}
+For a connected simple graph $H=(W,E_H)$ with $|W|\ge 2$, vertex degrees $d_w>0$, and adjacency matrix $A$, the \emph{simple-neighbor random walk} has transition matrix $P = D^{-1}A$ and reversible stationary distribution $\pi_{\mathrm{st}}(w) = d_w/\vol(H)$, where $\vol(S)=\sum_{w\in S} d_w$. Its \emph{normalized Laplacian} is $\mathcal{L}(H) = I - D^{-1/2} A D^{-1/2}$ with eigenvalues $0=\lambda_1 < \lambda_2(\mathcal{L}(H)) \le \dots \le \lambda_{|W|}\le 2$~\cite{chung1997}. The \emph{conductance} of a non-empty proper subset $S\subset W$ is
+\[
+\phi(S) \coloneqq \frac{|E_H(S, W\setminus S)|}{\min\big(\vol(S),\,\vol(W\setminus S)\big)},
+\]
+and Cheeger's inequality~\cite{sinclairjerrum1989,chung1997} asserts $\frac{1}{2}\phi(H)^2 \le \lambda_2(\mathcal{L}(H)) \le 2\phi(H)$, where $\phi(H)=\min_S \phi(S)$. For the \emph{half-lazy walk} $P_{\mathrm{lazy}} = \frac{1}{2}(I+P)$, the spectral gap is $\gamma_{\mathrm{lazy}} = \lambda_2(\mathcal{L}(H))/2$, the relaxation time is $t_{\mathrm{rel}} = 1/\gamma_{\mathrm{lazy}} = 2/\lambda_2(\mathcal{L}(H))$, and the total-variation mixing time at tolerance $\varepsilon\in(0,1/2)$ satisfies $t_{\mathrm{mix}}(\varepsilon) \ge (t_{\mathrm{rel}}-1)\log\frac{1}{2\varepsilon}$~\cite[Chapter~12]{lpw2017}. We note that the zero-temperature 4-state Potts Wang--Swendsen--Koteck\'y (WSK) cluster update~\cite{wsk1989,moharsalas2010} selects a color pair and flips multiple bicolored clusters simultaneously; thus, while Kempe classes coincide with WSK communicating classes, there is no identity of Markov kernels or spectral gaps between $P_{\mathrm{lazy}}$ and WSK dynamics.
+
+\section{Partial Vertex Truncation, Linear Parity Tunneling, and the Double Leapfrog}
+
+\subsection{The Partial Vertex Truncation Lemma}
+
+Given a bridgeless plane cubic graph $G=(V,E)$ and any subset $U\subseteq V$, let $\Trunc_U(G)$ denote the plane cubic graph obtained by replacing each vertex $u\in U$ by a clockwise-oriented triangle $\Delta_u = (u_a, u_b, u_c)$ whose three external edges inherit the CCW cyclic order of the three edges incident to $u$ in $G$. Clearly $|V(\Trunc_U(G))| = |V| + 2|U|$.
+
+\begin{lemma}[Partial Vertex Truncation Lemma]\label{lem:partial-trunc}
+Let $G=(V,E)$ be a 2-connected plane cubic graph and $U\subseteq V$ any subset. Then:
+\begin{enumerate}
+  \item Every Tait coloring $c$ of $G$ lifts uniquely to a Tait coloring $\tilde{c}$ of $\Trunc_U(G)$, and this bijection commutes with global $S_3$-relabelling and induces a graph isomorphism $\Kgraph(\Trunc_U(G)) \cong \Kgraph(G)$.
+  \item Every Vigneron parity shifts uniformly: $\pi(\tilde{c}) \equiv \pi(c) - |U| \pmod 4$.
+  \item For any two Tait colorings $c_1,c_2$ of $G$ with difference $H=\supp(c_1+c_2)$, the lifted difference $\tilde{H}=\supp(\tilde{c}_1+\tilde{c}_2)$ has branching count
+  \[
+  n_3(\tilde{H}) = n_3(H) + 2\,|V_3(H)\cap U|.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) is a direct consequence of belcastro--Haas~\cite[Proposition~2.5]{belcastrohaas2017}, who proved that replacing a vertex by a triangle (a triangle move) preserves the labelled Kempe reconfiguration graph of any 3-edge-colorable cubic multigraph; since the unique triangle-edge extension assigns to each triangle edge the color of its opposite external edge, the correspondence commutes with global $S_3$-relabelling and descends to $\Kgraph(\Trunc_U(G)) \cong \Kgraph(G)$.
+
+For Part~(2), replace $U$ one vertex $u$ at a time. If $u$ has CCW external colors $(1,2,3)$ (Vigneron sign $+1$), each of the three triangle vertices $u_a, u_b, u_c$ has CCW cyclic color order $(1,3,2)$ (sign $-1$), so $N_+$ decreases by $1$ and $N_-$ increases by $3$. If $u$ has sign $-1$, each triangle vertex has sign $+1$, so $N_+$ increases by $3 \equiv -1\pmod 4$. Summing over $u\in U$ gives $\pi(\tilde{c}) \equiv \pi(c) - |U| \pmod 4$.
+
+For Part~(3), Paper~I~\cite[Theorem~2.2]{paper1} proves that replacing a single vertex $u$ of a 2-connected plane cubic graph by a triangle transforms $n_3(H)$ by $+2\,\mathbf{1}_{u\in V_3(H)}$: if $\deg_H(u)\in\{0,2\}$, then $\tilde{H}$ has zero degree-3 vertices on $\Delta_u$, whereas if $\deg_H(u)=3$, all three vertices of $\Delta_u$ have degree $3$ in $\tilde{H}$ (a net change of $3-1=+2$). Since the triangles $\{\Delta_u : u\in U\}$ are vertex-disjoint, summing the single-vertex increments over $u\in U$ yields $n_3(\tilde{H}) = n_3(H) + 2\,|V_3(H)\cap U|$.
+\end{proof}
+
+\begin{corollary}[Iterated Protected Truncation]\label{cor:iterated}
+Fix a protected subset $F\subseteq V(G)$ and set $U_0 = V(G)\setminus F$. Define recursively $G_0 = G$ and $G_{m} = \Trunc_{U_{m-1}}(G_{m-1})$, where $U_m = V(G_m)\setminus F$ consists of all non-protected vertices. Then for every $m\ge 0$:
+\begin{enumerate}
+  \item $|V(G_m)| = |F| + |U_0|\cdot 3^m$, and $\Kgraph(G_m)\cong \Kgraph(G_0)$ preserves all Kempe classes and parity partitions.
+  \item For every pair of colorings $c_1,c_2$ of $G_0$ with difference $H=\supp(c_1+c_2)$, the lifted difference $H^{(m)}$ on $G_m$ satisfies
+  \[
+  n_3(H^{(m)}) = |V_3(H)\cap F| + 3^m\,|V_3(H)\cap U_0|.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By induction on $m$, each vertex $u\in U_0$ has $3^m$ descendants in $U_m$, since each unprotected vertex is replaced by three at the next stage. If $u\notin V_3(H)$, none of its $3^m$ descendants is a branching vertex; if $u\in V_3(H)$, Lemma~\ref{lem:partial-trunc}(3) implies by induction that all $3^m$ descendants lie in $V_3(H^{(m)})$. Vertices in $F$ are untouched.
+\end{proof}
+
+\subsection{Unbounded Linear Parity-Tunneling Gap}
+
+While Lemma~\ref{lem:partial-trunc} combines known local ingredients~\cite{belcastrohaas2017,paper1}, the selective protection of a small vertex subset $F$ in Corollary~\ref{cor:iterated} yields a sharp separation between global and within-parity reconfiguration.
+
+\begin{theorem}[Unbounded Linear Parity-Tunneling Gap]\label{thm:tunneling}
+There exists an infinite family of 3-connected plane cubic graphs $\{G_m\}_{m\ge 0}$ with $|V(G_m)| = 5 + 35\cdot 3^m$ such that for every $m\ge 0$:
+\[
+\bconn(G_m) = 4 \qquad \text{and} \qquad \bsame(G_m) = 4\cdot 3^m + 2 = \frac{4}{35}|V(G_m)| + \frac{10}{7}.
+\]
+In particular, $\bsame(G_m) - \bconn(G_m) = 4\cdot 3^m - 2 = \Omega(|V(G_m)|)$.
+\end{theorem}
+
+\begin{proof}
+Take $G_0 = C_{40}\#11$ (matching entry~11 of the House of Graphs Atlas fullerene catalogue at order $40$). Exact enumeration of $\mathcal{T}(G_0)/S_3$ (verified in Group~1 of the Python verifier) gives $|\mathcal{T}(G_0)/S_3| = 151$ partitioned into three Kempe classes with Vigneron residues consistent with $N_+\equiv |V|/2 = 20 \equiv 0\pmod 2$:
+\[
+|K_0| = 92\ (\pi=2), \qquad |K_1| = 58\ (\pi=0), \qquad |K_2| = 1\ (\pi=2).
+\]
+Thus $K_0$ and $K_2$ share Vigneron parity $\pi=2$, while $K_1$ has opposite parity $\pi=0$. (Upon truncating $|U_0|=35$ vertices to form the $110$-vertex graph $G_1$, Lemma~\ref{lem:partial-trunc}(2) shifts all residues by $-35\equiv +1\pmod 4$ to $(3,1,3)$.) In the zero-based vertex indexing of the Python verifier, there exist explicit cross-parity pairs $(c_0, c_1)\in K_0\times K_1$ and $(c_2, c_1')\in K_2\times K_1$ whose branching sets are
+\[
+V_3(H_{01}) = \{8,9,12,21\} \qquad \text{and} \qquad V_3(H_{21}) = \{8,12,21,25\}.
+\]
+Define the protected set $F = V_3(H_{01})\cup V_3(H_{21}) = \{8,9,12,21,25\}$ ($|F|=5$) and $U_0 = V(G_0)\setminus F$ ($|U_0|=35$). By Corollary~\ref{cor:iterated}, for every $m\ge 0$ the lifted cross-parity differences satisfy $V_3(H_{01})\cap U_0 = V_3(H_{21})\cap U_0 = \emptyset$, so $n_3(H_{01}^{(m)}) = n_3(H_{21}^{(m)}) = 4$. Since both parity sectors are populated, Vigneron--$\Theta$ parity invariance~\cite{paper1} gives $\bconn(G_m)\ge 4$, hence $\bconn(G_m)=4$ for all $m\ge 0$.
+
+Now consider direct within-parity bridging between $K_0$ and $K_2$. Exhaustive evaluation over all $92\times 1\times 6 = 552$ relative comparisons $(c_0, \sigma\circ c_2)$ ($c_0\in K_0$, $c_2\in K_2$, $\sigma\in S_3$) establishes both lower bounds simultaneously:
+\[
+n_3(H) \ge 6 \qquad \text{and} \qquad |V_3(H)\cap U_0| \ge 4
+\]
+for every comparison, and both minima are attained simultaneously by exactly $3$ comparisons with $(|V_3(H)\cap F|, |V_3(H)\cap U_0|) = (2, 4)$. Consequently, for every $m\ge 0$ and every comparison $H$ between $K_0$ and $K_2$,
+\[
+n_3(H^{(m)}) = |V_3(H)\cap F| + 3^m\,|V_3(H)\cap U_0| \ge 2 + 4\cdot 3^m
+\]
+(if $|V_3(H)\cap U_0| = 4$, then $|V_3(H)\cap F| = n_3(H)-4 \ge 2$; if $|V_3(H)\cap U_0| \ge 5$, then $3^m|V_3(H)\cap U_0| \ge 5\cdot 3^m > 4\cdot 3^m + 2$ for all $m\ge 1$, while for $m=0$ we already have $n_3(H)\ge 6$). Equality is attained by the three $(2,4)$ witnesses, giving $\bsame(G_m) = 4\cdot 3^m + 2$. Since $G_0$ is 3-connected and replacing vertices by triangles preserves 3-connectivity, every $G_m$ is 3-connected. (We also directly enumerate the 110-vertex graph $G_1$ in the Python verifier and verify residues $(3,1,3)$, $\bconn(G_1)=4$, and $\bsame(G_1)=14$.)
+\end{proof}
+
+\begin{remark}[Cyclic connectivity and steeper tunneling slopes]\label{rem:slopes}
+For $m\ge1$, the three external edges of each newly inserted triangle form a cyclic cut. The triangle lies on one side, and the complement contains another inserted triangle. Thus these families leave the cyclically 5-edge-connected class.
+
+Two further Atlas seeds give exact threshold formulas. In the original zero-based planar-code vertex order, take $F=\{0,1,2,3,4,6,8,10\}$ in $C_{36}\#6$, or $F=\{0,5,6,15,21,32,34,36\}$ in $C_{46}\#91$. Write $(s,d)=(5,28)$ or $(7,38)$, respectively. In both cases
+\[
+ |V(G_m)|=8+d\,3^m,\qquad \bconn(G_m)=4\quad(m\ge0),\qquad
+ \bsame(G_m)=s\,3^m+3\quad(m\ge2).
+\]
+Consequently $(\bsame(G_m)-\bconn(G_m))/|V(G_m)|$ tends to $5/28$ and $7/38$, respectively.
+
+To see this, write $(u,f)$ for the branching counts outside and inside $F$ in a comparison of two seed colorings. Corollary~\ref{cor:iterated} gives the cost $3^m u+f$ for their lifts. Every lifted coloring comes from a seed coloring, and the class isomorphism transports Kempe paths. It therefore suffices to compare representatives of distinct seed classes under all six relative color permutations. Their class sizes are $(56,1,1,1,1,1,1)$ and $(520,2,2,2,2)$. In each seed the largest class is the sole class of its parity. Each other class has a comparison of profile $(0,4)$ with it, and every comparison between parities has $u+f\ge4$. This proves the global threshold at every depth.
+
+For the remaining parity, join two classes if some comparison has profile lexicographically below $(s,3)$. Finite enumeration gives a disconnected graph. Including the comparisons at $(s,3)$ connects it (Group~1 of the Python verifier). Since $0\le f\le8<3^m$ for $m\ge2$, lexicographic comparison of $(u,f)$ agrees with comparison of the lifted costs. The least connecting budget is therefore $s\,3^m+3$.
+\end{remark}
+
+\subsection{Exact Threshold of the Double Leapfrog \texorpdfstring{$\Le^2(K_4)$}{Le2(K4)}}
+
+The leapfrog transformation $\Le(G)$ of a plane cubic graph is the dual of the omnidirectional triangulation (equivalently, the truncation of the dual, multiplying $|V|$ by $3$). In Paper~I~\cite{paper1} and our $5{,}770$-fullerene census (Section~5.1), $C_{28}(T_d)$ is the unique fullerene with $\bconn = 6$ across all verified orders $C_{20}$--$C_{60}$. Applying Lemma~\ref{lem:partial-trunc} to its four $T_d$ apex vertices (the vertices shared by three pentagons) gives an exact proof for $\Le^2(K_4)$.
+
+\begin{theorem}[Double Leapfrog Threshold]\label{thm:le2k4}
+Let $U_{\mathrm{apex}}\subset V(C_{28}(T_d))$ be the set of $4$ tetrahedral apex vertices of $C_{28}(T_d)$. There is a plane graph isomorphism $\Le^2(K_4) \cong \Trunc_{U_{\mathrm{apex}}}(C_{28}(T_d))$. Its Kempe graph $\Kgraph(\Le^2(K_4))$ has $30$ vertices and $2$ connected components ($|K_0|=20$ with $\pi=2$, and $|K_1|=10$ with $\pi=0$, i.e., opposite Vigneron parities), and
+\[
+\bconn(\Le^2(K_4)) = 8, \qquad \bsame(\Le^2(K_4)) = 0.
+\]
+\end{theorem}
+
+\begin{proof}
+Rather than relying on face-census heuristics (for the classification of trihexes---cubic polyhedra whose faces are triangles and hexagons---via trihex signatures, see Green--Li~\cite{greenli2025}), we construct $\Le^2(K_4)$ directly from $K_4$ by two iterations of the combinatorial leapfrog operator and exhibit an explicit bijection between its 36 vertices and 54 edges and those of $\Trunc_{U_{\mathrm{apex}}}(C_{28}(T_d))$ preserving cyclic face rotations (verified in Group~2 of the Python verifier).
+
+By Lemma~\ref{lem:partial-trunc}(1)--(2), $\Kgraph(\Le^2(K_4))\cong \Kgraph(C_{28}(T_d))$, which has $30$ vertices partitioned into two Kempe classes of sizes $|K_0|=20$ ($\pi=2$) and $|K_1|=10$ ($\pi=0$). Since $|U_{\mathrm{apex}}|=4\equiv 0\pmod 4$, both Vigneron residues $(2,0)$ are unchanged on $\Le^2(K_4)$; in particular each parity sector contains a single Kempe class, so $\bsame(\Le^2(K_4))=0$. Let $h(H) = |V_3(H)\cap U_{\mathrm{apex}}|$. Exhaustive inspection of all $20\times 10\times 6 = 1{,}200$ relative comparisons $(c_0, \sigma\circ c_1)$ between $K_0$ and $K_1$ on $C_{28}(T_d)$ yields
+\[
+\min n_3(\tilde{H}) = \min \big(n_3(H) + 2h(H)\big) = 8,
+\]
+attained by $96$ witnesses with $(n_3, h) = (6, 1)$ and $168$ witnesses with $(n_3, h) = (8, 0)$. The latter $168$ apex-avoiding pairs prove that $n_3(\tilde{H})=8$ is achieved directly and persists even if $U_{\mathrm{apex}}$ is truncated further. Hence $\bconn(\Le^2(K_4)) = 8$.
+\end{proof}
+
+\section{Exact Belt Conservation and Kempe Spectral-Gap Collapse on Nanotubes}
+
+We now turn to the internal geometry of $\Kmax(G)$ on infinite fullerene nanotube families. Let $C_{2wk}$ ($w\in\{5,6\}$, $k\ge 2$) denote the $w$-fold capped zigzag hexagonal nanotube consisting of a north $w$-gon cap, $k-1$ hexagonal belts separated by $k$ circumferential cuts of $w$ axial spokes each, and a south $w$-gon cap, with total vertex count $|V(C_{2wk})| = 2wk$.
+
+\begin{lemma}[Exact Belt Multiplicity Conservation]\label{lem:belt-cons}
+In any Tait coloring $c$ of a $w$-fold zigzag nanotube $C_{2wk}$, let $m_i(t)$ denote the number of axial spokes of color $i\in\{1,2,3\}$ crossing the $t$-th circumferential cut ($t=1,\dots,k$). Then for every belt $t\in\{1,\dots,k-1\}$ and every color $i\in\{1,2,3\}$,
+\[
+m_i(t) = m_i(t+1) \equiv w \pmod 2.
+\]
+\end{lemma}
+
+\begin{proof}
+Each hexagonal belt $B_t$ is a $2w$-cycle whose vertices alternate between $w$ north-facing vertices (incident to cut $t$) and $w$ south-facing vertices (incident to cut $t+1$). This bipartite layer count matches the precursor used by Pivotto--Royle~\cite[Sections~5--6]{pivottoroyle2019} for Hamilton cycles on width-5 tubes. Fix color $i\in\{1,2,3\}$, and let $e_i$ be the number of color-$i$ edges in the $2w$-cycle $B_t$. Because $B_t$ is bipartite, each of these $e_i$ edges meets exactly one north-facing vertex and one south-facing vertex. Since color class $i$ is a perfect matching, counting its incidences separately on the $w$ north-facing vertices and on the $w$ south-facing vertices of $B_t$ yields
+\[
+m_i(t) + e_i = w = m_i(t+1) + e_i,
+\]
+whence $m_i(t) = m_i(t+1)$ identically. Finally, counting incidences of the color-$i$ matching on the $w$ vertices of the north $w$-gon cap gives $m_i(1) + 2e_i^{\mathrm{cap}} = w$, so $m_i(1) \equiv w \pmod 2$.
+\end{proof}
+
+By Lemma~\ref{lem:belt-cons}, the labelled spoke-multiplicity triple $(m_1, m_2, m_3)$ is strictly invariant across all $k$ cuts, with every entry having the parity of $w$.
+
+\subsection{Five-Fold Nanotubes \texorpdfstring{$C_{10k}$}{C10k}: Exact Transfer Spectra and \texorpdfstring{$O(1/k)$}{O(1/k)} Gap Collapse}
+
+On a 5-fold nanotube $C_{10k}$ ($w=5$), Lemma~\ref{lem:belt-cons} forces all three spoke counts $m_1, m_2, m_3$ to be odd positive integers summing to $5$, immediately forcing the unordered multiset $(3,1,1)$ on every cut; hence the \emph{majority color} $j\in\{1,2,3\}$ (the unique color with $m_j=3$) is conserved along the entire tube.
+
+Order the three ports at the north reference vertex $v_0$ as the spoke, the outgoing pentagon edge and the incoming pentagon edge. Let $S_j$ be the set of quotient colorings whose majority spoke color occupies port $j$ at $v_0$. This definition is invariant under global color permutations.
+
+Every coloring in $S_j$ has at most four simple Kempe neighbors outside $S_j$. A switch using the two minority colors fixes the majority matching and its reference port. For either pair consisting of the majority and one minority, four north spokes carry colors of the pair. A switch disjoint from the north cap preserves the sector, and the odd pentagon alone cannot support a bicolored cycle. Every cycle of the pair that meets the cap therefore uses at least two of those four spokes. The cycles of a fixed pair are vertex-disjoint, so at most two meet the cap. Summing over the two pairs bounds the number of distinct sector-changing neighbors by four.
+
+\begin{theorem}[Spectral-Gap Collapse and Diameter on $C_{10k}$]\label{thm:c10k}
+For $k\ge5$, the five-fold nanotube has two Kempe components, one for each Vigneron residue. Write $H$ for either component and $A_j=H\cap S_j$.
+\begin{enumerate}
+  \item \emph{Exact transfer spectrum and parity equipartition.} The unsigned two-belt transfer matrix $M_2$ on the $20$ admissible $(3,1,1)$ cut states with fixed majority color is symmetric, primitive ($\min(M_2^2)_{uv}=12$), with exact Perron eigenvalue $\rho_2 = 14+6\sqrt{5}$. The first $\mathbb{Z}_4$-character block $M_{\chi_1}$ of the parity-graded transfer matrix is Hermitian with exact characteristic polynomial over $\mathbb{Z}[x]$:
+  \[
+  (x+4)^2(x^2+3x+1)^4(x^2+7x+1)^2(x^2+12x+16)(x^2+27x+81)^2
+  \]
+  and spectral radius $\mu_1 = (27+9\sqrt{5})/2 \approx 23.5623 < \rho_2$. Moreover, the north signed cap row $a\in\mathbb{Z}[i]^{20}$ satisfies $a(M_{\chi_1}^2 + 12M_{\chi_1} + 16I) = 0$ identically, so the closed parity-difference growth rate is at most $6+2\sqrt{5} < \mu_1 < \rho_2$. Let $D_k = N_{k\bmod 2} - N_{(k\bmod 2)+2}$ denote the difference between the numbers of quotient colorings in the two admissible residues; then $D_{k+4} = -12 D_{k+2} - 16 D_k$ with $(D_2, D_3, D_4, D_5) = (10, -40, -120, 400)$, so $D_k \ne 0$ for every $k\ge 2$ (making $\Kmax(C_{10k})$ unique for all $k\ge 5$), while the relative equipartition error satisfies $|D_k|/(N_{k\bmod 2} + N_{(k\bmod 2)+2}) = O\big(((6+2\sqrt{5})/\rho_2)^{k/2}\big)$.
+  \item \emph{Sector volumes, cycle counts and spectral gap.} The sector volumes satisfy
+  \[
+    \vol_H(A_1)=3\vol_H(A_2),\qquad \vol_H(A_3)=\vol_H(A_2).
+  \]
+  From the north end, group the first $2n$ belts into $n=\lfloor(k-1)/2\rfloor$ consecutive pairs. Let $X_k$ count all bicolored cycles strictly interior to these pairs. For a uniform quotient coloring in $A_2$,
+  \[
+    \mathbb E_{A_2} X_k=\gamma n+O(1)=\gamma k/2+O(1),
+    \qquad \gamma=4-7\sqrt5/5 .
+  \]
+  For fixed length parity and fixed residue, $\mathbb E_{A_2}X_k-\gamma n$ converges. In particular the average degree in $A_2$ is $\Theta(k)$. For $k\ge11$, put $b=\lfloor(k-1)/10\rfloor$ and $\delta_5=546/1135$. Then
+  \[
+    \phi_H(A_2)\le \frac{4}{\delta_5 b},\qquad
+    \lambda_2(\mathcal L(H))\le \frac{8}{\delta_5 b}=O(1/k).
+  \]
+  The unique largest component has diameter $\Omega(k/\log k)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix red as the majority color. Every $S_3$-orbit has exactly two such lifts, related by interchanging the two minority names. The action on named colorings is free because all three colors meet at $v_0$. Vigneron residue is constant on each orbit, so half the number of red-majority closed colorings of residue $r$ is precisely the quotient count $N_r$. Paper~I~\cite[Theorem~5.1]{paper1} identifies the two residue sets with the connected components for $k\ge5$. The initial values at $k=2,3,4$ count residue sets as well.
+
+For each of the two alternating belt orientations, grade the single-belt transition between the $20$ red-majority cut words by the number of positive Vigneron vertices modulo four. Fourier transformation in that residue splits the $80$-state two-belt transfer into four $20\times20$ character blocks. The unsigned block $M_2$ is symmetric, and $\min_{u,v}(M_2^2)_{uv}=12$. Its two cut-word orbits have nonadjacent and adjacent minority spokes, respectively. Their row sums give
+\[
+ Q=\begin{pmatrix}20&12\\12&8\end{pmatrix},\qquad
+ Q\binom{\varphi}{1}=(14+6\sqrt5)\binom{\varphi}{1},
+ \qquad \varphi=(1+\sqrt5)/2 .
+\]
+Lifting this vector gives a strictly positive eigenvector of $M_2$, so Perron--Frobenius gives $\rho_2=14+6\sqrt5$. Each relevant unsigned cap row and column is nonnegative and nonzero. Thus $N_{k\bmod2}+N_{(k\bmod2)+2}=\Theta(\rho_2^{k/2})$ for both length parities.
+
+For the character $\chi_1(s)=i^s$, the block $M_{\chi_1}$ is Hermitian. Exact Gaussian-integer arithmetic gives the characteristic polynomial in part~(1) and the north cap identity $a(M_{\chi_1}^2+12M_{\chi_1}+16I)=0$ (Python Group~3). Let $Z_k$ be the sum of $i^{N_+(c)}$ over closed red-majority colorings. With $r=k\bmod2$, the two lifts per quotient coloring give
+\[
+  Z_k=2(i^r N_r+i^{r+2}N_{r+2})=2i^r D_k .
+\]
+Adding two belts inserts $M_{\chi_1}$ in this product. The cap identity therefore gives $D_{k+4}=-12D_{k+2}-16D_k$. Closing the first four products gives $(D_2,D_3,D_4,D_5)=(10,-40,-120,400)$.
+
+Both starting pairs $(D_2,D_4)$ and $(D_3,D_5)$ have opposite signs and satisfy $|D_{k+2}|>2|D_k|$. The recurrence then reverses the sign again and gives $|D_{k+4}|>4|D_{k+2}|$. Induction proves that the two residue counts differ at every length. For $k\ge5$ the larger count selects the unique largest component. Finally, the roots of the recurrence are $-6\pm2\sqrt5$, so dividing by the unsigned count gives the relative error in part~(1).
+
+\emph{Sector volumes.} Rotation by a fifth of a turn preserves single-cycle switches and hence degrees in the quotient graph. The component sizes are unequal, so the rotation preserves each $H$. Fix a coloring and vary the reference vertex over the north pentagon. Three of the five spokes have the majority color. The other two endpoints are matched to each other by the unique pentagon edge of that color, which occupies the outgoing port once and the incoming port once. Sum these five counts over the colorings of $H$, weighting each by its degree. Rotation makes each of the five reference positions contribute the same sector volume, and hence
+\[
+  5\big(\vol_H(A_1),\vol_H(A_2),\vol_H(A_3)\big)
+     =(3,1,1)\,\vol(H).
+\]
+
+\emph{The conditioned cycle count.} Write $P$ for the two-belt counting matrix on the $80$ pairs (red-majority cut word, accumulated residue modulo four), and $W$ for the corresponding matrix weighted by the number of interior cycles in each filling. Among the $520$ admissible word triples, respectively $160,310,20,30$ contain $0,1,2,3$ such cycles. The north condition and the four possible south closures give the following four-state reduction. With a row vector $a=(2,0,0,0)$, its two matrices are
+\[
+ T=\begin{pmatrix}0&8&4&8\\8&0&8&4\\4&8&8&12\\8&4&12&8\end{pmatrix},
+ \qquad
+ J=\begin{pmatrix}0&8&4&4\\8&0&4&4\\4&4&4&16\\4&4&16&4\end{pmatrix}.
+\]
+Let $e_i$ denote the $i$th coordinate column. For $k=2n+1$, the south columns $z$ are $e_1,e_2$ for residues $1,3$. For $k=2n+2$, they are $2(e_1+e_3),2(e_2+e_4)$ for residues $0,2$, including the unpaired south belt.
+
+Here is an explicit finite check of the reduction. Let $c$ be the direct south closure at residue $1$ on the $80$ states. Form an $80\times4$ incidence matrix $E$. Assign row $i$ to column $1$ when $c_i>0$. Among the remaining rows, assign column $3$ when $(Pc)_i=4$. When $(Pc)_i=8$, assign column $2$ if $(Wc)_i=8$ and column $4$ otherwise. All other rows are zero. Enumerating the belt and cap fillings gives $PE=ET$, $WE=EJ$, north row times $E$ equal to $a$, and the four south closures equal to $Ez$ (Python Group~3). Inserting $W$ successively at each of the $n$ positions now gives
+\[
+ N=aT^n z,\qquad M=a\sum_{i=0}^{n-1}T^i J T^{n-1-i}z .
+\]
+These are the named population and the sum of $X_k$ with the prescribed north port and residue. Each quotient coloring has two red-majority lifts with the same cycles. Its population and cycle total are therefore $N/2$ and $M/2$, and its uniform mean is $M/N$.
+
+The symmetric matrix $T$ has eigenvalues $\rho=14+6\sqrt5$, $14-6\sqrt5$ and $-6\pm2\sqrt5$. Its positive leading eigenvector is $h=(1,1,\varphi,\varphi)^t$ with $\varphi=(1+\sqrt5)/2$. Set $\Pi=hh^t/(h^th)$ and $\theta=(6+2\sqrt5)/\rho<1$. Then $T^i/\rho^i=\Pi+O(\theta^i)$, $a\Pi z>0$ for each closure, and $h^tJh/(\rho h^th)=\gamma$. In $M/\rho^n$ the leading term is $n\gamma\,a\Pi z$. The two sums with one remainder converge by geometric decay, and the sum with two remainders is $O(n\theta^{n-1})$. Since $N/\rho^n=a\Pi z+O(\theta^n)$, the difference $M/N-n\gamma$ has a finite limit for each closure. A switch strictly within a belt pair fixes all three edges at $v_0$. Different interior cycles have different edge supports and hence give distinct simple neighbors after normalization. This proves the linear lower bound on the average degree within $A_2$.
+
+\emph{A uniform cut bound.} Let $B$ count each two-belt filling once if it contains at least one interior cycle. Direct integer enumeration yields
+\[
+ (P^2 B P^2)_{ij}\ \ge\ \delta_5(P^5)_{ij},\qquad
+ \delta_5=\frac{546}{1135},
+\]
+with equality for a positive denominator. These entries count ten-belt fillings with the central pair marked and all ten-belt fillings, respectively, at the same graded endpoints. Fix the exterior of any of the $b$ disjoint ten-belt blocks and the total residue. Each compatible filling gives one completion, with the north event already fixed by the exterior. The conditional proportion with a marked central pair is therefore at least $\delta_5$, on either side of $A_2$. Choosing one interior cycle in each marked block gives distinct neighbors by the reference-vertex argument above. Thus each side $U$ has $\vol_H(U)\ge\delta_5 b\,|U|$. The four-neighbor bound gives $|\partial_H A_2|\le4\min(|A_2|,|H\setminus A_2|)$. These inequalities give the asserted conductance bound, and Cheeger's upper inequality gives the gap bound.
+
+For example, the 720-vertex component at $k=5$ has sector volumes $(2784,928,928)$. Its second sector has $144$ vertices and $128$ edges to its complement, so $\phi_H(A_2)=128/928=4/29$ and $\lambda_2(\mathcal L(H))\le8/29$.
+
+\emph{Diameter.} The unsigned transfer gives $|\Kmax(C_{10k})|=\Theta(\rho^{k/2})$. Each of the three bicolored factors has at most $10k/4$ cycles, since a cycle has length at least four. Thus the maximum degree $\Delta$ is $O(k)$, which also supplies the upper degree bound in part~(2). A ball of radius $D$ has at most $1+\Delta\sum_{i=0}^{D-1}(\Delta-1)^i$ vertices. Taking $D=\diam(\Kmax(C_{10k}))$ gives $D=\Omega(k/\log k)$.
+\end{proof}
+
+\subsection{Conductance and spectral gaps on six-fold nanotubes \texorpdfstring{$C_{12k}$}{C12k}}
+
+On a six-fold nanotube $C_{12k}$, the three spoke counts are even and sum to six. By Lemma~\ref{lem:belt-cons} the triple is the same on every cut of a coloring. Its unordered multiplicities partition the quotient colorings into two sets.
+\begin{itemize}
+  \item The \emph{balanced sector} $B_k \coloneqq S_{222}(C_{12k})$, where every cut has spoke-count multiset $(2,2,2)$.
+  \item The \emph{non-balanced sector} $S_{\mathrm{nb}} \coloneqq S_6 \cup S_{42}$, where every cut has spoke-count multiset $(6,0,0)$ (in $S_6$) or $(4,2,0)$ (in $S_{42}$).
+\end{itemize}
+As shown in Paper~I~\cite[Theorem~5.2]{paper1}, the Vigneron parity of $S_{\mathrm{nb}}$ agrees with $B_k$ when $k$ is odd (so $\Kgraph(C_{12k})$ is connected, $\bconn(C_{12k})=0$), whereas when $k$ is even, $S_{\mathrm{nb}}$ detaches into an opposite-parity component ($\bconn(C_{12k})=4$). We now prove that the spectral gap of $\Kmax(C_{12k})$ collapses as $O(1/k)$ in \emph{both} cases.
+
+\begin{theorem}[Odd-Length 6-Fold Exact Conductances]\label{thm:c12k-odd}
+For every odd $k\ge 3$, $\Kmax(C_{12k}) = \Kgraph(C_{12k})$ is connected, and the non-balanced subsets $S_6$ and $S_{\mathrm{nb}} = S_6\cup S_{42}$ satisfy the exact conductance identities
+\[
+\phi(S_6) = \frac{3}{k+4}, \qquad \phi(S_{\mathrm{nb}}) = \frac{3}{k+16}, \qquad \text{and} \qquad \lambda_2\big(\mathcal{L}(\Kmax(C_{12k}))\big) \le \frac{6}{k+16} = O(1/k).
+\]
+\end{theorem}
+
+\begin{proof}
+We establish the exact degree and boundary counts for \emph{every} coloring in $S_{42}$ and $S_6$ by a finite-state boundary-pairing induction (verified in Group~4 of the Python verifier), together with a uniform volume lower bound for $B_k$.
+
+\emph{Step 1: Distinctness of quotient Kempe neighbors.}
+For any coloring $c$ and any color pair $\{i,j\}$, the $\{i,j\}$-factor is a 2-factor of $C_{12k}$. If this factor consists of $2$ cycles, switching either cycle produces the same quotient coloring in $\mathcal{T}/S_3$ (their union is the full $\{i,j\}$-factor, i.e., a global swap of $i$ and $j$). If it consists of $r\ge 3$ cycles, switching distinct cycles produces distinct quotient neighbors (since the symmetric difference of two distinct single-cycle switches is a proper non-empty union of two cycles). Moreover, nontrivial switches on two \emph{different} color pairs preserve different members of the three original perfect matchings, so they always produce distinct quotient neighbors.
+
+\emph{Step 2: Exact degrees in $S_{42}$.}
+Fix labels for the majority color (4 spokes) and minority color (2 spokes) in $S_{42}$. On the north hexagon, there are exactly $6$ legal polar cuts (the two minority spokes must be adjacent), each with a unique north-cap filling and exactly $2$ valid continuations per hexagonal belt, yielding $|S_{42}| = 6\cdot 2^{k-1} = 3\cdot 2^k$ quotient colorings. For a capped prefix of $t$ cuts, record for each of the three color pairs the pairing of its open ports on cut $t$. Direct enumeration of all admissible $(4,2,0)$ belt fillings shows that every belt transports the open ports bijectively to the next cut and contains \emph{zero} strictly interior bicolored cycles; hence the transported port-pairing completely determines the prefix state. Starting from the north cap, the $6$ reachable prefix states at $k=1$ recur identically at $k=3$ with the same next belt orientation, closing the induction for all odd $k\ge 1$. Closing any of these $6$ states with the unique compatible south cap yields the full cycle decomposition of all three color pairs: by Step~1, every coloring in $S_{42}$ has exact degree $4$ in $\Kgraph(C_{12k})$, partitioned as $1$ neighbor in $S_6$, $2$ neighbors in $S_{42}$, and $1$ neighbor in $B_k$. Thus $\vol(S_{42}) = 4\cdot 3\cdot 2^k = 12\cdot 2^k$, $|E(S_{42}, S_6)| = 3\cdot 2^k$, and $|E(S_{42}, B_k)| = 3\cdot 2^k$.
+
+\emph{Step 3: Exact degrees in $S_6$.}
+In $S_6$, all $6$ spokes on every cut carry the same color (say color $1$); fixing the north-cap phase leaves $2$ alternating $\{2,3\}$-phases on each of the $k$ cuts, giving $|S_6| = 2^k$ quotient colorings. Every state in $S_6$ has $k+1$ horizontal $\{2,3\}$-rings---namely the $2$ hexagonal caps (6-cycles) and the $k-1$ hexagonal-belt rings (12-cycles)---contributing $k+1$ neighbors inside $S_6$ for all $k\ge 3$ (by Step~1, since $k+1\ge 4\ge 3$). For the two color pairs $\{1,2\}$ and $\{1,3\}$ containing the spoke color, tracking their open-port pairings from the north cap gives $2$ reachable prefix states whose sets at $k=2$ and $k=4$ coincide with the same next belt orientation. At every odd $k\ge 3$, closing with the south cap splits $S_6$ evenly ($2^{k-1}$ states each): one south phase gives $0$ outgoing neighbors to $S_{42}$ (degree $k+1$), and the other gives $6$ outgoing neighbors to $S_{42}$ (degree $k+7$). No single Kempe switch connects $S_6$ directly to $B_k$. Therefore
+\[
+\vol(S_6) = (k+4)\,2^k, \qquad |E(S_6, S_{42})| = 3\cdot 2^k, \qquad \vol(S_{\mathrm{nb}}) = \vol(S_6)+\vol(S_{42}) = (k+16)\,2^k,
+\]
+and $|E(S_{\mathrm{nb}}, B_k)| = 3\cdot 2^k$.
+
+\emph{Step 4: Complementary volume bound.}
+Let $N_B(k) = |B_k|$. At the base length $k=3$ ($C_{36}$), direct enumeration (Group~4 of the Python verifier) gives $N_B(3)=120$ and exact volumes $\vol(S_6)=56$, $\vol(S_{42})=96$, and $\vol(B_3)=624 > 152 = \vol(S_{\mathrm{nb}})$ (note that the volume comparison settles $k=3$, even though $N_B(3) = 120 < 152$). For all odd $k\ge 5$, form the $90\times 90$ nonnegative two-belt transfer matrix $M$ on labelled $(2,2,2)$ cut states (detailed in Theorem~\ref{thm:c12k-even} below) and the $90$-entry balanced cap-count vector $v_{\mathrm{cap}}$. Direct integer arithmetic (Group~5 of the Python verifier) verifies that for both belt orientations, $(M v_{\mathrm{cap}})_u \ge 20\,(v_{\mathrm{cap}})_u$ and $(M^T v_{\mathrm{cap}})_u \ge 20\,(v_{\mathrm{cap}})_u$ entrywise, whence $N_B(k+2) \ge 20\,N_B(k)$ for all $k\ge 3$. At $k=5$, $N_B(5) = 12{,}032 > (5+16)2^5 = 672$, and since $20(k+16) > 4(k+18)$ for all $k\ge 5$, induction yields $N_B(k) > (k+16)2^k = \vol(S_{\mathrm{nb}})$ for every odd $k\ge 5$. Because $\Kgraph(C_{12k})$ is connected, every vertex in $B_k$ has degree at least $1$, so $\vol(B_k) \ge N_B(k) > \vol(S_{\mathrm{nb}}) > \vol(S_6)$ for all odd $k\ge 5$ (and directly $\vol(B_3)=624 > 152 > 56$ at $k=3$). Thus $\vol(S_6)$ and $\vol(S_{\mathrm{nb}})$ are the smaller sides of their respective cuts for every odd $k\ge 3$, yielding $\phi(S_6)=\frac{3}{k+4}$, $\phi(S_{\mathrm{nb}})=\frac{3}{k+16}$, and $\lambda_2(\mathcal{L}(\Kmax(C_{12k}))) \le 2\phi(S_{\mathrm{nb}}) = \frac{6}{k+16}$.
+\end{proof}
+
+We next resolve the even-length 6-fold nanotube family, showing that even after $S_{\mathrm{nb}}$ detaches into a separate parity component, the remaining balanced component $\Kmax(C_{12k}) = B_k$ still suffers an $O(1/k)$ spectral-gap collapse.
+
+\begin{theorem}[Even-Length 6-Fold Spectral-Gap Collapse]\label{thm:c12k-even}
+For every even $k\ge 4$, the largest Kempe component of $C_{12k}$ is the balanced sector $\Kmax(C_{12k}) = B_k = S_{222}(C_{12k})$ (while $S_{\mathrm{nb}}$ forms an opposite-parity component, giving $\bconn(C_{12k})=4$). Let $S\subset B_k$ be the $S_3$-invariant subset of balanced colorings in which two opposite north spokes $e_0, e_3$ have the same color. Then for every even $k\ge 8$ (so $b=\lfloor(k-1)/6\rfloor \ge 1$),
+\[
+\phi(S) \le \frac{4}{\delta_6\lfloor(k-1)/6\rfloor} \qquad \text{and} \qquad \lambda_2\big(\mathcal{L}(\Kmax(C_{12k}))\big) \le \frac{8}{\delta_6\lfloor(k-1)/6\rfloor} = O(1/k),
+\]
+where $\delta_6 = 1636/2251 \approx 0.726788$.
+\end{theorem}
+
+\begin{proof}
+By Paper~I~\cite[Theorem~5.2]{paper1}, for even $k\ge 4$ the balanced sector $B_k$ and non-balanced sector $S_{\mathrm{nb}}$ are the two connected components of $\Kgraph(C_{12k})$. At $k=4$, $|B_4|=992 > |S_{\mathrm{nb}}| = 4\cdot 2^4 = 64$, and the recurrence $|B_{k+2}|\ge 20|B_k|$ from Theorem~\ref{thm:c12k-odd} ensures $|B_k| > 4\cdot 2^k$ for all even $k\ge 4$, so $\Kmax(C_{12k}) = B_k$.
+
+Number the six north spokes cyclically $e_0,e_1,\dots,e_5$ and define $S = \{[c]\in B_k : c(e_0) = c(e_3)\}$. Equality of colors on $(e_0,e_3)$ is invariant under global $S_3$-relabelling. Among the $24$ labelled fillings of the north polar hexagon whose boundary cut is balanced of type $(2,2,2)$, exactly $12$ satisfy $c(e_0)=c(e_3)$ and $12$ satisfy $c(e_0)\ne c(e_3)$ (Group~5 of the Python verifier). Any Kempe switch crossing the cut $\partial S$ must recolor at least one of $e_0$ or $e_3$. Each spoke belongs to one bicolored cycle for each of its $2$ color pairs, so every vertex in $B_k$ has at most $4$ neighbors across $\partial S$, giving
+\[
+|E(S, B_k\setminus S)| \le 4\min(|S|,\, |B_k\setminus S|).
+\]
+
+To lower-bound the volume of \emph{both} sides $S$ and $B_k\setminus S$, form the $90\times 90$ integer transfer matrix $M$ indexed by the $\binom{6}{2,2,2}=90$ labelled permutations of $(1,1,2,2,3,3)$, where $M_{uv}$ counts admissible fillings of two successive hexagonal belts of orientations $(+,-)$ between cut states $u$ and $v$, and let $W_{uv}$ count those two-belt fillings that contain at least one bicolored cycle strictly inside the two belts. Exact integer enumeration (Group~5 of the Python verifier) establishes
+\[
+\sum_{u,v} M_{uv} = 8{,}616, \qquad \sum_{u,v} W_{uv} = 5{,}412, \qquad \min_{u,v} (M^2)_{uv} = 9 > 0.
+\]
+For $k=4$, direct enumeration confirms that both $S$ and $B_4\setminus S$ are non-empty ($736$ and $256$ states; Remark~\ref{rem:c48}); for every even $k\ge 6$, the $k-1\ge 5$ belts contain four consecutive belts yielding the strictly positive matrix $M^2 > 0$, followed by at least one remaining belt and a compatible south cap, ensuring that both $S$ and $B_k\setminus S$ are non-empty. For a block of \emph{six} consecutive belts with the middle two belts marked by $W$, exact rational arithmetic over all $90\times 90$ endpoint pairs yields the uniform lower bound
+\[
+\delta_6 \coloneqq \min_{(M^3)_{uv}>0} \frac{(M W M)_{uv}}{(M^3)_{uv}} = \frac{1636}{2251} > 0.
+\]
+
+Now let $k\ge 8$ be even, and partition the $k-1$ hexagonal belts of $C_{12k}$ into $b = \lfloor(k-1)/6\rfloor \ge 1$ disjoint 6-belt blocks plus a remainder of fewer than $6$ belts. Under the uniform counting measure on labelled balanced colorings, fixing the coloring outside a given 6-belt block fixes its two boundary cut states $(u,v)$, and each compatible interior filling of the block produces exactly one completion of that exterior. Consequently, conditioning on \emph{either} event $c(e_0)=c(e_3)$ or $c(e_0)\ne c(e_3)$ (both of which depend solely on the north cap, outside the interior blocks) preserves the uniform lower bound $\delta_6$ on the conditional probability that each block contains a strictly interior bicolored cycle. Every quotient coloring in $B_k$ has exactly $6$ labelled lifts, so the same lower bound $\delta_6$ holds in the uniform measure on $S$ and on $B_k\setminus S$. Each marked block supplies a Kempe switch strictly inside its middle two belts; switches from distinct blocks have disjoint edge supports and fix the reference vertex $v_0$ on the north cap, so they produce distinct neighbors in $\Kmax(C_{12k})$. By linearity of expectation, the average degree on \emph{each} side ($S$ and $B_k\setminus S$) is at least $\delta_6 b$. Therefore
+\[
+\min\big(\vol(S),\,\vol(B_k\setminus S)\big) \ge \delta_6 b \min(|S|,\,|B_k\setminus S|),
+\]
+whence $\phi(S) \le \frac{4}{\delta_6 b}$ and Cheeger's inequality yields $\lambda_2(\mathcal{L}(\Kmax(C_{12k}))) \le 2\phi(S) \le \frac{8}{\delta_6\lfloor(k-1)/6\rfloor} = O(1/k)$.
+\end{proof}
+
+\begin{remark}[Direct $C_{48}$ check and revised odd/even dichotomy]\label{rem:c48}
+At $k=4$ ($C_{48}$), direct enumeration of the $992$ balanced quotient colorings gives $736$ in the equality sector and $256$ in its complement. Their volumes are $6184$ and $1808$, with $464$ crossing edges and maximum cut degree $4$ (Python Group~5). Thus $\phi(S)=464/1808=29/113$ and $\lambda_2(\mathcal L(B_4))\le58/113$. Together with Theorems~\ref{thm:c12k-odd} and~\ref{thm:c12k-even}, this identifies the odd/even distinction in global connectivity and gives a vanishing spectral gap along each subsequence.
+\end{remark}
+
+\section{The Fullerene Census, Numerical Spectra, and Open Problems}
+
+\subsection{Exact Branching and Parity-Tunneling Census (\texorpdfstring{$C_{20}$--$C_{60}$}{C20--C60})}
+
+We ran our compiled C++17 census engine (\nolinkurl{fullerene_kempe_census.cpp}) across all $20$ nonempty House of Graphs fullerene planar-code catalogues through $60$ vertices~\cite{hogfullerenes,bgm2012} ($5{,}770$ distinct isomers in Atlas spiral order). Every isomer was analyzed exactly for its Kempe class partition, Vigneron parities, $\bconn$, $\bsame$, and tie-quantified opposite-parity star-hub coverage. Table~\ref{tab:census} summarizes the per-order statistics.
+
+\begin{table}[t]
+\centering
+\caption{Exact branching and parity-tunneling census across all $5{,}770$ House of Graphs fullerenes $C_{20}$--$C_{60}$. Here $\text{Frag}$ counts single-parity fragmented isomers ($\bsame>0$), and $\text{Tunn}$ counts strict parity tunneling ($\bsame>\bconn$).}
+\label{tab:census}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrr@{\hspace{12pt}}rrrrrr}
+\toprule
+$|V|$ & Isomers & Frag & Frag\,\% & Tunn & $\max\bconn$ & $|V|$ & Isomers & Frag & Frag\,\% & Tunn & $\max\bconn$ \\
+\midrule
+20 & 1 & 1 & 100.0 & 0 & 4 & 42 & 45 & 28 & 62.2 & 1 & 4 \\
+24 & 1 & 0 & 0.0 & 0 & 4 & 44 & 89 & 87 & 97.8 & 7 & 4 \\
+26 & 1 & 1 & 100.0 & 0 & 2 & 46 & 116 & 102 & 87.9 & 3 & 4 \\
+28 & 2 & 0 & 0.0 & 0 & 6 & 48 & 199 & 173 & 86.9 & 4 & 4 \\
+30 & 3 & 1 & 33.3 & 0 & 4 & 50 & 271 & 204 & 75.3 & 11 & 4 \\
+32 & 6 & 5 & 83.3 & 0 & 4 & 52 & 437 & 422 & 96.6 & 14 & 4 \\
+34 & 6 & 3 & 50.0 & 0 & 4 & 54 & 580 & 524 & 90.3 & 7 & 4 \\
+36 & 15 & 12 & 80.0 & 2 & 4 & 56 & 924 & 790 & 85.5 & 14 & 4 \\
+38 & 17 & 13 & 76.5 & 0 & 4 & 58 & 1{,}205 & 997 & 82.7 & 16 & 4 \\
+40 & 40 & 30 & 75.0 & 5 & 4 & 60 & 1{,}812 & 1{,}792 & 98.9 & 26 & 4 \\
+\midrule
+\multicolumn{12}{c}{\textbf{Total ($5{,}770$):} Frag $= 5{,}185$ ($89.9\%$), Tunn $= 110$; all $5{,}765$ isomers ($30\le |V|\le 60$) have $\bconn\le 4$.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Global and within-parity distributions.}
+Across all $5{,}770$ fullerenes, the exact distributions are:
+\begin{align*}
+\bconn &\in \{0:\ 7,\quad 2:\ 4,\quad 4:\ 5{,}758,\quad 6:\ 1\}, \\
+\bsame &\in \{0:\ 585,\quad 2:\ 938,\quad 4:\ 4{,}137,\quad 6:\ 77,\quad 8:\ 31,\quad 10:\ 2\}.
+\end{align*}
+The tetrahedral fullerene $C_{28}(T_d)$ is the unique isomer with $\bconn=6$ in the verified catalogue. All $5{,}765$ isomers of order $30\le |V|\le 60$ satisfy $\bconn\le 4$ (the five smaller isomers have orders $20, 24, 26, 28, 28$), extending the empirical verification of Paper~I's Conjecture~7.1 sevenfold. Meanwhile, $5{,}185$ isomers ($89.9\%$) exhibit single-parity fragmentation, and $110$ exhibit strict parity tunneling ($\bsame > \bconn$), with $\bsame$ reaching $10$ on two $C_{46}$ isomers while $\bconn=4$.
+
+\paragraph{Tie-quantified opposite-parity star-hub tunneling.}
+Call a two-parity fragmented fullerene an \emph{opposite-parity star-hub} graph if one can select a largest Kempe class $H_{\pi}$ in each parity sector $\pi$ such that every Kempe class in the opposite sector lies at branching distance $4$ from $H_\pi$. Because some isomers have tied largest classes within a parity sector (for example, $C_{40}\#23$ has class sizes $(124,2)$ in one sector and $(1,1)$ in the other, where only one of the two singletons covers both opposite classes at distance $4$), the star-hub count depends on how ties are quantified. Across all $5{,}179$ two-parity fragmented isomers in $C_{20}$--$C_{60}$, exactly $9$ isomers are tie-sensitive:
+\begin{itemize}
+  \item \emph{Existential} (there exists a choice of largest hubs covering all opposite classes at distance $4$): $\mathbf{5{,}072 / 5{,}179}$ ($\mathbf{97.93\%}$).
+  \item \emph{Universal} (every choice of largest hubs works): $\mathbf{5{,}063 / 5{,}179}$ ($\mathbf{97.76\%}$).
+\end{itemize}
+(Under a deterministic tie-break on the $9$ tie-sensitive records, selecting the earliest-discovered largest class in each sector gives $5{,}066/5{,}179 = 97.82\%$, whereas selecting the latest-discovered gives $5{,}067/5{,}179 = 97.84\%$. On the $654$ two-parity fragmented isomers in $C_{20}$--$C_{50}$, $7$ are tie-sensitive, giving $612/654 = 93.6\%$ existential and $605/654 = 92.5\%$ universal, reproduced directly by the C++ census in \texttt{--planar-code} mode.)
+
+\paragraph{Period-8 fragmentation wave.}
+Table~\ref{tab:census} exhibits a pronounced modulo-8 oscillation in single-parity fragmentation across the sampled orders, peaking at $V\equiv 4\pmod 8$ ($C_{44}$: $97.8\%$, $C_{52}$: $96.6\%$, $C_{60}$: $98.9\%$) and dipping at $V\equiv 2\pmod 8$ ($C_{42}$: $62.2\%$, $C_{50}$: $75.3\%$, $C_{58}$: $82.7\%$). Per-order class-size counts (reproduced by \texttt{--planar-code}) across $36\le |V|\le 50$ show that for $V\equiv 4\pmod 8$, $12/15$ ($80.0\%$) of $C_{36}$ isomers and $78/89$ ($87.6\%$) of $C_{44}$ isomers---combined $90/104$ ($86.5\%$)---contain at least one singleton Kempe class ($|K_i|=1$), whereas for $V\equiv 2\pmod 8$, $11/45$ ($24.4\%$) of $C_{42}$ isomers and $94/271$ ($34.7\%$) of $C_{50}$ isomers---combined $105/316$ ($33.2\%$)---contain a size-2 class. Structurally, any all-Hamiltonian Tait coloring (whose three 2-color factors are all Hamilton cycles) is necessarily an isolated singleton in $\Kgraph(G)$, because swapping an entire 2-color factor is a global color permutation. This mechanism explains why an all-Hamiltonian coloring forms an isolated singleton; whether it produces single-parity fragmentation also depends on the presence of other classes in its parity sector, and explaining why singleton prevalence oscillates modulo~$8$ with $|V|$ remains an open empirical observation.
+
+\subsection{Numerical Spectral Landscape (\texorpdfstring{$C_{20}$--$C_{54}$ and $C_{60}$}{C20--C54 and C60} Benchmarks)}
+
+Across all $1{,}829$ fullerenes through $C_{54}$, exactly $1{,}828$ isomers have a nontrivial maximum-size Kempe component ($M_{\max}\ge 2$) with a defined normalized Laplacian gap; the sole exception is the dodecahedron $C_{20}$, whose $10$ Tait colorings modulo $S_3$ are isolated singletons ($M_{\max}=1$, excluded from both counts). Because three isomers have tied maximum-size components, these $1{,}828$ isomers contribute exactly $1{,}838$ nontrivial maximum-size components in total. Using our C++ exporter (\texttt{--export-kmax}) together with the Python driver (\texttt{--catalogue-spectra}), we computed numerical normalized Laplacian gaps (12-digit output, all eigenpair residuals $<10^{-10}$) across all $1{,}838$ maximum-size components through $C_{54}$ and across a targeted $6$-isomer $C_{60}$ benchmark set (Atlas records $598, 937, 1221, 1374, 1477$, and $1812 = C_{60}(I_h)$).
+
+\paragraph{Tied maximum-size components.}
+The three isomers through $C_{54}$ with tied maxima account for the ten additional components:
+\begin{itemize}
+  \item $C_{30}\#3$: $8$ tied maxima of size $2$, all with $\lambda_2 = 2$;
+  \item $C_{44}\#73$: $3$ pairwise isomorphic tied maxima of size $26$, all with $\lambda_2 \approx 0.06063612$;
+  \item $C_{46}\#59$ ($|\mathcal{T}/S_3|=279$): $2$ tied maxima of size $136$ with distinct gaps $\lambda_2(\mathcal{L}(K_{\pi=1})) \approx 0.06440843$ ($\diam=9$) and $\lambda_2(\mathcal{L}(K_{\pi=3})) \approx 0.03395509$ ($\diam=10$), giving $\lambda_2^{\min}\approx 0.03395509$ and $\lambda_2^{\max}\approx 0.06440843$.
+\end{itemize}
+The order-specific statistics reported below for $C_{50}, C_{52}, C_{54}$ are unaffected by these ties.
+
+\begin{table}[t]
+\centering
+\caption{Verified slow-mixing fullerene Kempe benchmarks (Atlas spiral indexing) vs.\ $C_{60}(I_h)$ (record 1812). Component sizes, diameters, bridge/articulation counts, numerical $\lambda_2$ (residual $<10^{-10}$), and Fiedler sweep cuts are printed directly by \texttt{--export-kmax} $+$ \texttt{--catalogue-spectra}; articulation separator sizes and edge-pair IDs (0-based exporter numbering) are computed from the exported edge lists.}
+\label{tab:spectra}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{lrrrr>{\raggedright\arraybackslash}X}
+\toprule
+Isomer (Atlas) & $|\mathcal{T}/S_3|$ & $|\Kmax|$ & $\lambda_2(\mathcal{L}(\Kmax))$ & $\diam$ & Bottleneck structure \\
+\midrule
+$C_{48}\#58$ & $437$ & $222$ & $0.00660948$ & $13$ & $4$ articulation vertices; one separates $40$ from $181$ states \\
+$C_{50}\#236$ & $439$ & $256$ & $0.00748051$ & $13$ & $1$ bridge separates $23$ from $233$ states ($+34$ leaf bridges) \\
+$C_{52}\#177$ & $676$ & $420$ & $0.00249242$ & $16$ & $32$ leaf bridges; 2-edge sweep cut $(143,225),(283,314)$ isolates $106$ states ($\phi \le 2/466 \approx 0.004292$) \\
+$C_{60}\#598$ & $2{,}307$ & $1{,}242$ & $0.00552211$ & $22$ & $47$ leaf bridges; 2-edge sweep cut $(1108,1192),(1180,1211)$ isolates $28$ states ($\phi \le 2/72 \approx 0.027778$) \\
+$C_{60}(I_h)$ (\#1812) & $3{,}190$ & $1{,}680$ & $0.05391490$ & $10$ & $0$ bridges, $0$ articulation vertices ($9.76\times$ larger gap than $C_{60}\#598$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Within fixed vertex orders, $\lambda_2(\mathcal{L}(\Kmax))$ (and equivalently the half-lazy relaxation time $t_{\mathrm{rel}} = 2/\lambda_2$) spans more than an order of magnitude---reaching a max/min ratio of $49.0306$ across the $437$ isomers of $C_{52}$ and a $9.76\times$ ratio between $C_{60}(I_h)$ and $C_{60}\#598$ (Table~\ref{tab:spectra}). Across orders $C_{50}, C_{52}, C_{54}$, the marginal Pearson correlation between $\lambda_2(\mathcal{L}(\Kmax))$ and pentagon-adjacency count $e_{55}$ is weak ($r\approx +0.054524$, $+0.279049$, and $+0.061398$, respectively). While marginal correlations and cut upper bounds do not determine total-variation mixing times or partition a gap ratio into causal fractions, the explicit witnesses in Table~\ref{tab:spectra} show directly that the slowest benchmark components possess macroscopic bottlenecks (articulation vertices, bridges, or a 2-edge sweep cut with $\phi\le 2/466$ on $C_{52}\#177$), whereas $C_{60}(I_h)$ has zero bridges and zero articulation vertices.
+
+\subsection{3-Legged Punctures and Open Problems on the Planar \texorpdfstring{$\Lc=5$}{lambda\_c=5} Boundary}
+
+Why does Lemma~\ref{lem:partial-trunc} amplify branching counts by replacing a vertex with a triangle? Define a \emph{3-legged puncture} $G-v$ of a 3-edge-colorable cubic graph $G$ by deleting one vertex $v$ and leaving its three incident half-edges as terminals. When all three terminal colors are permuted simultaneously (corresponding to a branching vertex $v\in V_3(H)$), the minimum number of internal branching vertices forced inside $G-v$ equals $3$ for $G=K_4$ (the triangle gadget, driving Corollary~\ref{cor:iterated}). By contrast, exact enumeration (Group~6 of the Python verifier) shows that for $Q_3$, $\mathrm{Prism}_5$, $C_{20}$, $C_{24}$, and \emph{every one of the $28$ vertex punctures} of $C_{28}(T_d)$, the minimum internal branching count under a full 3-terminal color change is $1$.
+
+Two important distinctions must be observed. First, dropping planarity breaks this phenomenon immediately: the triangle-free non-planar cubic graph $P(9,2)$ (generalized Petersen graph) has a unique Tait coloring modulo $S_3$~\cite{belcastrohaas2015}, so every proper 3-coloring of its three puncture terminals extends uniquely across $P(9,2)-v$, forcing all $17$ internal vertices to branch whenever all three terminal colors change. Second, in the planar setting, inserting any nontrivial cyclic 3-pole into a cyclic complement automatically introduces a cyclic 3-edge cut, so local 3-pole amplification is logically distinct from the cyclically 5-edge-connected ($\Lc=5$) regime. We therefore state the two overarching planar open problems cleanly:
+
+\begin{conjecture}[Planar $\Lc=5$ Branching Saturation]\label{conj:lc5}
+Every cyclically 5-edge-connected ($\Lc=5$) plane cubic graph $G$ satisfies $\bconn(G)\le 6$, and every such graph with $|V(G)|\ge 30$ satisfies $\bconn(G)\le 4$. In particular, this holds for all fullerenes (Paper~I, Conjecture~7.1), now verified across all $5{,}770$ isomers through $C_{60}$.
+\end{conjecture}
+
+\begin{openproblem}[Within-Parity Thresholds on Fullerenes]\label{prob:bsame}
+Does there exist an absolute constant $C$ such that $\bsame(G)\le C$ for every fullerene $G$, or can $\bsame(G)$ grow unboundedly along a family of fullerenes (or $\Lc=5$ plane cubic graphs) while $\bconn(G)$ remains bounded?
+\end{openproblem}
+
+\section{Reproducibility and Claim-to-Check Mapping}
+
+The Lean library proves the eight numbered lemmas, corollaries and theorems in Sections~3 and~4. It also proves the protected-family thresholds in Remark~\ref{rem:slopes} and the finite polar-cut bounds at $C_{50}$ and $C_{48}$. The theorem map in \nolinkurl{lean/README.md} gives the declarations, hypotheses and dependency pins. With Lean~4.36.0, run the following commands from the \texttt{lean} directory.
+\begin{verbatim}
+lake build
+lake env lean Audit.lean
+lake env lean Replay.lean
+\end{verbatim}
+The audit covers $268$ declarations. Of these, $56$ use only standard Lean axioms or none, and $212$ also use native computation certificates for finite calculations. Kernel replay covers all $89$ mathematical modules and the root. The integer census, numerical spectra and puncture examples in Section~5 have separate computational checks. Conjecture~5.1 and Open Problem~5.2 remain open.
+
+The companion files are \nolinkurl{verify_parity_tunneling.py} (Python~3.10+, NumPy, SciPy and SymPy) and \nolinkurl{fullerene_kempe_census.cpp} (C++17). The default Python run executes the six groups in Table~\ref{tab:repro}, and the C++ self-test constructs eight graphs. Both run without external input. The catalogue modes take the House of Graphs planar-code files~\cite{hogfullerenes}. The optional record indices are one-based. From the manuscript directory, for example,
+\begin{verbatim}
+python3 verify_parity_tunneling.py
+c++ -std=c++17 -O3 fullerene_kempe_census.cpp -o fullerene_kempe_census
+./fullerene_kempe_census --self-test
+./fullerene_kempe_census --planar-code Fullerenes_46
+python3 verify_parity_tunneling.py --catalogue-spectra \
+    ./fullerene_kempe_census Fullerenes_46 59
+\end{verbatim}
+
+\begin{table}[t]
+\centering
+\caption{Independent finite checks and catalogue computations. The Lean declarations for the general statements are listed in the theorem map.}
+\label{tab:repro}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l l >{\raggedright\arraybackslash}X}
+\toprule
+Manuscript result & Program & Check \\
+\midrule
+Lem.~\ref{lem:partial-trunc}, Cor.~\ref{cor:iterated}, Thm.~\ref{thm:tunneling} & Python 1 & $C_{40}\#11$ has class sizes $92,58,1$ and residues $2,0,2$. All $552$ same-parity comparisons give $n_3\ge6$, $|V_3\cap U_0|\ge4$ with three joint witnesses. The 110-vertex iterate has thresholds $4$ and $14$. \\
+Remark~\ref{rem:slopes} & Python 1 & Both Atlas rotations, their complete class partitions, all relative profiles, the cost-four stars and satellite thresholds $(5,3)$ and $(7,3)$. \\
+Theorem~\ref{thm:le2k4} & Python 2 & Explicit 36-vertex, 54-edge plane isomorphism and all $1200$ relative comparisons, with minimum lifted cost $8$. \\
+Lem.~\ref{lem:belt-cons}, Thm.~\ref{thm:c10k} & Python 3, C++ & $600$ belt transitions, $520$ two-belt fillings, exact transfer spectra, signed cap recurrence, conditioned first moment and $\delta_5=546/1135$. Direct sector volumes, cycle counts and cut boundaries for all four components at $k=5,6$. \\
+Theorem~\ref{thm:c12k-odd} & Python 4, 5 & Boundary-pairing induction for $S_{42}$ and $S_6$, the volumes $(56,96,624)$ at $k=3$, and the factor-$20$ cap-growth certificate. \\
+Thm.~\ref{thm:c12k-even}, Rem.~\ref{rem:c48} & Python 5 & The $90$-state transfer and its marked-window matrix give $\delta_6=1636/2251$. All $24$ cap fillings and the $C_{48}$ cut are enumerated directly. \\
+Section~5.1 & C++ census & The $20$ catalogues through $C_{60}$ give the thresholds, fragmentation, singleton and size-two counts, and the two tie conventions for star hubs. \\
+Section~5.2 & C++ and Python & Export all tied largest components and compute their gaps, residuals, diameters, bridges and sweep cuts. The edge lists and catalogue records determine the separators, pentagon adjacencies and correlations. \\
+Section~5.3 & Python 6 & The minimum internal branching is $3$ for $K_4$ and $1$ for $Q_3$, $\mathrm{Prism}_5$, $C_{20}$, $C_{24}$ and each of the $28$ punctures of $C_{28}(T_d)$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{paper1}
+G.~4~Neon, G.~6.2~Astra, and Igniz,
+\emph{Branching complexity of Tait-coloring reconfiguration on plane cubic graphs and fullerenes},
+\href{https://github.com/Rongjun-ANU/AI4MATH/blob/a664f96c603bd03f62a3cc6ed418de9f5300b0f3/Tait_Reconfig/branching_reconfiguration_fullerenes.md}{Paper~I of this series} (2026).
+
+\bibitem{paper2}
+G.~4~Neon, G.~6.2~Astra, and Igniz,
+\emph{Unbounded branching complexity of Tait-coloring reconfiguration on toroidal fullerenes},
+\href{https://github.com/Rongjun-ANU/AI4MATH/blob/a664f96c603bd03f62a3cc6ed418de9f5300b0f3/toroidal_tait_reconfig/toroidal_tait_reconfiguration.md}{Paper~II of this series} (2026).
+
+\bibitem{belcastrohaas2014}
+S.-M.~belcastro and R.~Haas,
+\emph{Counting edge-Kempe-equivalence classes for 3-edge-colored cubic graphs},
+Discrete Mathematics \textbf{325} (2014), 77--84.
+\href{https://arxiv.org/abs/1209.1730}{arXiv:1209.1730}.
+
+\bibitem{belcastrohaas2015}
+S.-M.~belcastro and R.~Haas,
+\emph{Triangle-free uniquely 3-edge colorable cubic graphs},
+Contributions to Discrete Mathematics \textbf{10} (2015), no.~2, 39--44.
+\href{https://cdm.ucalgary.ca/article/view/62320}{Journal article}.
+
+\bibitem{belcastrohaas2017}
+S.-M.~belcastro and R.~Haas,
+\emph{Edge-Kempe-equivalence graphs of class-1 regular graphs},
+Australasian Journal of Combinatorics \textbf{69} (2017), no.~2, 197--214.
+\href{https://ajc.maths.uq.edu.au/pdf/69/ajc_v69_p197.pdf}{Journal article (PDF)}.
+
+\bibitem{bgm2012}
+G.~Brinkmann, J.~Goedgebeur, and B.~D.~McKay,
+\emph{The generation of fullerenes},
+Journal of Chemical Information and Modeling \textbf{52} (2012), no.~11, 2910--2918.
+\href{https://arxiv.org/abs/1207.7010}{arXiv:1207.7010}.
+
+\bibitem{chung1997}
+F.~R.~K.~Chung,
+\emph{Spectral Graph Theory},
+CBMS Regional Conference Series in Mathematics, vol.~92, American Mathematical Society, 1997.
+\href{https://doi.org/10.1090/cbms/092}{doi:10.1090/cbms/092}.
+
+\bibitem{fisk1977}
+S.~Fisk,
+\emph{Geometric coloring theory},
+Advances in Mathematics \textbf{24} (1977), no.~2, 298--340.
+\href{https://doi.org/10.1016/S0001-8708(77)80048-0}{doi:10.1016/S0001-8708(77)80048-0}.
+
+\bibitem{greenli2025}
+L.~Green and S.~Li,
+\emph{Polyhedra with hexagonal and triangular faces and three faces around each vertex},
+Annals of Combinatorics \textbf{29} (2025), 461--490.
+\href{https://arxiv.org/abs/2306.15820}{arXiv:2306.15820}.
+
+\bibitem{hogfullerenes}
+House of Graphs,
+\emph{Fullerene catalogues (planar\_code format, $C_{20}$--$C_{60}$)},
+\href{https://houseofgraphs.org/meta-directory/fullerenes}{houseofgraphs.org/meta-directory/fullerenes}.
+
+\bibitem{lpw2017}
+D.~A.~Levin and Y.~Peres (with contributions by E.~L.~Wilmer),
+\emph{Markov Chains and Mixing Times}, 2nd ed.,
+American Mathematical Society, 2017.
+\href{https://pages.uoregon.edu/dlevin/MARKOV/}{Authors' book site}.
+
+\bibitem{moharsalas2010}
+B.~Mohar and J.~Salas,
+\emph{On the non-ergodicity of the Swendsen--Wang--Koteck\'y algorithm on the Kagom\'e lattice},
+Journal of Statistical Mechanics: Theory and Experiment (2010), P05016.
+\href{https://arxiv.org/abs/1002.4279}{arXiv:1002.4279}.
+
+\bibitem{ozeki2022}
+K.~Ozeki,
+\emph{Kempe equivalence classes of cubic graphs embedded on the projective plane},
+Combinatorica \textbf{42} (2022), 1451--1480.
+\href{https://doi.org/10.1007/s00493-021-4330-2}{doi:10.1007/s00493-021-4330-2}.
+
+\bibitem{pivottoroyle2019}
+I.~Pivotto and G.~Royle,
+\emph{Highly-connected planar cubic graphs with few or many Hamilton cycles},
+preprint (2019).
+\href{https://arxiv.org/abs/1901.10683}{arXiv:1901.10683}.
+
+\bibitem{sinclairjerrum1989}
+A.~Sinclair and M.~Jerrum,
+\emph{Approximate counting, uniform generation and rapidly mixing Markov chains},
+Information and Computation \textbf{82} (1989), no.~1, 93--133.
+\href{https://doi.org/10.1016/0890-5401(89)90067-9}{doi:10.1016/0890-5401(89)90067-9}.
+
+\bibitem{wsk1989}
+J.-S.~Wang, R.~H.~Swendsen, and R.~Koteck\'y,
+\emph{Antiferromagnetic Potts models},
+Physical Review Letters \textbf{63} (1989), no.~2, 109--112.
+\href{https://doi.org/10.1103/PhysRevLett.63.109}{doi:10.1103/PhysRevLett.63.109}.
+
+\end{thebibliography}
+
+\end{document}

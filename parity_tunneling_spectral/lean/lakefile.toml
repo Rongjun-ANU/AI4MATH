@@ -1,0 +1,17 @@
+name = "parityTunnelingSpectral"
+version = "0.1.0"
+defaultTargets = ["ParityTunneling"]
+
+[[require]]
+name = "taitReconfiguration"
+git = "https://github.com/Rongjun-ANU/AI4MATH.git"
+rev = "a664f96c603bd03f62a3cc6ed418de9f5300b0f3"
+subDir = "Tait_Reconfig/lean"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "ParityTunneling"

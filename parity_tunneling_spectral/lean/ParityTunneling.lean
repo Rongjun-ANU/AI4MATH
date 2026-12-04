@@ -1,0 +1,50 @@
+import Tait.NanotubeEdgeTheorems
+import ParityTunneling.Orbits
+import ParityTunneling.Iteration
+import ParityTunneling.Protected
+import ParityTunneling.Leapfrog
+import ParityTunneling.Belts
+import ParityTunneling.FiveFold
+import ParityTunneling.SixFold
+import ParityTunneling.Windows
+import ParityTunneling.Equipartition
+import ParityTunneling.TransferRadii
+import ParityTunneling.KempeCuts
+import ParityTunneling.SwitchBounds
+import ParityTunneling.Gluing
+import ParityTunneling.InteriorSwitch
+import ParityTunneling.GradedWindows
+import ParityTunneling.SixOrbits
+import ParityTunneling.GradedGluing
+import ParityTunneling.CapEvents
+import ParityTunneling.MarkedCuts
+import ParityTunneling.BlockSwitches
+import ParityTunneling.OrbitSwitches
+import ParityTunneling.OddPairings
+import ParityTunneling.SwitchOrbits
+import ParityTunneling.Separator
+import ParityTunneling.ScheduledDegree
+import ParityTunneling.EvenVolume
+import ParityTunneling.RelativeRate
+import ParityTunneling.ProtectedIterates
+import ParityTunneling.ProtectedFamily
+import ParityTunneling.ProtectedCuts
+import ParityTunneling.SecondaryFamily
+import ParityTunneling.FiveBase
+import ParityTunneling.FiveVolume
+import ParityTunneling.EvenGap
+import ParityTunneling.OddGap
+import ParityTunneling.OddConductance
+import ParityTunneling.OddPaths
+import ParityTunneling.FiveGap
+import ParityTunneling.Diameter
+import ParityTunneling.OddSectorCut
+import ParityTunneling.MonoNeighbors
+import ParityTunneling.OddExact
+import ParityTunneling.GapLimits
+import ParityTunneling.FiveSectorVolumes
+import ParityTunneling.FiveOrbitMean
+
+/-! Formal results for *Parity Tunneling, Kempe Spectral Bottlenecks, and
+Reconfiguration Structure on Fullerenes and Plane Cubic Graphs*.
+Gemini 4 Neon, GPT 6.2 Astra and Igniz. December 4, 2026. -/

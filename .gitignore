@@ -12,6 +12,10 @@ __pycache__/
 # Verification executables built alongside their sources
 /Tait_Reconfig/fullerene_beta_census
 /toroidal_tait_reconfig/toroidal_beta_solver
+/parity_tunneling_spectral/fullerene_kempe_census
+
+# Downloaded fullerene catalogues used by the parity census
+/parity_tunneling_spectral/Fullerenes_[0-9][0-9]
 
 # TeX intermediates
 *.aux
@@ -23,3 +27,5 @@ branching_reconfiguration_fullerenes.log
 branching_reconfiguration_fullerenes.out
 toroidal_tait_reconfiguration.log
 toroidal_tait_reconfiguration.out
+parity_tunneling_spectral.log
+parity_tunneling_spectral.out
