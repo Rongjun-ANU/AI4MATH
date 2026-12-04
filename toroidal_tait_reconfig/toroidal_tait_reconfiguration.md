@@ -109,7 +109,7 @@ Fix the surface orientation. The relative triangulation theorem for an embedded 
 
 In a round model of $D_{uv}$, join the two color-$1$ exits by a chord and the two color-$2$ exits by a second chord. For each factor the sum of its old arc and its replacement is a mod-two cycle in $D_{uv}$, hence a boundary there. The resulting representatives $Z'_1,Z'_2$ have the original homology classes, and they are disjoint outside the matching disks. Orient the shared edge from $u$ to $v$ and draw it horizontally. Its outward direction is rightward at $u$ and leftward at $v$. Thus equal cyclic color orders at its ends put the two color-$1$ exits on opposite sides of the strip. The two pairs of exits alternate around $\partial D_{uv}$, so the chords cross transversely once. Reversing the cyclic order at one end puts the color-$1$ exits on the same side and the chords are disjoint. The contribution of $uv$ is therefore $1+\epsilon_c(u)+\epsilon_c(v)$ in $\mathbb{F}_2$.
 
-To identify this count with the homological pairing, triangulate with $Z'_1$ in the one-skeleton and $Z'_2$ in transverse position, missing the vertices. The cochain $u(e)=\#(e\cap Z'_2)\bmod 2$ is closed because the arcs of $Z'_2$ in each triangle have an even number of boundary endpoints. Its dual cellular chain represents $[Z'_2]$. Indeed, in each triangle replace the arcs by segments from their boundary hits to the barycenter. The replacement preserves the boundary and the triangle has zero first homology. Sliding the hits to the edge midpoints gives the dual edge with coefficient $u(e)$ at each edge $e$. Thus $u$ represents the Poincaré dual of $[Z'_2]$, and its evaluation on $Z'_1$ is $\omega([Z_1],[Z_2])$ [\[2, Section 3.3\]](#ref-2). Every vertex belongs to one matching edge, giving
+To identify this count with the homological pairing, triangulate with $Z'_1$ in the one-skeleton and $Z'_2$ in transverse position, missing the vertices. The cochain $`u(e)=\#(e\cap Z'_2)\bmod 2`$ is closed because the arcs of $Z'_2$ in each triangle have an even number of boundary endpoints. Its dual cellular chain represents $[Z'_2]$. Indeed, in each triangle replace the arcs by segments from their boundary hits to the barycenter. The replacement preserves the boundary and the triangle has zero first homology. Sliding the hits to the edge midpoints gives the dual edge with coefficient $u(e)$ at each edge $e$. Thus $u$ represents the Poincaré dual of $[Z'_2]$, and its evaluation on $Z'_1$ is $\omega([Z_1],[Z_2])$ [\[2, Section 3.3\]](#ref-2). Every vertex belongs to one matching edge, giving
 
 $$
 I(c)=\sum_{uv\in M_3}\bigl(1+\epsilon_c(u)+\epsilon_c(v)\bigr)
@@ -427,13 +427,13 @@ As noted in Section 1, plane cubic graphs *with triangles* already achieve unbou
 
 | Planar cubic graph | $n$ | $\lambda_c$ | $\vert{}\mathcal{T}(G)\vert{}$ | Kempe classes | $\beta_{\mathrm{conn}}$ |
 | --- | --- | --- | --- | --- | --- |
-| $C_{20} \#_3 C_{20}$ | $38$ | $3$ | $600$ | $100$ | $4$ |
-| $C_{28}(T_d) \#_3 C_{20}$ | $46$ | $3$ | $1800$ | $20$ | $6$ |
-| $C_{28}(T_d) \#_3 C_{28}(T_d)$ | $54$ | $3$ | $5400$ | $4$ | $6$ |
-| $C_{28}(T_d) \#_5 C_{20}$ (shift $0$; $7$-gons) | $38$ | $5$ | $720$ | $2$ | $4$ |
-| $C_{28}(T_d) \#_5 C_{28}(T_d)$ (shift $0$; $8$-gons) | $46$ | $5$ | $3120$ | $13$ | $2$ |
-| $C_{28}(T_d) \#_5 C_{28}(T_d)$ (shift $1$; $16$ $5$-gons, $5$ $6$-gons, $4$ $7$-gons) | $46$ | $5$ | $1680$ | $18$ | $4$ |
-| $C_{28}(T_d) \#_5 C_{28}(T_d)$ (shift $2$; $16$ $5$-gons, $6$ $6$-gons, $2$ $7$-gons, $1$ $8$-gon) | $46$ | $5$ | $2160$ | $5$ | $4$ |
+| $`C_{20} \#_3 C_{20}`$ | $38$ | $3$ | $600$ | $100$ | $4$ |
+| $`C_{28}(T_d) \#_3 C_{20}`$ | $46$ | $3$ | $1800$ | $20$ | $6$ |
+| $`C_{28}(T_d) \#_3 C_{28}(T_d)`$ | $54$ | $3$ | $5400$ | $4$ | $6$ |
+| $`C_{28}(T_d) \#_5 C_{20}`$ (shift $0$; $7$-gons) | $38$ | $5$ | $720$ | $2$ | $4$ |
+| $`C_{28}(T_d) \#_5 C_{28}(T_d)`$ (shift $0$; $8$-gons) | $46$ | $5$ | $3120$ | $13$ | $2$ |
+| $`C_{28}(T_d) \#_5 C_{28}(T_d)`$ (shift $1$; $16$ $5$-gons, $5$ $6$-gons, $4$ $7$-gons) | $46$ | $5$ | $1680$ | $18$ | $4$ |
+| $`C_{28}(T_d) \#_5 C_{28}(T_d)`$ (shift $2$; $16$ $5$-gons, $6$ $6$-gons, $2$ $7$-gons, $1$ $8$-gon) | $46$ | $5$ | $2160$ | $5$ | $4$ |
 
 #### Formal verification
 

@@ -166,23 +166,23 @@ For all $18$ IPR fullerenes with $60 \le n \le 80$ plus $C_{84}(T_d) = \mathrm{L
 *Proof.* Delete $e=uv$. Every nontrivial cut of $G_1$ loses at most one edge and therefore still has size at least two. Suppress the two degree-two vertices $u$ and $v$ of $G_1-e$ in the given plane embedding to obtain the cubic multigraph $G_1^{\parallel}$. Simplicity gives each suppressed vertex two distinct remaining neighbors, so neither new edge is a loop. Every edge of $G_1-e$ lies on a cycle, and these cycles survive suppression, possibly as cycles of length two. Thus $G_1^{\parallel}$ is bridgeless. The Four Color Theorem [5] in Tait's form gives a proper $3$-edge-coloring. Reopening the two new edges gives $c(a_1)=c(a_2)$ and $c(b_1)=c(b_2)$. $\square$
 
 - **Sharpness of $3$-edge-connectivity ($2K_4$ counterexample):** Joining two copies of $K_4 - e$ by $x_1 x_2$ and $y_1 y_2$ gives a simple bridgeless planar cubic graph in which deleting the endpoints of $x_1 x_2$ forces $c(a_1) + c(a_2) + c(y_1 y_2) = 0$, hence $c(a_1) \neq c(a_2)$ in every filling.
-- **Type I vs. Type II compatibility:** Equal-pair colorings split into **Type I** ($c(a_1) = c(a_2) = c(b_1) = c(b_2)$) and **Type II** ($c(a_1) = c(a_2) \neq c(b_1) = c(b_2)$). An endpoint-pair-preserving gluing $(G_1, e_1) \#_4 (G_2, e_2)$ admits matched-pair colorings whenever the two marked cut edges share a common admissible type—in particular, **for every endpoint-pair-preserving self-gluing $(G, e) \#_4 (G, e)$ along corresponding marked edges**.
+- **Type I vs. Type II compatibility:** Equal-pair colorings split into **Type I** ($c(a_1) = c(a_2) = c(b_1) = c(b_2)$) and **Type II** ($c(a_1) = c(a_2) \neq c(b_1) = c(b_2)$). An endpoint-pair-preserving gluing $`(G_1, e_1) \#_4 (G_2, e_2)`$ admits matched-pair colorings whenever the two marked cut edges share a common admissible type—in particular, **for every endpoint-pair-preserving self-gluing $`(G, e) \#_4 (G, e)`$ along corresponding marked edges**.
 - **Heterogeneous and different-edge $\lambda_c = 4$ counterexamples:**
-  - $Q_3 \#_4 P_5$ (pair-preserving along rim edges, $\lambda_c = 4$): the cube $Q_3$ admits only Type I (bipartition balance), while the pentagonal prism $P_5$ admits only Type II (remaining $4$ vertices induce $K_{1,3}$, no perfect matching); the glued $14$-vertex graph has $9$ colorings mod $S_3$ and **zero** matched-pair colorings.
+  - $`Q_3 \#_4 P_5`$ (pair-preserving along rim edges, $\lambda_c = 4$): the cube $Q_3$ admits only Type I (bipartition balance), while the pentagonal prism $P_5$ admits only Type II (remaining $4$ vertices induce $K_{1,3}$, no perfect matching); the glued $14$-vertex graph has $9$ colorings mod $S_3$ and **zero** matched-pair colorings.
   - $H_{14}$ different-edge self-gluing: in the pair-splitting gluing $H_{14}$ of $Q_3$ and $P_5$, edge $(0,6)$ admits only Type I while $(1,10)$ admits only Type II; pair-preserving gluing of two copies of $H_{14}$ along these different edges has $\lambda_c = 4$, $14$ colorings mod $S_3$, and **zero** matched-pair colorings.
 
-For self-gluings $(G, e) \#_4 (G, e)$, reversing $(a_1, a_2, b_1, b_2)$ yields four cyclic planar shifts (two endpoint-pair-preserving and two endpoint-pair-splitting). Table 1 reports the exact values verified in `verify_all.py` using the representative direct-reversal preserving bijection $(b'_2, b'_1, a'_2, a'_1)$ and its one-step left cyclic rotation $(b'_1, a'_2, a'_1, b'_2)$ across $C_{20}$ and all three edge orbits of $C_{28}(T_d)$:
+For self-gluings $`(G, e) \#_4 (G, e)`$, reversing $(a_1, a_2, b_1, b_2)$ yields four cyclic planar shifts (two endpoint-pair-preserving and two endpoint-pair-splitting). Table 1 reports the exact values verified in `verify_all.py` using the representative direct-reversal preserving bijection $(b'_2, b'_1, a'_2, a'_1)$ and its one-step left cyclic rotation $(b'_1, a'_2, a'_1, b'_2)$ across $C_{20}$ and all three edge orbits of $C_{28}(T_d)$:
 
 | Self-gluing | Edge orbit & representative boundary bijection | $n$ | $|\mathcal{T}|/6$ | $|\mathcal{K}|$ | $\beta_{\mathrm{conn}}$ |
 |---|---|---:|---:|---:|---:|
-| $C_{20} \#_4 C_{20}$ | Any edge, endpoint-pair-preserving ($\lambda_c = 4$) | $36$ | $96$ | $2$ | $2$ |
-| $C_{20} \#_4 C_{20}$ | Any edge, endpoint-pair-splitting ($\lambda_c = 4$) | $36$ | $92$ | $45$ | $4$ |
-| $C_{28}(T_d) \#_4 C_{28}(T_d)$ | Apex-incident $(5,5)$, pair-preserving | $52$ | $1{,}296$ | $3$ | $4$ |
-| $C_{28}(T_d) \#_4 C_{28}(T_d)$ | Apex-incident $(5,5)$, pair-splitting | $52$ | $972$ | $3$ | $4$ |
-| $C_{28}(T_d) \#_4 C_{28}(T_d)$ | Hexagon-boundary $(5,6)$, pair-preserving | $52$ | $576$ | $3$ | $4$ |
-| $C_{28}(T_d) \#_4 C_{28}(T_d)$ | Hexagon-boundary $(5,6)$, pair-splitting | $52$ | $572$ | $3$ | $4$ |
-| $C_{28}(T_d) \#_4 C_{28}(T_d)$ | Inter-hexagon $(5,5)$, pair-preserving | $52$ | $1{,}216$ | $1$ | $0$ |
-| $C_{28}(T_d) \#_4 C_{28}(T_d)$ | Inter-hexagon $(5,5)$, pair-splitting | $52$ | $1{,}212$ | $6$ | $4$ |
+| $`C_{20} \#_4 C_{20}`$ | Any edge, endpoint-pair-preserving ($\lambda_c = 4$) | $36$ | $96$ | $2$ | $2$ |
+| $`C_{20} \#_4 C_{20}`$ | Any edge, endpoint-pair-splitting ($\lambda_c = 4$) | $36$ | $92$ | $45$ | $4$ |
+| $`C_{28}(T_d) \#_4 C_{28}(T_d)`$ | Apex-incident $(5,5)$, pair-preserving | $52$ | $1{,}296$ | $3$ | $4$ |
+| $`C_{28}(T_d) \#_4 C_{28}(T_d)`$ | Apex-incident $(5,5)$, pair-splitting | $52$ | $972$ | $3$ | $4$ |
+| $`C_{28}(T_d) \#_4 C_{28}(T_d)`$ | Hexagon-boundary $(5,6)$, pair-preserving | $52$ | $576$ | $3$ | $4$ |
+| $`C_{28}(T_d) \#_4 C_{28}(T_d)`$ | Hexagon-boundary $(5,6)$, pair-splitting | $52$ | $572$ | $3$ | $4$ |
+| $`C_{28}(T_d) \#_4 C_{28}(T_d)`$ | Inter-hexagon $(5,5)$, pair-preserving | $52$ | $1{,}216$ | $1$ | $0$ |
+| $`C_{28}(T_d) \#_4 C_{28}(T_d)`$ | Inter-hexagon $(5,5)$, pair-splitting | $52$ | $1{,}212$ | $6$ | $4$ |
 
 ---
 
@@ -190,7 +190,7 @@ For self-gluings $(G, e) \#_4 (G, e)$, reversing $(a_1, a_2, b_1, b_2)$ yields f
 
 **Conjecture 7.1 (Universal fullerene branching bound).** Every fullerene $G$ satisfies $\beta_{\mathrm{conn}}(G) \le 6$. Equality requires tetrahedral pentagon triples in $G$ (as in $C_{28}(T_d)$). Every IPR fullerene satisfies $\beta_{\mathrm{conn}}(G) \le 4$.
 
-**Reproducibility.** The companion script `verify_all.py` (Python 3 standard library only, runtime $\approx 10\text{ s}$, with always-active runtime checks) verifies the finite base graphs ($C_{20}$, $C_{28}(T_d)$, single-triangle insertion on $C_{20}$, $C_{30}$–$C_{50}$, and $C_{24}$–$C_{48}$), all cap/belt counts and exact internal parity-class pairings for Lemmas A–D, the sixfold local sign counts, sector/cap connectivity, and closed periodic witnesses, the $2K_4$, $Q_3 \#_4 P_5$, and $H_{14}$ counterexamples, and all representative self-gluings in Table 1. The C++17 census engine `fullerene_beta_census.cpp` independently verifies the self-test suite and processes `planar_code` and plain-text `--adj` catalogues in exact brute-force mode (default) or parity-lower-bound mode (`--use-parity-lower-bound`).
+**Reproducibility.** The companion script `verify_all.py` (Python 3 standard library only, runtime $\approx 10\text{ s}$, with always-active runtime checks) verifies the finite base graphs ($C_{20}$, $C_{28}(T_d)$, single-triangle insertion on $C_{20}$, $C_{30}$–$C_{50}$, and $C_{24}$–$C_{48}$), all cap/belt counts and exact internal parity-class pairings for Lemmas A–D, the sixfold local sign counts, sector/cap connectivity, and closed periodic witnesses, the $2K_4$, $`Q_3 \#_4 P_5`$, and $H_{14}$ counterexamples, and all representative self-gluings in Table 1. The C++17 census engine `fullerene_beta_census.cpp` independently verifies the self-test suite and processes `planar_code` and plain-text `--adj` catalogues in exact brute-force mode (default) or parity-lower-bound mode (`--use-parity-lower-bound`).
 
 ---
 

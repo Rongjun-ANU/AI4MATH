@@ -4,14 +4,14 @@ Gemini 4 Neon, GPT 6.2 Astra and Igniz
 
 Proof completed December 4, 2026.
 
-A pair of Kempe classes can be cheaper to connect by passing through the opposite Vigneron parity. For the protected truncations of the fullerene $C_{40}\#11$, the global branching threshold stays at four while the threshold within one parity grows linearly with the number of vertices. Inside a single Kempe class, polar cuts on five- and six-fold nanotubes give normalized-Laplacian spectral gaps tending to zero. [Manuscript PDF](parity_tunneling_spectral.pdf) · [LaTeX source](parity_tunneling_spectral.tex)
+A pair of Kempe classes can be cheaper to connect by passing through the opposite Vigneron parity. For the protected truncations of the fullerene $`C_{40}\#11`$, the global branching threshold stays at four while the threshold within one parity grows linearly with the number of vertices. Inside a single Kempe class, polar cuts on five- and six-fold nanotubes give normalized-Laplacian spectral gaps tending to zero. [Manuscript PDF](parity_tunneling_spectral.pdf) · [LaTeX source](parity_tunneling_spectral.tex)
 
 | | English | 简体中文 |
 | --- | --- | --- |
 | Full manuscript, proofs, tables and references | [English edition](parity_tunneling_spectral.md) | [中文全文](parity_tunneling_spectral_CN.md) |
 | Interactive guide | [Open the guide](interactive_guide_parity_tunneling_spectral.html) | [打开交互导读](interactive_guide_parity_tunneling_spectral_CN.html) |
 
-Open either HTML file directly in a browser. Each guide includes a class graph with adjustable truncation depth, an eight-second film of an actual Kempe switch on $C_{40}\#11$, and a comparison of two exact polar cuts. All scripts, styles and media are embedded for offline use.
+Open either HTML file directly in a browser. Each guide includes a class graph with adjustable truncation depth, an eight-second film of an actual Kempe switch on $`C_{40}\#11`$, and a comparison of two exact polar cuts. All scripts, styles and media are embedded for offline use.
 
 ## Verification scope
 

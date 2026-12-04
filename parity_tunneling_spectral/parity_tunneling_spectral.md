@@ -8,11 +8,11 @@ December 4, 2026
 
 ## Abstract
 
-We investigate the interplay between global branching connectivity, single-parity fragmentation, and intra-class Markov-chain spectral gaps in the Tait-coloring (nowhere-zero $V_4$-flow) reconfiguration graph $\mathcal{K}(G)$ of plane cubic graphs and fullerenes. First, synthesizing the triangle-move isomorphism of belcastro–Haas with the single-vertex branching increment of Paper I, we formulate a *Partial Vertex Truncation Lemma*: replacing any vertex subset $U \subseteq V(G)$ by triangles induces $\mathcal{K}(\mathrm{Trunc}_U(G)) \cong \mathcal{K}(G)$, shifts every Vigneron parity uniformly by $-|U| \pmod 4$, and transforms every coloring difference $H=\mathrm{supp}(c_1+c_2)$ by $n_3(\tilde{H}) = n_3(H) + 2\,|V_3(H)\cap U|$. Applying selective vertex protection yields two sharp structural theorems: (i) an *Unbounded Linear Parity-Tunneling Gap* via iterated partial truncation of the 3-class fullerene $C_{40}\#11$ ($|F|=5$, $|U_0|=35$), giving 3-connected plane cubic graphs $G_m$ of order $5+35\cdot 3^m$ with constant global threshold $\beta_{\mathrm{conn}}(G_m)=4$ yet linearly diverging within-parity threshold $\beta_{\mathrm{same}}(G_m) = 4\cdot 3^m + 2 = \frac{4}{35}|V(G_m)| + \frac{10}{7}$; and (ii) an explicit combinatorial isomorphism $\mathrm{Le}^2(K_4) \cong \mathrm{Trunc}_{U_{\mathrm{apex}}}(C_{28}(T_d))$, giving $\beta_{\mathrm{conn}}(\mathrm{Le}^2(K_4)) = 8$ and $\beta_{\mathrm{same}}(\mathrm{Le}^2(K_4)) = 0$.
+We investigate the interplay between global branching connectivity, single-parity fragmentation, and intra-class Markov-chain spectral gaps in the Tait-coloring (nowhere-zero $`V_4`$-flow) reconfiguration graph $`\mathcal{K}(G)`$ of plane cubic graphs and fullerenes. First, synthesizing the triangle-move isomorphism of belcastro–Haas with the single-vertex branching increment of Paper I, we formulate a *Partial Vertex Truncation Lemma*: replacing any vertex subset $`U \subseteq V(G)`$ by triangles induces $`\mathcal{K}(\mathrm{Trunc}_U(G)) \cong \mathcal{K}(G)`$, shifts every Vigneron parity uniformly by $`-|U| \pmod 4`$, and transforms every coloring difference $`H=\mathrm{supp}(c_1+c_2)`$ by $`n_3(\tilde{H}) = n_3(H) + 2\,|V_3(H)\cap U|`$. Applying selective vertex protection yields two sharp structural theorems: (i) an *Unbounded Linear Parity-Tunneling Gap* via iterated partial truncation of the 3-class fullerene $`C_{40}\#11`$ ($`|F|=5`$, $`|U_0|=35`$), giving 3-connected plane cubic graphs $`G_m`$ of order $`5+35\cdot 3^m`$ with constant global threshold $`\beta_{\mathrm{conn}}(G_m)=4`$ yet linearly diverging within-parity threshold $`\beta_{\mathrm{same}}(G_m) = 4\cdot 3^m + 2 = \frac{4}{35}|V(G_m)| + \frac{10}{7}`$; and (ii) an explicit combinatorial isomorphism $`\mathrm{Le}^2(K_4) \cong \mathrm{Trunc}_{U_{\mathrm{apex}}}(C_{28}(T_d))`$, giving $`\beta_{\mathrm{conn}}(\mathrm{Le}^2(K_4)) = 8`$ and $`\beta_{\mathrm{same}}(\mathrm{Le}^2(K_4)) = 0`$.
 
 For the simple-neighbor Kempe walk on five-fold nanotubes $C_{10k}$, the two component sizes approach equality at an exponential rate. In each component the three north sectors have degree-weighted volumes in the exact ratio $3:1:1$. The mean number of strictly interior cycles in disjoint belt pairs, conditioned on the second north sector and the component, is $(4-7\sqrt{5}/5)k/2+O(1)$. A polar cut gives a normalized-Laplacian gap of $O(1/k)$ in either component, and the largest component has diameter $\Omega(k/\log k)$. On six-fold nanotubes $C_{12k}$, the odd and even lengths have global thresholds $0$ and $4$, respectively. For odd $k\ge3$ the conductances of two explicit cuts are $3/(k+4)$ and $3/(k+16)$. For even $k\ge8$ the polar-cut bound on the largest component is $\lambda_2\le 8/(\delta_6\lfloor(k-1)/6\rfloor)$ with $\delta_6=1636/2251$. Thus the spectral gap tends to zero along both subsequences.
 
-Finally, we report a complete, reproducible census of all $5{,}770$ fullerene isomers $C_{20}$–$C_{60}$ from the House of Graphs Atlas catalogue: $\beta_{\mathrm{conn}}\le 6$ holds throughout with $C_{28}(T_d)$ unique in this catalogue, and $\beta_{\mathrm{conn}}\le 4$ holds for all $5{,}765$ isomers of order $30\le |V|\le 60$. Single-parity fragmentation occurs in $5{,}185/5{,}770$ isomers ($89.9\%$), with $110$ strict-tunneling examples and tie-quantified opposite-parity star-hub rates of $5{,}072/5{,}179$ ($97.93\%$, existential) and $5{,}063/5{,}179$ ($97.76\%$, universal). Numerical normalized Laplacian gaps across all $1{,}838$ maximum-size components of the $1{,}828$ isomers with a defined gap through $C_{54}$ (with an explicit tie rule covering tied maxima such as $C_{46}\#59$) plus six targeted $C_{60}$ benchmarks exhibit measured gap and half-lazy relaxation-time ratios of $9.76\times$ between $C_{60}(I_h)$ and $C_{60}\#598$ and $49.03\times$ across $C_{52}$, with the slowest benchmark components displaying explicit articulation-point, bridge, and 2-edge sweep-cut bottlenecks.
+Finally, we report a complete, reproducible census of all $5{,}770$ fullerene isomers $C_{20}$–$C_{60}$ from the House of Graphs Atlas catalogue: $\beta_{\mathrm{conn}}\le 6$ holds throughout with $C_{28}(T_d)$ unique in this catalogue, and $\beta_{\mathrm{conn}}\le 4$ holds for all $5{,}765$ isomers of order $30\le |V|\le 60$. Single-parity fragmentation occurs in $5{,}185/5{,}770$ isomers ($89.9\%$), with $110$ strict-tunneling examples and tie-quantified opposite-parity star-hub rates of $5{,}072/5{,}179$ ($97.93\%$, existential) and $5{,}063/5{,}179$ ($97.76\%$, universal). Numerical normalized Laplacian gaps across all $1{,}838$ maximum-size components of the $1{,}828$ isomers with a defined gap through $C_{54}$ (with an explicit tie rule covering tied maxima such as $`C_{46}\#59`$) plus six targeted $C_{60}$ benchmarks exhibit measured gap and half-lazy relaxation-time ratios of $9.76\times$ between $C_{60}(I_h)$ and $`C_{60}\#598`$ and $49.03\times$ across $C_{52}$, with the slowest benchmark components displaying explicit articulation-point, bridge, and 2-edge sweep-cut bottlenecks.
 
 ## 1. Introduction
 
@@ -143,7 +143,7 @@ In particular, $\beta_{\mathrm{same}}(G_m) - \beta_{\mathrm{conn}}(G_m) = 4\cdot
 
 **Proof.**
 
-Take $G_0 = C_{40}\#11$ (matching entry 11 of the House of Graphs Atlas fullerene catalogue at order $40$). Exact enumeration of $\mathcal{T}(G_0)/S_3$ (verified in Group 1 of the Python verifier) gives $|\mathcal{T}(G_0)/S_3| = 151$ partitioned into three Kempe classes with Vigneron residues consistent with $N_+\equiv |V|/2 = 20 \equiv 0\pmod 2$:
+Take $`G_0 = C_{40}\#11`$ (matching entry 11 of the House of Graphs Atlas fullerene catalogue at order $40$). Exact enumeration of $\mathcal{T}(G_0)/S_3$ (verified in Group 1 of the Python verifier) gives $|\mathcal{T}(G_0)/S_3| = 151$ partitioned into three Kempe classes with Vigneron residues consistent with $N_+\equiv |V|/2 = 20 \equiv 0\pmod 2$:
 
 $$
 |K_0| = 92\ (\pi=2), \qquad |K_1| = 58\ (\pi=0), \qquad |K_2| = 1\ (\pi=2).
@@ -179,7 +179,7 @@ $$
 
 For $m\ge1$, the three external edges of each newly inserted triangle form a cyclic cut. The triangle lies on one side, and the complement contains another inserted triangle. Thus these families leave the cyclically 5-edge-connected class.
 
-Two further Atlas seeds give exact threshold formulas. In the original zero-based planar-code vertex order, take $F=\{0,1,2,3,4,6,8,10\}$ in $C_{36}\#6$, or $F=\{0,5,6,15,21,32,34,36\}$ in $C_{46}\#91$. Write $(s,d)=(5,28)$ or $(7,38)$, respectively. In both cases
+Two further Atlas seeds give exact threshold formulas. In the original zero-based planar-code vertex order, take $F=\{0,1,2,3,4,6,8,10\}$ in $`C_{36}\#6`$, or $F=\{0,5,6,15,21,32,34,36\}$ in $`C_{46}\#91`$. Write $(s,d)=(5,28)$ or $(7,38)$, respectively. In both cases
 
 $$
 |V(G_m)|=8+d\,3^m,\qquad \beta_{\mathrm{conn}}(G_m)=4\quad(m\ge0),\qquad
@@ -498,7 +498,7 @@ The tetrahedral fullerene $C_{28}(T_d)$ is the unique isomer with $\beta_{\mathr
 
 **Tie-quantified opposite-parity star-hub tunneling.**
 
-Call a two-parity fragmented fullerene an *opposite-parity star-hub* graph if one can select a largest Kempe class $H_{\pi}$ in each parity sector $\pi$ such that every Kempe class in the opposite sector lies at branching distance $4$ from $H_\pi$. Because some isomers have tied largest classes within a parity sector (for example, $C_{40}\#23$ has class sizes $(124,2)$ in one sector and $(1,1)$ in the other, where only one of the two singletons covers both opposite classes at distance $4$), the star-hub count depends on how ties are quantified. Across all $5{,}179$ two-parity fragmented isomers in $C_{20}$–$C_{60}$, exactly $9$ isomers are tie-sensitive:
+Call a two-parity fragmented fullerene an *opposite-parity star-hub* graph if one can select a largest Kempe class $H_{\pi}$ in each parity sector $\pi$ such that every Kempe class in the opposite sector lies at branching distance $4$ from $H_\pi$. Because some isomers have tied largest classes within a parity sector (for example, $`C_{40}\#23`$ has class sizes $(124,2)$ in one sector and $(1,1)$ in the other, where only one of the two singletons covers both opposite classes at distance $4$), the star-hub count depends on how ties are quantified. Across all $5{,}179$ two-parity fragmented isomers in $C_{20}$–$C_{60}$, exactly $9$ isomers are tie-sensitive:
 
 - *Existential* (there exists a choice of largest hubs covering all opposite classes at distance $4$): $\mathbf{5{,}072 / 5{,}179}$ ($\mathbf{97.93\%}$).
 
@@ -518,11 +518,11 @@ Across all $1{,}829$ fullerenes through $C_{54}$, exactly $1{,}828$ isomers have
 
 The three isomers through $C_{54}$ with tied maxima account for the ten additional components:
 
-- $C_{30}\#3$: $8$ tied maxima of size $2$, all with $\lambda_2 = 2$;
+- $`C_{30}\#3`$: $8$ tied maxima of size $2$, all with $\lambda_2 = 2$;
 
-- $C_{44}\#73$: $3$ pairwise isomorphic tied maxima of size $26$, all with $\lambda_2 \approx 0.06063612$;
+- $`C_{44}\#73`$: $3$ pairwise isomorphic tied maxima of size $26$, all with $\lambda_2 \approx 0.06063612$;
 
-- $C_{46}\#59$ ($|\mathcal{T}/S_3|=279$): $2$ tied maxima of size $136$ with distinct gaps $\lambda_2(\mathcal{L}(K_{\pi=1})) \approx 0.06440843$ ($\mathrm{diam}=9$) and $\lambda_2(\mathcal{L}(K_{\pi=3})) \approx 0.03395509$ ($\mathrm{diam}=10$), giving $\lambda_2^{\min}\approx 0.03395509$ and $\lambda_2^{\max}\approx 0.06440843$.
+- $`C_{46}\#59`$ ($|\mathcal{T}/S_3|=279$): $2$ tied maxima of size $136$ with distinct gaps $\lambda_2(\mathcal{L}(K_{\pi=1})) \approx 0.06440843$ ($\mathrm{diam}=9$) and $\lambda_2(\mathcal{L}(K_{\pi=3})) \approx 0.03395509$ ($\mathrm{diam}=10$), giving $\lambda_2^{\min}\approx 0.03395509$ and $\lambda_2^{\max}\approx 0.06440843$.
 
 The order-specific statistics reported below for $C_{50}, C_{52}, C_{54}$ are unaffected by these ties.
 
@@ -532,13 +532,13 @@ The order-specific statistics reported below for $C_{50}, C_{52}, C_{54}$ are un
 
 | Isomer (Atlas) | $\vert \mathcal{T}/S_3\vert$ | $\vert K_{\max}\vert$ | $\lambda_2(\mathcal{L}(K_{\max}))$ | $\mathrm{diam}$ | Bottleneck structure |
 | --- | --- | --- | --- | --- | --- |
-| $C_{48}\#58$ | $437$ | $222$ | $0.00660948$ | $13$ | $4$ articulation vertices; one separates $40$ from $181$ states |
-| $C_{50}\#236$ | $439$ | $256$ | $0.00748051$ | $13$ | $1$ bridge separates $23$ from $233$ states ($+34$ leaf bridges) |
-| $C_{52}\#177$ | $676$ | $420$ | $0.00249242$ | $16$ | $32$ leaf bridges; 2-edge sweep cut $(143,225),(283,314)$ isolates $106$ states ($\phi \le 2/466 \approx 0.004292$) |
-| $C_{60}\#598$ | $2{,}307$ | $1{,}242$ | $0.00552211$ | $22$ | $47$ leaf bridges; 2-edge sweep cut $(1108,1192),(1180,1211)$ isolates $28$ states ($\phi \le 2/72 \approx 0.027778$) |
-| $C_{60}(I_h)$ (#1812) | $3{,}190$ | $1{,}680$ | $0.05391490$ | $10$ | $0$ bridges, $0$ articulation vertices ($9.76\times$ larger gap than $C_{60}\#598$) |
+| $`C_{48}\#58`$ | $437$ | $222$ | $0.00660948$ | $13$ | $4$ articulation vertices; one separates $40$ from $181$ states |
+| $`C_{50}\#236`$ | $439$ | $256$ | $0.00748051$ | $13$ | $1$ bridge separates $23$ from $233$ states ($+34$ leaf bridges) |
+| $`C_{52}\#177`$ | $676$ | $420$ | $0.00249242$ | $16$ | $32$ leaf bridges; 2-edge sweep cut $(143,225),(283,314)$ isolates $106$ states ($\phi \le 2/466 \approx 0.004292$) |
+| $`C_{60}\#598`$ | $2{,}307$ | $1{,}242$ | $0.00552211$ | $22$ | $47$ leaf bridges; 2-edge sweep cut $(1108,1192),(1180,1211)$ isolates $28$ states ($\phi \le 2/72 \approx 0.027778$) |
+| $C_{60}(I_h)$ (#1812) | $3{,}190$ | $1{,}680$ | $0.05391490$ | $10$ | $0$ bridges, $0$ articulation vertices ($9.76\times$ larger gap than $`C_{60}\#598`$) |
 
-Within fixed vertex orders, $\lambda_2(\mathcal{L}(K_{\max}))$ (and equivalently the half-lazy relaxation time $t_{\mathrm{rel}} = 2/\lambda_2$) spans more than an order of magnitude—reaching a max/min ratio of $49.0306$ across the $437$ isomers of $C_{52}$ and a $9.76\times$ ratio between $C_{60}(I_h)$ and $C_{60}\#598$ (Table [2](#tab-spectra)). Across orders $C_{50}, C_{52}, C_{54}$, the marginal Pearson correlation between $\lambda_2(\mathcal{L}(K_{\max}))$ and pentagon-adjacency count $e_{55}$ is weak ($r\approx +0.054524$, $+0.279049$, and $+0.061398$, respectively). While marginal correlations and cut upper bounds do not determine total-variation mixing times or partition a gap ratio into causal fractions, the explicit witnesses in Table [2](#tab-spectra) show directly that the slowest benchmark components possess macroscopic bottlenecks (articulation vertices, bridges, or a 2-edge sweep cut with $\phi\le 2/466$ on $C_{52}\#177$), whereas $C_{60}(I_h)$ has zero bridges and zero articulation vertices.
+Within fixed vertex orders, $\lambda_2(\mathcal{L}(K_{\max}))$ (and equivalently the half-lazy relaxation time $t_{\mathrm{rel}} = 2/\lambda_2$) spans more than an order of magnitude—reaching a max/min ratio of $49.0306$ across the $437$ isomers of $C_{52}$ and a $9.76\times$ ratio between $C_{60}(I_h)$ and $`C_{60}\#598`$ (Table [2](#tab-spectra)). Across orders $C_{50}, C_{52}, C_{54}$, the marginal Pearson correlation between $\lambda_2(\mathcal{L}(K_{\max}))$ and pentagon-adjacency count $e_{55}$ is weak ($r\approx +0.054524$, $+0.279049$, and $+0.061398$, respectively). While marginal correlations and cut upper bounds do not determine total-variation mixing times or partition a gap ratio into causal fractions, the explicit witnesses in Table [2](#tab-spectra) show directly that the slowest benchmark components possess macroscopic bottlenecks (articulation vertices, bridges, or a 2-edge sweep cut with $\phi\le 2/466$ on $`C_{52}\#177`$), whereas $C_{60}(I_h)$ has zero bridges and zero articulation vertices.
 
 ### 5.3. 3-Legged Punctures and Open Problems on the Planar $\lambda_c=5$ Boundary
 
@@ -587,7 +587,7 @@ python3 verify_parity_tunneling.py --catalogue-spectra \
 
 | Manuscript result | Program | Check |
 | --- | --- | --- |
-| Lem. [3.1](#lem-partial-trunc), Cor. [3.2](#cor-iterated), Thm. [3.3](#thm-tunneling) | Python 1 | $C_{40}\#11$ has class sizes $92,58,1$ and residues $2,0,2$. All $552$ same-parity comparisons give $n_3\ge6$, $\vert V_3\cap U_0\vert \ge4$ with three joint witnesses. The 110-vertex iterate has thresholds $4$ and $14$. |
+| Lem. [3.1](#lem-partial-trunc), Cor. [3.2](#cor-iterated), Thm. [3.3](#thm-tunneling) | Python 1 | $`C_{40}\#11`$ has class sizes $92,58,1$ and residues $2,0,2$. All $552$ same-parity comparisons give $n_3\ge6$, $\vert V_3\cap U_0\vert \ge4$ with three joint witnesses. The 110-vertex iterate has thresholds $4$ and $14$. |
 | Remark [3.4](#rem-slopes) | Python 1 | Both Atlas rotations, their complete class partitions, all relative profiles, the cost-four stars and satellite thresholds $(5,3)$ and $(7,3)$. |
 | Theorem [3.5](#thm-le2k4) | Python 2 | Explicit 36-vertex, 54-edge plane isomorphism and all $1200$ relative comparisons, with minimum lifted cost $8$. |
 | Lem. [4.1](#lem-belt-cons), Thm. [4.2](#thm-c10k) | Python 3, C++ | $600$ belt transitions, $520$ two-belt fillings, exact transfer spectra, signed cap recurrence, conditioned first moment and $\delta_5=546/1135$. Direct sector volumes, cycle counts and cut boundaries for all four components at $k=5,6$. |
