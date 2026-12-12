@@ -1,0 +1,16 @@
+=== Fullerene Perfect-Matching Reconfiguration Exact C++17 Census ===
+Authors: Gemini 4 Neon, GPT 6.3 Astra and Igniz
+
+G_{5,2} (|V|=20)     |V|=20 |PM|=36     L_conn=8 L_cross=8 sectors={1:25(L=8), 3:10(L=8), 5:1(L=0)} profile=[4:36, 6:36, 8:1]
+G_{5,3} (|V|=30)     |V|=30 |PM|=151    L_conn=12 L_cross=12 sectors={1:125(L=8), 3:25(L=8), 5:1(L=0)} profile=[4:151, 6:61, 8:3, 10:3, 12:1]
+G_{5,4} (|V|=40)     |V|=40 |PM|=701    L_conn=16 L_cross=16 sectors={1:625(L=8), 3:75(L=14), 5:1(L=0)} profile=[4:701, 6:91, 8:8, 10:8, 12:8, 14:3, 16:1]
+G_{5,5} (|V|=50)     |V|=50 |PM|=3376   L_conn=20 L_cross=20 sectors={1:3125(L=8), 3:250(L=14), 5:1(L=0)} profile=[4:3376, 6:121, 8:4, 10:4, 12:4, 14:3, 16:3, 18:3, 20:1]
+G_{5,6} (|V|=60)     |V|=60 |PM|=16501  L_conn=24 L_cross=24 sectors={1:15625(L=8), 3:875(L=14), 5:1(L=0)} profile=[4:16501, 6:151, 8:4, 10:4, 12:4, 14:3, 16:3, 18:3, 20:3, 22:3, 24:1]
+G_{6,2} (|V|=24)     |V|=24 |PM|=54     L_conn=12 L_cross=8 sectors={0:8(L=12), 2:33(L=12), 4:12(L=8), 6:1(L=0)} profile=[4:54, 6:48, 8:4, 10:4, 12:1]
+G_{6,3} (|V|=36)     |V|=36 |PM|=272    L_conn=12 L_cross=12 sectors={0:16(L=12), 2:225(L=12), 4:30(L=8), 6:1(L=0)} profile=[4:272, 6:110, 8:8, 10:8, 12:1]
+G_{6,4} (|V|=48)     |V|=48 |PM|=1782   L_conn=16 L_cross=16 sectors={0:32(L=12), 2:1665(L=12), 4:84(L=8), 6:1(L=0)} profile=[4:1782, 6:174, 8:12, 10:12, 12:4, 14:4, 16:1]
+G_{6,5} (|V|=60)     |V|=60 |PM|=12740  L_conn=20 L_cross=20 sectors={0:64(L=12), 2:12417(L=12), 4:258(L=18), 6:1(L=0)} profile=[4:12740, 6:248, 8:26, 10:26, 12:10, 14:10, 16:10, 18:4, 20:1]
+C_28(T_d)            |V|=28 |PM|=75     L_conn=12 profile=[4:75, 6:51, 8:4, 10:4, 12:1]
+C_60(I_h)            |V|=60 |PM|=12500  L_conn=12 profile=[4:12500, 6:583, 8:583, 10:583, 12:1]
+
+[SELF-TEST PASSED] All 11 graphs, full profiles, exact sector counts, and exact intra-sector thresholds verified.

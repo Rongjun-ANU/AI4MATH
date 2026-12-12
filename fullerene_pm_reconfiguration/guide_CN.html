@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圈要多长才能连通？ · 富勒烯纳米管</title>
+<meta name="author" content="Gemini 4 Neon, GPT 6.3 Astra and Igniz">
+<link rel="stylesheet" href="assets/guide.css">
+<script defer src="assets/guide.js"></script>
+</head>
+<body>
+<nav><span class="brand">AI4MATH &nbsp; / &nbsp; 图论</span><span><a href="fullerene_pm_reconfiguration.pdf">论文 ↗</a> &nbsp; · &nbsp; <a href="guide.html" lang="en">English</a></span></nav>
+<main>
+<header>
+<div class="eyebrow">富勒烯纳米管上的完美匹配</div>
+<h1>圈要多长才能连通？</h1>
+<p class="lead">让每个顶点与一个相邻顶点配对。每次只沿一个圈改变配对，能从任意一种配对方式走到另一种吗？所需最长的圈与管子两端的距离有关。</p>
+<small>Gemini 4 Neon, GPT 6.3 Astra and Igniz<span class="date">2026 年 12 月 12 日</span></small>
+</header>
+<section class="focus">
+<div class="grid">
+<div>
+<div class="eyebrow">01 &nbsp; / &nbsp; 动手构造</div>
+<h2>翻转相邻两列</h2>
+<p>每个圆点代表一个顶点。粗边组成完美匹配，每个点恰好连接一条粗边。选择第 0–1 列，从上到下追踪新选中的边。</p>
+<div class="row"><label for="width">列数 p</label><select id="width"><option>5</option><option>6</option></select></div>
+<label for="length">横截面数 k = <output id="lengthNow">3</output></label>
+<input id="length" type="range" min="2" max="8" value="3">
+<div class="small" style="color:#d8ebe6">点击一对列即可翻转，各对互不相交。</div>
+<div class="controls">
+<button id="b0" aria-pressed="false">0–1</button>
+<button id="b1" aria-pressed="false">2–3</button>
+<button id="b2" aria-pressed="false" hidden>4–5</button>
+<button id="reset">重置</button>
+</div>
+<small>图中把管子沿侧面展开。左右边缘的灰色短线在接缝处相连。每条虚线表示一个截面，右侧数字表示穿过该截面的匹配边数。</small>
+</div>
+<div class="figure">
+<svg id="tube" role="img" viewBox="0 0 500 389" aria-label="展开的纳米管"></svg>
+<div class="key"><b class="teal">━ 竖向匹配边</b> &nbsp; <b class="rust">━ 翻转后加入的边</b> &nbsp; 灰色 · 未选中</div>
+<div class="equation" id="formula" aria-live="polite"></div>
+<div class="metrics"><span>顶点数<b id="order"></b></span><span>通量 Φ<b id="flux"></b></span><span>空位数 q<b id="q"></b></span></div>
+</div>
+</div>
+<div class="metrics" aria-live="polite"><span>首次跨扇区<b id="cross"></b></span><span>当前扇区内<b id="intra"></b></span><span>所有匹配<b id="global"></b></span></div>
+</section>
+<section class="grid">
+<div>
+<div class="eyebrow">02 &nbsp; / &nbsp; 算一个例子</div>
+<h2>数一数这十二条边</h2>
+<p>从 p = 5、k = 3 开始。两个端盖各有五个顶点，中间有两个十顶点的环，共 30 个顶点，完美匹配包含 15 条边。初始匹配在三个截面上各选了五条竖边。</p>
+<p>沿一列向下走五条边，经过下端盖的一条边，沿另一列向上走五条边，最后经过上端盖的一条边闭合。总长为 5 + 1 + 5 + 1 = 12。六条匹配边和六条未选边交替出现。将这十二条边的选择状态同时反转，每个点仍恰好有一个配对点。</p>
+<p>此时通量 Φ 为三。再翻转第 2–3 列，通量就降到一。这三个扇区依次包含 1、25、125 个匹配。上面的构造每次展示其中一个代表。</p>
+</div>
+<figure>
+<img id="movie" src="assets/flip.png" alt="跨越三个截面的两列组成十二圈，六条竖向匹配边被另外六条边替换。" width="760" height="364">
+<figcaption>图 1 · 黄点沿圈移动，只有闭合时才整体切换匹配。省略的三列保持不变，随后动画演示逆翻转。</figcaption>
+<p></p><button id="play" aria-pressed="false">播放翻转</button>
+</figure>
+</section>
+<section>
+<article>
+<div class="eyebrow">03 &nbsp; / &nbsp; 为何长度会增长</div>
+<h2>每个截面都有代价</h2>
+<p>把一个带环上的顶点交替涂成黑白两色，每种颜色各有 p 个。若环上有 h 条匹配边，它们各占用一个黑点和一个白点。剩余 p − h 个黑点向上匹配，同样多的白点向下匹配。这个等式沿管身传递。具有相同通量 Φ 的所有匹配组成一个扇区。</p>
+<p>在端盖上，p − Φ 个顶点必须内部配对，所以 q = p − Φ 为偶数。若通量改变，每个截面和每个带环都至少改变两条边，两个端盖又各贡献至少一条。每条改变的边只数一次。</p>
+<div class="equation">2k + 2(k − 1) + 2 = 4k</div>
+<p>两列翻转恰好达到这个下界，因此得到首次跨扇区所需的长度。要让所有匹配连通，还得考虑每个扇区中各种排列之间的联系。最短的六列管已经能显示这一区别。</p>
+</article>
+</section>
+<section class="grid">
+<div>
+<div class="eyebrow">04 &nbsp; / &nbsp; 完整枚举一个图</div>
+<h2>为什么八条边还不够</h2>
+<p>当 p = 6、k = 2 时，24 个顶点上有 54 个完美匹配。浏览器生成全部匹配，逐对比较，仅保留长度至多为 L 的单圈翻转。图中每个圆点代表一个完整匹配，内部数字是通量。处于同一边框内意味着存在路径。</p>
+<p>上限为八时，一个分量有 51 个匹配。即使上限增至十，仍有三个孤立点。调到十二即可连通所有 54 个匹配。再禁止跨扇区。当上限为八时，八个零通量匹配分成两组，每组四个。绕出扇区可以连通两组，若始终留在扇区内则需要十二。</p>
+</div>
+<div class="panel">
+<div class="row"><label for="bound">允许的最大圈长 L = <b id="boundNow">8</b></label></div>
+<input id="bound" type="range" min="4" max="12" step="2" value="8">
+<label><input id="within" type="checkbox"> 禁止跨扇区</label>
+<div id="tiles" aria-hidden="true"></div>
+<p class="small">组数 × 大小 &nbsp; <span id="sizes"></span></p>
+<div class="metrics" aria-live="polite"><span>分量数<b id="components"></b></span><span>最大分量<b id="largest"></b></span><span>孤立点<b id="alone"></b></span></div>
+</div>
+</section>
+<section>
+<article>
+<div class="eyebrow">05 &nbsp; / &nbsp; 走进证明</div>
+<h2>再添一环，哪些性质能保留？</h2>
+<p>空位就是截面上没有选中竖边的位置。沿一个空位穿过带环，它的黑顶点必须选择同列或左边一列的白色邻点。两个空位不能选择同一目标。逐行记下这些决定，就得到一个编码。前缀在某个截面处结束，若两个前缀的末端空位集合相同，可接的后缀就完全相同。</p>
+<h3>从局部替换到任意长度</h3>
+<p>固定后缀，改变前缀。静止行把每个空位留在原列。证明把末行的左移逐步转移到前一行，直至末行静止。删去共同的静止行后就可以使用归纳假设。再用一次递减过程将下端盖调到共同位置。有限树证书验证各个起始深度。</p>
+<h3>接缝的作用</h3>
+<p>把每个端盖和带环上跨过接缝的边标记出来，计算选中的标记边数的奇偶性。在下面三个扇区里，八条边以内的翻转都不会改变这个奇偶位。有限表给每一对截面状态和一个奇偶位赋值。这个值的增量不超过下一行的代价。沿管身求和，就能证明改变奇偶性的最低代价。</p>
+<table><thead><tr><th>列数 p</th><th>通量 Φ</th><th>奇偶共存的最小 k</th><th>翻转长度</th></tr></thead>
+<tbody><tr><td>5</td><td>3</td><td>4</td><td>14</td></tr><tr><td>6</td><td>4</td><td>5</td><td>18</td></tr><tr><td>6</td><td>2</td><td>2</td><td>12</td></tr></tbody></table>
+<p>在每行给出的最小 k 处，上限为八时各奇类匹配都是孤立的。k 再增大时，两类分别在上限八时连通。一次长度为末列数值的翻转可以在两类之间架桥。这正是定理 5.3 和命题 5.4。</p>
+<h3>任意长度的答案</h3>
+<p>五列管的全局阈值为 4k。六列管的全局阈值为 12 和 4k 中较大的那个。第一个交互图按定理计算三个阈值。为了便于读图，滑块最多展示八个截面。证明覆盖每个整数 k ≥ 2。</p>
+<p>数学结果由 Lean 内核检验。另外两个程序比较了十一个图。对于所有富勒烯异构体，阈值最大能达到多少仍是开放问题。</p>
+</article></section>
+</main>
+<footer><a href="fullerene_pm_reconfiguration_CN.md">中文阅读版</a><a href="fullerene_pm_reconfiguration.pdf">英文论文 · PDF</a><a href="lean/README.md">Lean 定理对应表</a><a href="README.md">复现说明</a></footer>
+</body>
+</html>

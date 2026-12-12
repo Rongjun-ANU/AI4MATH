@@ -2,6 +2,19 @@
 
 AI4MATH collects experimental mathematics research developed with AI. Each project provides its manuscript, computational checks and Lean verification scope.
 
+## Perfect matchings of fullerene nanotubes
+
+**Exact Alternating-Cycle Reconfiguration Thresholds for Perfect Matchings of Fullerene Nanotubes**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.
+
+Proof completed December 12, 2026.
+
+With $k\ge 2$ cuts, the shortest cycle that can change flux has length $4k$. The global connectivity threshold is $4k$ for the five-column tubes and $\max\{12,4k\}$ for the six-column tubes. The paper also determines the threshold within every populated sector and classifies the components at bound eight in the three sectors where seam parity matters.
+
+- **Manuscript** · [PDF](fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.pdf) · [English](fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.md) · [简体中文](fullerene_pm_reconfiguration/fullerene_pm_reconfiguration_CN.md) · [LaTeX source](fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.tex)
+- **Interactive guides (HTML)** · [English](fullerene_pm_reconfiguration/guide.html) · [简体中文](fullerene_pm_reconfiguration/guide_CN.html). Extract the ZIP to flip pairs of columns, play a twelve-edge flip and explore the 54 perfect matchings on the 24-vertex tube.
+- **Lean 4 formalization** · All 17 numbered results are proved from the indexed incidences and verified finite certificates. The separate eleven-graph census and 52-vertex example are computational comparisons. [Sources](fullerene_pm_reconfiguration/lean/Fullerene.lean) · [Theorem map and replay](fullerene_pm_reconfiguration/lean/README.md) · [Axiom audit](fullerene_pm_reconfiguration/lean/Audit.lean)
+- **Programs and release** · [C++17 census](fullerene_pm_reconfiguration/fullerene_pm_reconfig.cpp) · [Python verifier](fullerene_pm_reconfiguration/verify_pm_reconfig.py) · [Component profiles](fullerene_pm_reconfiguration/census.txt) · [Reproduction instructions](fullerene_pm_reconfiguration/README.md) · [Complete project (ZIP)](fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.zip)
+
 ## Perfect-matching covers of flower snarks
 
 **Reconfiguring Perfect-Matching Covers of Flower Snarks**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.

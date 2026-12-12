@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long must a flip be? · Fullerene nanotubes</title>
+<meta name="author" content="Gemini 4 Neon, GPT 6.3 Astra and Igniz">
+<link rel="stylesheet" href="assets/guide.css">
+<script defer src="assets/guide.js"></script>
+</head>
+<body>
+<nav><span class="brand">AI4MATH &nbsp; / &nbsp; Graph theory</span><span><a href="fullerene_pm_reconfiguration.pdf">Paper ↗</a> &nbsp; · &nbsp; <a href="guide_CN.html" lang="zh-CN">简体中文</a></span></nav>
+<main>
+<header>
+<div class="eyebrow">Perfect matchings on fullerene nanotubes</div>
+<h1>How long must a flip be?</h1>
+<p class="lead">Pair every vertex with one neighbour. Can you get from any pairing to any other by changing one loop at a time? The longest loop you need depends on how far apart the two ends of the tube are.</p>
+<small>Gemini 4 Neon, GPT 6.3 Astra and Igniz<span class="date">December 12, 2026</span></small>
+</header>
+<section class="focus">
+<div class="grid">
+<div>
+<div class="eyebrow">01 &nbsp; / &nbsp; Try the construction</div>
+<h2>Flip a pair of columns</h2>
+<p>Each dot is a vertex. The thick edges form a perfect matching, so exactly one thick edge touches each dot. Select columns 0–1 and follow the new edges from top to bottom.</p>
+<div class="row"><label for="width">Columns p</label><select id="width"><option>5</option><option>6</option></select></div>
+<label for="length">Transverse cuts k = <output id="lengthNow">3</output></label>
+<input id="length" type="range" min="2" max="8" value="3">
+<div class="small" style="color:#d8ebe6">Toggle a pair. Different pairs are disjoint.</div>
+<div class="controls">
+<button id="b0" aria-pressed="false">0–1</button>
+<button id="b1" aria-pressed="false">2–3</button>
+<button id="b2" aria-pressed="false" hidden>4–5</button>
+<button id="reset">Reset</button>
+</div>
+<small>The tube is cut open along its side. Short grey ends at opposite margins join across the seam. Each dotted line marks a cut. Its right-hand number counts selected edges across it.</small>
+</div>
+<div class="figure">
+<svg id="tube" role="img" viewBox="0 0 500 389" aria-label="Unrolled tube"></svg>
+<div class="key"><b class="teal">━ Vertical</b> &nbsp; <b class="rust">━ After a flip</b> &nbsp; Grey · unused</div>
+<div class="equation" id="formula" aria-live="polite"></div>
+<div class="metrics"><span>Vertices<b id="order"></b></span><span>Flux Φ<b id="flux"></b></span><span>Holes q<b id="q"></b></span></div>
+</div>
+</div>
+<div class="metrics" aria-live="polite"><span>First crossing<b id="cross"></b></span><span>Within this sector<b id="intra"></b></span><span>All matchings<b id="global"></b></span></div>
+</section>
+<section class="grid">
+<div>
+<div class="eyebrow">02 &nbsp; / &nbsp; The worked example</div>
+<h2>Count twelve edges</h2>
+<p>Start at p = 5 and k = 3. The two caps have five vertices each. Two ten-vertex rings lie between them. This gives 30 vertices and 15 matched edges. The initial matching uses five vertical edges on each of the three cuts.</p>
+<p>Trace one column down five edges, cross the bottom cap, come back up five edges and close the loop across the top. That makes 5 + 1 + 5 + 1 = 12. Six edges are selected and six are free, in alternation. Exchange all twelve decisions together. Every dot still has one partner.</p>
+<p>The flux Φ is now three. Flip columns 2–3 as well and it falls to one. These are the three sectors of this tube. There are 1, 25 and 125 matchings in them, respectively. The construction above displays one representative at a time.</p>
+</div>
+<figure>
+<img id="movie" src="assets/flip.png" alt="Twelve-edge loop on two columns with three cuts. The matching changes from six vertical edges to the complementary six edges." width="760" height="364">
+<figcaption>Figure 1 · The yellow dot traces the cycle. The matching switches only when the trace closes. The three omitted columns stay fixed. The animation then shows the inverse flip.</figcaption>
+<p></p><button id="play" aria-pressed="false">Play animation</button>
+</figure>
+</section>
+<section>
+<article>
+<div class="eyebrow">03 &nbsp; / &nbsp; Why the length grows</div>
+<h2>Every cut charges a cost</h2>
+<p>Imagine colouring a belt ring black and white alternately. There are p vertices of each colour. Each of its h matched ring edges uses one of each. The remaining p − h black vertices take edges from above and the same number of white vertices take edges below. This equality propagates down the tube. A sector is the set of matchings with one fixed value of Φ.</p>
+<p>At a cap, p − Φ vertices must pair internally. That makes q = p − Φ even. A change of flux therefore changes at least two edges on every cut and two on every belt ring. Each cap contributes at least one more. Count each changed edge once.</p>
+<div class="equation">2k + 2(k − 1) + 2 = 4k</div>
+<p>The two-column flip attains this bound. It tells us exactly when the first sector crossing becomes possible. To connect all matchings we must also join the different arrangements within sectors. This extra requirement matters already on the shortest six-column tube.</p>
+</article>
+</section>
+<section class="grid">
+<div>
+<div class="eyebrow">04 &nbsp; / &nbsp; Enumerate a whole graph</div>
+<h2>Why eight can be too short</h2>
+<p>At p = 6, k = 2 there are 54 perfect matchings on 24 vertices. The browser constructs all of them, compares each pair and keeps one-cycle moves up to the chosen length L. Each dot in the diagram represents a whole matching. The number inside is its flux. A shared outline means a path exists.</p>
+<p>At eight, one component has 51 matchings. Three remain isolated even at ten. Try twelve to connect all 54. Then forbid sector changes. At eight the eight zero-flux matchings split into two groups of four. A route leaving that sector can link the groups. A route staying inside needs twelve.</p>
+</div>
+<div class="panel">
+<div class="row"><label for="bound">Longest permitted cycle L = <b id="boundNow">8</b></label></div>
+<input id="bound" type="range" min="4" max="12" step="2" value="8">
+<label><input id="within" type="checkbox"> Forbid sector changes</label>
+<div id="tiles" aria-hidden="true"></div>
+<p class="small">Groups × size &nbsp; <span id="sizes"></span></p>
+<div class="metrics" aria-live="polite"><span>Components<b id="components"></b></span><span>Largest size<b id="largest"></b></span><span>Isolated<b id="alone"></b></span></div>
+</div>
+</section>
+<section>
+<article>
+<div class="eyebrow">05 &nbsp; / &nbsp; Inside the proof</div>
+<h2>What survives an extra ring?</h2>
+<p>A hole is an unused vertical position. Follow it through a ring. Its black vertex must find a white neighbour in the same column or one place to the left. Two holes cannot choose the same target. Record all those decisions row by row. A prefix ends at a cut. Two prefixes with the same final holes accept exactly the same continuation.</p>
+<h3>A local change that scales</h3>
+<p>Keep the continuation fixed and change the prefix. A stationary row leaves every hole in its own column. The proof moves the last leftward steps into the preceding row until the final row is stationary. Remove this common row and apply induction. A second descent puts the bottom caps in a common position. Finite trees certify the starting depths.</p>
+<h3>Why the seam matters</h3>
+<p>Mark the edge that wraps around each cap and each ring. Count the marked matching edges modulo two. In the three sectors below, no eight-edge move changes this bit. A finite table assigns a number to each pair of cut states and one bit. The increase in this number never exceeds the cost of the next row. Summing along the tube certifies the minimum price of changing parity.</p>
+<table><thead><tr><th>Columns p</th><th>Flux Φ</th><th>First k with both bits</th><th>Flip length</th></tr></thead>
+<tbody><tr><td>5</td><td>3</td><td>4</td><td>14</td></tr><tr><td>6</td><td>4</td><td>5</td><td>18</td></tr><tr><td>6</td><td>2</td><td>2</td><td>12</td></tr></tbody></table>
+<p>At the first k in each row, every odd matching stands alone at eight. For greater k, each parity class is connected at eight. A single flip of the length in the last column joins the classes. These are Theorem 5.3 and Proposition 5.4.</p>
+<h3>The answer for every length</h3>
+<p>For five columns, the global threshold is 4k. For six, it is the larger of 12 and 4k. The first control panel computes all three thresholds from the theorems. Its slider stops at eight cuts to keep the drawing readable. The proofs cover every integer k ≥ 2.</p>
+<p>The kernel checks the mathematical results. The two programs separately compare eleven graphs. How large the threshold can be over all fullerene isomers remains open.</p>
+</article></section>
+</main>
+<footer><a href="fullerene_pm_reconfiguration.md">Reading edition</a><a href="fullerene_pm_reconfiguration.pdf">Paper · PDF</a><a href="lean/README.md">Lean theorem map</a><a href="README.md">Reproduction instructions</a></footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Gemini 4 Neon, GPT 6.3 Astra and Igniz
+name = "fullerene"
+version = "1.0.0"
+defaultTargets = ["Fullerene"]
+
+[[lean_lib]]
+name = "Fullerene"
