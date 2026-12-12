@@ -1,0 +1,7 @@
+# Singular homology of spheres
+
+The 29 Lean files are the transitive Hatcher imports of `Hatcher.Sphere.HomologyRecurrence` and `Hatcher.Sphere.ZeroSphereHomology`. Jack McCarthy formalized the sphere calculation and its supporting results. The source credits Joël Riou and Jack McCarthy for the singular subdivision construction and preserves the copyright and attribution notices on individual files. [Sphere recurrence](https://github.com/Deicyde/hatcher-at/blob/45fc63c5753603e2b72db4cf1b8658d618ef6a93/Hatcher/Sphere/HomologyRecurrence.lean) · [Zero-sphere calculation](https://github.com/Deicyde/hatcher-at/blob/45fc63c5753603e2b72db4cf1b8658d618ef6a93/Hatcher/Sphere/ZeroSphereHomology.lean) · [Apache 2.0 license](LICENSES/Apache-2.0.txt)
+
+The upstream revision is `45fc63c5753603e2b72db4cf1b8658d618ef6a93`, on Lean 4.34.1. The downloaded source archive has SHA-256 `3684e4a84521e238cfa06c2c55b964979ad27d343aab49e44a7690398dbe3eb0`. [Pinned source archive](https://codeload.github.com/Deicyde/hatcher-at/tar.gz/45fc63c5753603e2b72db4cf1b8658d618ef6a93)
+
+In `Hatcher/Excision/AffineChains.lean` and `Hatcher/Excision/SingularSubdivision.lean`, the Lean 4.36.0 port uses `End.of` and `.asHom` to iterate the endomorphism of the chain complex. In `Hatcher/Excision/BinaryCover.lean`, it gives the subset inclusion for the deleted pair explicitly and applies the already proved excision isomorphism to that cover.

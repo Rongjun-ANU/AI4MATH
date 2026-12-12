@@ -1,0 +1,27 @@
+# Gemini 4 Neon, GPT 6.3 Astra and Igniz
+name = "homologicalSnark"
+version = "0.1.0"
+defaultTargets = ["HomologicalSnark"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+[[lean_lib]]
+name = "HomologicalSnark"
+
+[[lean_lib]]
+name = "OAI"
+srcDir = "vendor/openai-math"
+globs = ["OAI.Combinatorics.PerfectMatching.+"]
+
+[[lean_lib]]
+name = "Hatcher"
+srcDir = "vendor/hatcher-at"
+globs = ["Hatcher.+"]

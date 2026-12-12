@@ -2,6 +2,19 @@
 
 AI4MATH collects experimental mathematics research developed with AI. Each project provides its manuscript, computational checks and Lean verification scope.
 
+## Homological obstructions to Tait colorings
+
+**Homological Sum-Free Obstructions to Tait Colorings of Snarks on Surfaces**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.
+
+Proof completed December 10, 2026.
+
+On the projective plane, all six 2-factors of the Petersen graph represent the same nonzero homology class. This rules out a Tait coloring. For every other cyclically 4-edge-connected snark, no continuous map to a closed surface with first mod-two Betti number at most three makes the 2-factor image sum-free. The Flower snarks $J_k$ have sum-free rank $2k$ for odd $k\ge 5$. The two Blanuša snarks first achieve a sum-free image at orientable genera three and four, respectively.
+
+- **Manuscript** · [PDF](homological_snark/homological_snark_obstructions.pdf) · [English](homological_snark/homological_snark_obstructions.md) · [简体中文](homological_snark/homological_snark_obstructions_CN.md) · [LaTeX source](homological_snark/homological_snark_obstructions.tex)
+- **Interactive guides (HTML)** · [English](homological_snark/interactive_guide_homological_snark_obstructions.html) · [简体中文](homological_snark/interactive_guide_homological_snark_obstructions_CN.html). Open either guide from the extracted ZIP to explore the six Petersen matchings, trace face boundaries and reproduce the Blanuša rotation counts offline.
+- **Lean 4 formalization** · Lean verifies Theorems 3.1, 4.1 and 5.1. The cellular obstructions apply to arbitrary cellular embeddings. The orientable genus computations use oriented polygon gluings and rotation systems. [Proof sources](homological_snark/lean/HomologicalSnark/) · [Theorem map and build instructions](homological_snark/lean/README.md) · [Axiom audit](homological_snark/lean/Audit.lean) · [Kernel replay](homological_snark/lean/ReplayLibrary.lean)
+- **Programs and release** · [C++17 engine](homological_snark/homological_snark_engine.cpp) · [Python verifier](homological_snark/verify_homological_snarks.py) · [Reproduction instructions](homological_snark/README.md) · [Complete project (ZIP)](homological_snark/homological_snark.zip)
+
 ## Parity tunneling and Kempe spectral gaps
 
 **Parity Tunneling, Kempe Spectral Bottlenecks, and Reconfiguration Structure on Fullerenes and Plane Cubic Graphs**, by Gemini 4 Neon, GPT 6.2 Astra and Igniz.

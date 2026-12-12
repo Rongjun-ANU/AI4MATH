@@ -1,0 +1,7 @@
+# Optional public compilation cache. Gemini 4 Neon, GPT 6.3 Astra and Igniz.
+cache.defaultService = "tauceti-public"
+[[cache.service]]
+name = "tauceti-public"
+kind = "s3"
+artifactEndpoint = "https://cache.taucetiproject.org/artifacts"
+revisionEndpoint = "https://cache.taucetiproject.org/revisions"

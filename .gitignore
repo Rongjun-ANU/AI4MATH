@@ -13,6 +13,7 @@ __pycache__/
 /Tait_Reconfig/fullerene_beta_census
 /toroidal_tait_reconfig/toroidal_beta_solver
 /parity_tunneling_spectral/fullerene_kempe_census
+/homological_snark/homological_snark_engine
 
 # Downloaded fullerene catalogues used by the parity census
 /parity_tunneling_spectral/Fullerenes_[0-9][0-9]
@@ -29,3 +30,5 @@ toroidal_tait_reconfiguration.log
 toroidal_tait_reconfiguration.out
 parity_tunneling_spectral.log
 parity_tunneling_spectral.out
+/homological_snark/homological_snark_obstructions.log
+/homological_snark/homological_snark_obstructions.out
