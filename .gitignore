@@ -10,6 +10,7 @@ __pycache__/
 *.ilean
 
 # Verification executables built alongside their sources
+/snark_cover_reconfiguration/cover_census
 /Tait_Reconfig/fullerene_beta_census
 /toroidal_tait_reconfig/toroidal_beta_solver
 /parity_tunneling_spectral/fullerene_kempe_census
@@ -19,6 +20,9 @@ __pycache__/
 /parity_tunneling_spectral/Fullerenes_[0-9][0-9]
 
 # TeX intermediates
+/snark_cover_reconfiguration/flower_snark_covers.log
+/snark_cover_reconfiguration/flower_snark_covers.out
+/snark_cover_reconfiguration/flower_snark_covers.xdv
 *.aux
 *.fls
 *.fdb_latexmk

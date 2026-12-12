@@ -2,6 +2,19 @@
 
 AI4MATH collects experimental mathematics research developed with AI. Each project provides its manuscript, computational checks and Lean verification scope.
 
+## Perfect-matching covers of flower snarks
+
+**Reconfiguring Perfect-Matching Covers of Flower Snarks**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.
+
+Proof completed December 12, 2026.
+
+For odd $k\ge 5$, each doubled matching on the flower snark $J_k$ occurs in at least $5\cdot 2^{k-5}$ components, even when both pair exchanges and single-layer flips are allowed. A Berge–Fulkerson cover realizes a prescribed direction word exactly when at least three claws are mixed. The paper counts both kinds of covers and compares the component bounds with seven complete graph censuses.
+
+- **Manuscript** · [PDF](snark_cover_reconfiguration/flower_snark_covers.pdf) · [English](snark_cover_reconfiguration/flower_snark_covers.md) · [简体中文](snark_cover_reconfiguration/flower_snark_covers_CN.md) · [LaTeX source](snark_cover_reconfiguration/flower_snark_covers.tex)
+- **Interactive guides (HTML)** · [English](snark_cover_reconfiguration/guide.html) · [简体中文](snark_cover_reconfiguration/guide_CN.html). Extract the ZIP to test every direction word for a worked five-claw example and play the three switches that close its seam.
+- **Lean 4 formalization** · Lean proves all five numbered results from the graph’s edge incidences. These include the two move invariants, the closure criterion, the sharp deficit bounds, the counts up to layer order and the component bounds. Lean also verifies the five-layer search reduction and the table arithmetic. Two independent programs enumerate the components in Section 5. [Sources](snark_cover_reconfiguration/lean/SnarkCovers.lean) · [Theorem map and kernel replay](snark_cover_reconfiguration/lean/README.md) · [Axiom audit](snark_cover_reconfiguration/lean/Audit.lean)
+- **Programs and release** · [C++17 census](snark_cover_reconfiguration/cover_census.cpp) · [Python verifier](snark_cover_reconfiguration/verify_covers.py) · [Component sizes](snark_cover_reconfiguration/census.txt) · [Reproduction instructions](snark_cover_reconfiguration/README.md) · [Complete project (ZIP)](snark_cover_reconfiguration/snark_cover_reconfiguration.zip)
+
 ## Homological obstructions to Tait colorings
 
 **Homological Sum-Free Obstructions to Tait Colorings of Snarks on Surfaces**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.

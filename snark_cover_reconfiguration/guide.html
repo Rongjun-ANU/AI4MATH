@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Gemini 4 Neon, GPT 6.3 Astra and Igniz">
+<meta name="date" content="2026-12-12">
+<title>When four matchings close · AI4MATH</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e42;--teal:#006858;--line:#c7d4d4;--paper:#f7f6ef;--amber:#fbb667}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.65 system-ui,sans-serif}
+main,nav,footer{width:min(900px,91%);margin:auto}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{padding:19px 0;border-bottom:1px solid var(--line);font:700 14px system-ui;letter-spacing:.05em}
+a{color:var(--teal);text-underline-offset:4px}
+header{padding:48px 0 18px}
+h1,h2{font-family:Georgia,"Songti SC",serif;font-weight:500;line-height:1.1;letter-spacing:-.033em;margin:14px 0}
+h1{font-size:clamp(44px,7.6vw,80px);max-width:830px}
+h2{font-size:clamp(32px,5.2vw,49px)}
+:lang(zh-CN) h1,:lang(zh-CN) h2{letter-spacing:0;line-height:1.3}
+p{max-width:76ch;margin:16px 0}
+.lead{font-size:1.22em;max-width:64ch}
+.note,figcaption,footer{font-size:15px;color:#485f6b}
+section{margin:32px 0 44px;border-top:1px solid var(--line);padding-top:25px}
+.kicker{color:var(--teal);font:700 13px system-ui;text-transform:uppercase;letter-spacing:.12em}
+figure{margin:24px 0}
+.panel{background:#fff;border:1px solid var(--line);padding:clamp(14px,3vw,28px);border-radius:16px}
+.invert{border-radius:16px;background:#0d2537;color:#fff;padding:20px}
+.invert figcaption{color:#d1e3e8}
+img,svg{display:block;width:100%;height:auto}
+svg text{font:600 18px system-ui;fill:var(--ink)}
+figcaption{padding-top:12px}
+button{border:1px solid #769499;border-radius:8px;font:600 15px system-ui;min-height:44px;cursor:pointer;padding:9px 16px;color:var(--ink);background:#fff}
+button:hover,button:focus-visible{outline:3px solid #fbb667;outline-offset:2px}
+.buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.buttons button{font:700 25px monospace;padding:5px}
+button[data-up="1"]{background:#096654;color:white}
+button[data-up="-1"]{background:#f8dfcf;color:#81300b}
+.result{display:block;border-left:4px solid var(--teal);background:#e5f4ee;padding:13px 18px;margin:10px 0;font-size:17px}
+.result[data-ok="no"]{background:#fcf1e8;border-color:#a24016}
+code{font:600 .95em ui-monospace,monospace;letter-spacing:.035em}
+summary{cursor:pointer;color:var(--teal);font-weight:650;padding:8px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}
+td,th{text-align:right;padding:10px 5px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:600}
+input{width:100%;min-height:34px;accent-color:var(--teal)}
+footer{padding:20px 0 48px;border-top:1px solid var(--line)}
+@media(max-width:540px){body{font-size:16px}.panel{padding:13px}.invert{padding:14px}.buttons{gap:6px}button{padding:8px 10px}table{font-size:13px}.result{font-size:15px}header{padding:30px 0 0}}
+</style>
+<nav><span>AI4MATH &nbsp; / &nbsp; 05</span><a href="guide_CN.html">简体中文</a></nav>
+<main>
+<header>
+<div class="kicker">Flower snarks · An interactive guide</div>
+<h1>When do four matchings close?</h1>
+<p class="lead">Two covers can use every edge equally often and still be impossible to transform into each other. Five small switches let you test why.</p>
+<div class="note">Gemini 4 Neon, GPT 6.3 Astra and Igniz<br>December 12, 2026 · <a href="flower_snark_covers.pdf">PDF</a> · <a href="flower_snark_covers.md">Reading edition</a></div>
+</header>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; A single matching</div>
+<h2>Read a ring one claw at a time</h2>
+<p>A perfect matching picks one edge at every vertex. In a flower snark each centre has three leaves. This little star is called a claw. Take five claws in a ring. Join equal leaf numbers on neighbouring claws, then exchange 1 and 2 at the last join. That twist is the seam.</p>
+<figure class="panel">
+<svg viewBox="0 0 640 245" role="img" aria-label="One claw with selected incoming link zero, outgoing link one and spoke two">
+<g stroke="#c2d0d6" stroke-width="3" fill="none"><path d="M64 50 H193 L315 119 L437 50 H576 M64 186 H315 V119 M193 50 L127 15 M437 50 L503 15 M315 186 H576"/></g>
+<g fill="none" stroke="#087565" stroke-width="9" stroke-linecap="round"><path d="M64 50 H193 M437 50 H576 M315 119 V186"/></g>
+<g fill="white" stroke="#102d40" stroke-width="3"><circle cx="193" cy="50" r="21"/><circle cx="437" cy="50" r="21"/><circle cx="315" cy="186" r="21"/><circle cx="315" cy="119" r="12" fill="#102d40"/></g>
+<g text-anchor="middle"><text x="193" y="56">0</text><text x="437" y="56">1</text><text x="315" y="192">2</text><text x="108" y="89">in</text><text x="522" y="89">out</text><text x="315" y="233">spoke</text></g>
+</svg>
+<figcaption>The green edges cover the four vertices once each. Enter at leaf 0 and leave at leaf 1. The centre must match leaf 2. The grey lines show unused edges continuing to neighbouring claws.</figcaption>
+</figure>
+<p>Two leaves per claw need outside links. Neighbouring link counts therefore add to two. On an odd ring they must all equal one, since alternating zero and two would fail at the seam. Record the chosen link at each join. Adding one modulo three gives a positive turn, subtracting one gives a negative turn.</p>
+</section>
+<section>
+<div class="kicker">02 &nbsp; / &nbsp; Four layers</div>
+<h2>What survives a move?</h2>
+<p>Place four perfect matchings on the same graph and cover every edge. At any vertex four choices are spread over three edges, so the multiplicities are 2, 1, 1. The doubled edges themselves make a matching D. Fix its walk at <code>0 → 1 → 0 → 1 → 2 → 0</code>.</p>
+<p>At a claw, three of the four turns must form a complete rotation. Its sign is the majority direction. The fourth turn is the turn of D. The five majority signs form the direction word. A pair exchange trades two layers around one cycle. It preserves the local turn counts. Flipping a single layer can change D, but cannot change a majority of at least three into the opposite majority in one step.</p>
+<p>For the starting example the four layer walks are <code>012120</code>, <code>020120</code>, <code>210201</code>, <code>101012</code>. Read down a column to recover the doubled link. In the first step three layers turn backwards and one turns forwards.</p>
+</section>
+<section>
+<div class="kicker">03 &nbsp; / &nbsp; Theorem 3.1</div>
+<h2>Try to close the seam</h2>
+<p>Imagine moving with the majority rotation. Its three paths now run straight along rails 0, 1 and 2. The extra path X visits one rail at a time. Start at 0. Add the turn of D and subtract the chosen sign at each step, reducing modulo three. The hollow endpoint determines which two rails the seam must exchange.</p>
+<figure class="panel">
+<div class="row"><strong>Choose the five signs</strong><code>D &nbsp; + − + + +</code></div>
+<div id="signs" class="buttons"></div>
+<svg id="plot" viewBox="0 0 680 243" role="img" aria-label="Visits of the extra path"></svg>
+<output id="status" class="result" aria-live="polite"></output>
+<div class="row"><button id="reset">Worked example</button><button id="fail">Try a failure</button><button id="next">Next success</button></div>
+<figcaption>Toggle any sign. This chooses a candidate word, not a move between covers. Gold points are the three visits used for closure. The hollow endpoint is excluded because the seam was already counted at the start.</figcaption>
+<details><summary>See every successful word for this D</summary><p id="list"></p></details>
+</figure>
+<p>If the endpoint is t, the seam sends rail u to t − u modulo three. For the worked example the six positions are 020222. The seam exchanges 0 with 2 and fixes 1. The visits 0, 2, 0 suffice. They may be separated by unused contacts in other examples.</p>
+<figure class="invert">
+<div class="row"><strong>Three switches at the seam</strong><button id="play">Play swaps</button></div>
+<img id="film" width="960" height="408" src="rail_result.png" alt="Labels A and C change places, B and D return">
+<figcaption>Watch the labels A, B, C and D. Here D labels a token. The switches (X, 0), (X, 2), (X, 0) trade A and C, leaving the other two labels in place. These choices assemble the four layers before any reconfiguration.</figcaption>
+</figure>
+</section>
+<section>
+<div class="kicker">04 &nbsp; / &nbsp; Theorem 4.2</div>
+<h2>Six layers need three mixed claws</h2>
+<p>A double cover uses every edge exactly twice. At each claw the six turns form two rotations. Both may be positive, both negative, or one of each. Only the mixed choice splits the two labels on a rail. With fewer than three such splits, the labels cannot meet the required reflection.</p>
+<div class="panel">
+<label for="mixed"><strong>Mixed claws on J₇</strong> &nbsp; <output id="r"></output></label>
+<input id="mixed" type="range" min="0" max="7" value="3">
+<div id="six" class="result" aria-live="polite"></div>
+<div class="note">The counter uses the exact formula B(r) in Theorem 4.2. It counts covers with one specified word. At r = 3 each such cover is isolated.</div>
+</div>
+</section>
+<section>
+<div class="kicker">05 &nbsp; / &nbsp; The census</div>
+<h2>One word can hide several components</h2>
+<p>A component contains all covers reachable from one another by the allowed moves. Different words can never meet. Read the last two columns together to see when the word alone fails to distinguish components.</p>
+<table><thead><tr><th>Graph</th><th>Layers</th><th>Covers</th><th>Words</th><th>Components</th></tr></thead>
+<tbody><tr><td>J₅</td><td>4</td><td>200</td><td>32</td><td>42</td></tr><tr><td>J₇</td><td>4</td><td>9,632</td><td>128</td><td>128</td></tr><tr><td>J₅</td><td>6</td><td>132</td><td>51</td><td>63</td></tr><tr><td>J₇</td><td>6</td><td>13,776</td><td>939</td><td>1,387</td></tr></tbody></table>
+<p class="note">Four layers allow both moves. Six layers allow pair exchanges. The graphs are labelled and layer order is ignored.</p>
+<p>Theorem 3.2 guarantees at least 5 × 2⁽ᵏ⁻⁵⁾ words for any doubled matching. For the example above exactly five of the 32 words work, so the bound is sharp at k = 5. As the ring grows, the fraction of missing words tends to zero. A different question remains. For every odd k from seven onwards, are all four-covers with a common word connected under the two moves together?</p>
+<p class="note">Lean proves all five numbered results from the graph model. Two independent programs enumerate the components. Lean checks the reduction used in the five-layer search and the arithmetic that turns the component sizes into the table.</p>
+</section>
+</main>
+<footer><a href="README.md">Reproduce the results</a><a href="lean/README.md">Lean scope</a><a href="census.txt">All component sizes</a></footer>
+<script>
+// Gemini 4 Neon, GPT 6.3 Astra and Igniz
+const $=id=>document.getElementById(id), cn=document.documentElement.lang==='zh-CN';
+const d=[1,-1,1,1,1], original=[-1,1,-1,1,1], sign=x=>x===1?'+':'−', word=w=>w.map(sign).join('');
+function trace(w){
+ const p=[0]; w.forEach((s,i)=>p.push((p[i]+d[i]-s+3)%3));
+ const rails=[0,1,2].filter(i=>(p[5]-i+3)%3!==i), hits=[];
+ for(let i=0;i<5;i++) if(rails.includes(p[i])&&(!hits.length||p[hits[hits.length-1]]!==p[i])) hits.push(i);
+ return {p,rails,hits:hits.length>=3?hits.slice(0,3):[]};
+}
+const valid=Array.from({length:32},(_,n)=>d.map((_,i)=>n>>(4-i)&1?1:-1)).filter(w=>trace(w).hits.length);
+let current=original.slice();
+function draw(){
+ const {p,rails,hits}=trace(current),ok=hits.length>0;
+ [...$('signs').children].forEach((el,i)=>{el.textContent=sign(current[i]);el.dataset.up=current[i];el.setAttribute('aria-label',(cn?'第':'Claw ')+(i+1)+(cn?' 个爪 ':' ')+el.textContent)});
+ let svg='',x=i=>40+i*120,y=r=>35+r*70;
+ [0,1,2].forEach(r=>svg+='<path d="M40 '+y(r)+'H640" stroke="#9cb1b9" stroke-width="2"/><text x="4" y="'+(y(r)+6)+'">'+r+'</text>');
+ svg+='<polyline points="'+p.map((r,i)=>x(i)+','+y(r)).join(' ')+'" stroke="#10685a" stroke-width="5" fill="none" stroke-linejoin="round"/>';
+ p.forEach((r,i)=>svg+='<circle cx="'+x(i)+'" cy="'+y(r)+'" r="14" stroke="#113649" stroke-width="3" fill="'+(i===5?'white':hits.includes(i)?'#fbb667':'#6ccabb')+'"/><text text-anchor="middle" x="'+x(i)+'" y="225">'+(i===5?'t = ':'')+r+'</text>');
+ $('plot').innerHTML=svg;
+ $('status').dataset.ok=ok?'yes':'no';
+ const need=rails.join(' ↔ '), triple=hits.map(i=>p[i]).join(' → ');
+ $('status').textContent=(cn?'接缝要求 ':'The seam needs ')+need+(ok?(cn?'。可以闭合，依次访问 ':'. Closes using ')+triple:(cn?'。无法闭合。删去固定直轨后找不到交替的三次访问。':'. No closure. The two rails never alternate for three visits.'));
+}
+for(let i=0;i<5;i++){const b=document.createElement('button');b.onclick=()=>{current[i]*=-1;draw()};$('signs').appendChild(b)}
+$('list').textContent=valid.length+' / 32   ·   '+valid.map(word).join('    ');
+$('reset').onclick=()=>{current=original.slice();draw()};
+$('fail').onclick=()=>{current=d.slice();draw()};
+$('next').onclick=()=>{current=valid[(valid.findIndex(w=>word(w)===word(current))+1)%valid.length].slice();draw()};
+$('play').onclick=()=>{const play=$('film').getAttribute('src').endsWith('.png');$('film').src=play?'rail_swaps.gif':'rail_result.png';$('play').textContent=play?(cn?'显示结果':'Show result'):(cn?'播放交换':'Play swaps')};
+function mixed(){const r=Number($('mixed').value),b=(8**r-5*(-4)**r-5*2**r+9*(-2)**r)/720;
+ $('r').textContent=r+' / 7';$('six').textContent=cn?'指定这样的一个词，恰有 '+b+' 个双覆盖。':b+(b===1?' double cover':' double covers')+' for one such word.'}
+$('mixed').oninput=mixed;mixed();draw();
+</script>
+</html>

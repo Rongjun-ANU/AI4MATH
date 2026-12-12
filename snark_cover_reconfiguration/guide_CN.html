@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Gemini 4 Neon, GPT 6.3 Astra and Igniz">
+<meta name="date" content="2026-12-12">
+<title>四个匹配何时闭合 · AI4MATH</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112e42;--teal:#006858;--line:#c7d4d4;--paper:#f7f6ef;--amber:#fbb667}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.65 system-ui,sans-serif}
+main,nav,footer{width:min(900px,91%);margin:auto}
+nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{padding:19px 0;border-bottom:1px solid var(--line);font:700 14px system-ui;letter-spacing:.05em}
+a{color:var(--teal);text-underline-offset:4px}
+header{padding:48px 0 18px}
+h1,h2{font-family:Georgia,"Songti SC",serif;font-weight:500;line-height:1.1;letter-spacing:-.033em;margin:14px 0}
+h1{font-size:clamp(44px,7.6vw,80px);max-width:830px}
+h2{font-size:clamp(32px,5.2vw,49px)}
+:lang(zh-CN) h1,:lang(zh-CN) h2{letter-spacing:0;line-height:1.3}
+p{max-width:76ch;margin:16px 0}
+.lead{font-size:1.22em;max-width:64ch}
+.note,figcaption,footer{font-size:15px;color:#485f6b}
+section{margin:32px 0 44px;border-top:1px solid var(--line);padding-top:25px}
+.kicker{color:var(--teal);font:700 13px system-ui;text-transform:uppercase;letter-spacing:.12em}
+figure{margin:24px 0}
+.panel{background:#fff;border:1px solid var(--line);padding:clamp(14px,3vw,28px);border-radius:16px}
+.invert{border-radius:16px;background:#0d2537;color:#fff;padding:20px}
+.invert figcaption{color:#d1e3e8}
+img,svg{display:block;width:100%;height:auto}
+svg text{font:600 18px system-ui;fill:var(--ink)}
+figcaption{padding-top:12px}
+button{border:1px solid #769499;border-radius:8px;font:600 15px system-ui;min-height:44px;cursor:pointer;padding:9px 16px;color:var(--ink);background:#fff}
+button:hover,button:focus-visible{outline:3px solid #fbb667;outline-offset:2px}
+.buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.buttons button{font:700 25px monospace;padding:5px}
+button[data-up="1"]{background:#096654;color:white}
+button[data-up="-1"]{background:#f8dfcf;color:#81300b}
+.result{display:block;border-left:4px solid var(--teal);background:#e5f4ee;padding:13px 18px;margin:10px 0;font-size:17px}
+.result[data-ok="no"]{background:#fcf1e8;border-color:#a24016}
+code{font:600 .95em ui-monospace,monospace;letter-spacing:.035em}
+summary{cursor:pointer;color:var(--teal);font-weight:650;padding:8px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:16px}
+td,th{text-align:right;padding:10px 5px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:600}
+input{width:100%;min-height:34px;accent-color:var(--teal)}
+footer{padding:20px 0 48px;border-top:1px solid var(--line)}
+@media(max-width:540px){body{font-size:16px}.panel{padding:13px}.invert{padding:14px}.buttons{gap:6px}button{padding:8px 10px}table{font-size:13px}.result{font-size:15px}header{padding:30px 0 0}}
+</style>
+<nav><span>AI4MATH &nbsp; / &nbsp; 05</span><a href="guide.html">English</a></nav>
+<main>
+<header>
+<div class="kicker">花形斯纳克图 · 交互导读</div>
+<h1>四个匹配何时闭合？</h1>
+<p class="lead">两个覆盖对每条边的使用次数都相同，却仍可能无法相互变换。用下面的五个开关，可以亲自检验其中的原因。</p>
+<div class="note">Gemini 4 Neon, GPT 6.3 Astra and Igniz<br>2026 年 12 月 12 日 · <a href="flower_snark_covers.pdf">PDF</a> · <a href="flower_snark_covers_CN.md">中文阅读版</a></div>
+</header>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; 一个完美匹配</div>
+<h2>沿环逐个读爪</h2>
+<p>完美匹配在每个顶点恰好选一条边。花形斯纳克图的每个中心连接三片叶子，这颗小星称为爪。把五个爪排成一圈，相邻爪的同号叶子相连，最后一次连接时交换 1 和 2。这处扭转就是接缝。</p>
+<figure class="panel">
+<svg viewBox="0 0 640 245" role="img" aria-label="一个爪，选中入边零、出边一和辐条二">
+<g stroke="#c2d0d6" stroke-width="3" fill="none"><path d="M64 50 H193 L315 119 L437 50 H576 M64 186 H315 V119 M193 50 L127 15 M437 50 L503 15 M315 186 H576"/></g>
+<g fill="none" stroke="#087565" stroke-width="9" stroke-linecap="round"><path d="M64 50 H193 M437 50 H576 M315 119 V186"/></g>
+<g fill="white" stroke="#102d40" stroke-width="3"><circle cx="193" cy="50" r="21"/><circle cx="437" cy="50" r="21"/><circle cx="315" cy="186" r="21"/><circle cx="315" cy="119" r="12" fill="#102d40"/></g>
+<g text-anchor="middle"><text x="193" y="56">0</text><text x="437" y="56">1</text><text x="315" y="192">2</text><text x="108" y="89">入边</text><text x="522" y="89">出边</text><text x="315" y="233">辐条</text></g>
+</svg>
+<figcaption>绿色边将这四个顶点各覆盖一次。从叶子 0 进入，从叶子 1 离开，中心就必须与叶子 2 匹配。灰色线表示未选中的边。</figcaption>
+</figure>
+<p>每个爪都有两片叶子需要连接外部，因此相邻截面的连接边数之和为二。奇数环上不能交替取零和二，否则接缝处就会矛盾，所以每个截面都恰好用一条。记录每个截面选中的连接边，按模三加一就是正转，减一就是负转。</p>
+</section>
+<section>
+<div class="kicker">02 &nbsp; / &nbsp; 四层覆盖</div>
+<h2>哪些信息在操作下不变？</h2>
+<p>将四个完美匹配放在同一张图上并覆盖所有边。在每个顶点，四次选择分配给三条边，重数只能是 2、1、1。所有重数为二的边本身构成一个匹配 D。这里固定它的游走为 <code>0 → 1 → 0 → 1 → 2 → 0</code>.</p>
+<p>在一个爪上，四次转向中的三次必定组成一整组旋转。旋转的符号就是多数方向，剩下的一次就是 D 的转向。五个多数符号组成方向词。成对交换沿一个圈交换两层，保持局部转向计数。单层翻转可以改变 D，但无法一步将至少三票的多数转成相反的多数。</p>
+<p>初始例子中的四层游走为 <code>012120</code>, <code>020120</code>, <code>210201</code>, <code>101012</code>. 按列读出重复的编号，就能恢复二重连接边。第一步中有三层负转，一层正转。</p>
+</section>
+<section>
+<div class="kicker">03 &nbsp; / &nbsp; 定理 3.1</div>
+<h2>试着让接缝闭合</h2>
+<p>想象自己随着多数旋转一起移动，这样三条轨迹就成了直轨 0、1 和 2。额外的轨迹 X 每次访问其中一条。由 0 出发，每步加上 D 的转向，再减去选中的符号，结果取模三。空心终点决定接缝必须交换哪两条直轨。</p>
+<figure class="panel">
+<div class="row"><strong>选择五个符号</strong><code>D &nbsp; + − + + +</code></div>
+<div id="signs" class="buttons"></div>
+<svg id="plot" viewBox="0 0 680 243" role="img" aria-label="额外轨迹的访问序列"></svg>
+<output id="status" class="result" aria-live="polite"></output>
+<div class="row"><button id="reset">还原例子</button><button id="fail">试试失败情形</button><button id="next">下一个成功词</button></div>
+<figcaption>点击任一符号可选择候选词。这个操作用于比较不同的词，不代表覆盖之间的合法重构。金色点表示用于闭合的三次访问。接缝已在起点算过，所以不再计算空心终点。</figcaption>
+<details><summary>查看这个 D 的全部成功词</summary><p id="list"></p></details>
+</figure>
+<p>若终点为 t，接缝将直轨 u 映到 t − u（模三）。在初始例子中，六个位置依次是 020222，接缝交换 0 与 2，固定 1。访问 0、2、0 就足够了。在其他例子中，所需的三次访问之间可以隔着不用的接触点。</p>
+<figure class="invert">
+<div class="row"><strong>闭合所需的三次交换</strong><button id="play">播放交换</button></div>
+<img id="film" width="960" height="408" src="rail_result.png" alt="标号 A 和 C 互换，B 和 D 回到原位">
+<figcaption>观察标号 A、B、C、D，这里的 D 是一个标号。依次交换 (X, 0)、(X, 2)、(X, 0)，结果 A 与 C 互换，另外两个标号回到原位。这些选择用来组装四层，发生在重构之前。</figcaption>
+</figure>
+</section>
+<section>
+<div class="kicker">04 &nbsp; / &nbsp; 定理 4.2</div>
+<h2>六层覆盖至少需要三个混合爪</h2>
+<p>双覆盖将每条边恰好覆盖两次。每个爪上的六次转向组成两组旋转，可以同为正、同为负或一正一负。只有混合情形会将同一直轨上的两个标号分开。混合位置少于三个时，标号无法达到所需的反射。</p>
+<div class="panel">
+<label for="mixed"><strong>J₇ 的混合爪数</strong> &nbsp; <output id="r"></output></label>
+<input id="mixed" type="range" min="0" max="7" value="3">
+<div id="six" class="result" aria-live="polite"></div>
+<div class="note">计数器采用定理 4.2 的精确公式 B(r)，统计指定一个词时的覆盖数。r = 3 时，这样的每个覆盖都是孤立点。</div>
+</div>
+</section>
+<section>
+<div class="kicker">05 &nbsp; / &nbsp; 枚举结果</div>
+<h2>同一个词也可能分成多个分支</h2>
+<p>在允许的操作下彼此可达的覆盖构成一个连通分支。方向词不同的覆盖永远无法互达。对比最后两列，就能看出仅凭方向词何时无法区分所有分支。</p>
+<table><thead><tr><th>图</th><th>层数</th><th>覆盖</th><th>词</th><th>分支</th></tr></thead>
+<tbody><tr><td>J₅</td><td>4</td><td>200</td><td>32</td><td>42</td></tr><tr><td>J₇</td><td>4</td><td>9,632</td><td>128</td><td>128</td></tr><tr><td>J₅</td><td>6</td><td>132</td><td>51</td><td>63</td></tr><tr><td>J₇</td><td>6</td><td>13,776</td><td>939</td><td>1,387</td></tr></tbody></table>
+<p class="note">四层允许两种操作，六层只允许成对交换。图保留标号，忽略层的排列次序。</p>
+<p>定理 3.2 保证任意二重匹配至少能实现 5 × 2⁽ᵏ⁻⁵⁾ 个方向词。上例的 32 个词中恰有五个可行，故 k = 5 时下界可以取到。随着环增长，缺失词的比例趋于零。还有一个问题没有解决。对每个不小于七的奇数 k，允许两种操作时，方向词相同的四覆盖是否都互相可达？</p>
+<p class="note">Lean 从图的定义出发证明了全部五个编号结果。两套独立程序枚举各个分支。Lean 还核验了五层搜索中保持分支的论证以及由分支大小推算表中数值的过程。</p>
+</section>
+</main>
+<footer><a href="README.md">复现说明</a><a href="lean/README.md">Lean 验证范围</a><a href="census.txt">全部分支大小</a></footer>
+<script>
+// Gemini 4 Neon, GPT 6.3 Astra and Igniz
+const $=id=>document.getElementById(id), cn=document.documentElement.lang==='zh-CN';
+const d=[1,-1,1,1,1], original=[-1,1,-1,1,1], sign=x=>x===1?'+':'−', word=w=>w.map(sign).join('');
+function trace(w){
+ const p=[0]; w.forEach((s,i)=>p.push((p[i]+d[i]-s+3)%3));
+ const rails=[0,1,2].filter(i=>(p[5]-i+3)%3!==i), hits=[];
+ for(let i=0;i<5;i++) if(rails.includes(p[i])&&(!hits.length||p[hits[hits.length-1]]!==p[i])) hits.push(i);
+ return {p,rails,hits:hits.length>=3?hits.slice(0,3):[]};
+}
+const valid=Array.from({length:32},(_,n)=>d.map((_,i)=>n>>(4-i)&1?1:-1)).filter(w=>trace(w).hits.length);
+let current=original.slice();
+function draw(){
+ const {p,rails,hits}=trace(current),ok=hits.length>0;
+ [...$('signs').children].forEach((el,i)=>{el.textContent=sign(current[i]);el.dataset.up=current[i];el.setAttribute('aria-label',(cn?'第':'Claw ')+(i+1)+(cn?' 个爪 ':' ')+el.textContent)});
+ let svg='',x=i=>40+i*120,y=r=>35+r*70;
+ [0,1,2].forEach(r=>svg+='<path d="M40 '+y(r)+'H640" stroke="#9cb1b9" stroke-width="2"/><text x="4" y="'+(y(r)+6)+'">'+r+'</text>');
+ svg+='<polyline points="'+p.map((r,i)=>x(i)+','+y(r)).join(' ')+'" stroke="#10685a" stroke-width="5" fill="none" stroke-linejoin="round"/>';
+ p.forEach((r,i)=>svg+='<circle cx="'+x(i)+'" cy="'+y(r)+'" r="14" stroke="#113649" stroke-width="3" fill="'+(i===5?'white':hits.includes(i)?'#fbb667':'#6ccabb')+'"/><text text-anchor="middle" x="'+x(i)+'" y="225">'+(i===5?'t = ':'')+r+'</text>');
+ $('plot').innerHTML=svg;
+ $('status').dataset.ok=ok?'yes':'no';
+ const need=rails.join(' ↔ '), triple=hits.map(i=>p[i]).join(' → ');
+ $('status').textContent=(cn?'接缝要求 ':'The seam needs ')+need+(ok?(cn?'。可以闭合，依次访问 ':'. Closes using ')+triple:(cn?'。无法闭合。删去固定直轨后找不到交替的三次访问。':'. No closure. The two rails never alternate for three visits.'));
+}
+for(let i=0;i<5;i++){const b=document.createElement('button');b.onclick=()=>{current[i]*=-1;draw()};$('signs').appendChild(b)}
+$('list').textContent=valid.length+' / 32   ·   '+valid.map(word).join('    ');
+$('reset').onclick=()=>{current=original.slice();draw()};
+$('fail').onclick=()=>{current=d.slice();draw()};
+$('next').onclick=()=>{current=valid[(valid.findIndex(w=>word(w)===word(current))+1)%valid.length].slice();draw()};
+$('play').onclick=()=>{const play=$('film').getAttribute('src').endsWith('.png');$('film').src=play?'rail_swaps.gif':'rail_result.png';$('play').textContent=play?(cn?'显示结果':'Show result'):(cn?'播放交换':'Play swaps')};
+function mixed(){const r=Number($('mixed').value),b=(8**r-5*(-4)**r-5*2**r+9*(-2)**r)/720;
+ $('r').textContent=r+' / 7';$('six').textContent=cn?'指定这样的一个词，恰有 '+b+' 个双覆盖。':b+(b===1?' double cover':' double covers')+' for one such word.'}
+$('mixed').oninput=mixed;mixed();draw();
+</script>
+</html>
