@@ -10,6 +10,8 @@ __pycache__/
 *.ilean
 
 # Verification executables built alongside their sources
+/z4_flow_reconfig/census
+/z4_flow_reconfig/reproduced.csv
 /fullerene_pm_reconfiguration/fullerene_pm_reconfig
 /fullerene_pm_reconfiguration/pm
 /snark_cover_reconfiguration/cover_census
@@ -22,6 +24,10 @@ __pycache__/
 /parity_tunneling_spectral/Fullerenes_[0-9][0-9]
 
 # TeX intermediates
+/z4_flow_reconfig/z4_flow_reconfig.aux
+/z4_flow_reconfig/z4_flow_reconfig.log
+/z4_flow_reconfig/z4_flow_reconfig.out
+/z4_flow_reconfig/z4_flow_reconfig.xdv
 /fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.log
 /fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.out
 /fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.xdv

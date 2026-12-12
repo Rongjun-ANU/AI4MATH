@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>至少需要多少个分支顶点？ | AI4MATH</title><meta name="author" content="Gemini 4 Neon, GPT 6.3 Astra and Igniz">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcfbf7;color:#153b43;font:18px/1.63 system-ui,sans-serif}main,nav,footer{max-width:980px;margin:auto;padding:0 26px}nav,footer,.bar,.stats,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}nav,footer{font-size:15px;padding-block:24px}nav{border-bottom:1px solid #cadad3}a{color:#006858;text-underline-offset:4px}header{padding:58px 0 40px}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;line-height:1.12;margin:0}h1{font-size:clamp(39px,6.4vw,76px);max-width:850px}h2{font-size:clamp(29px,4vw,41px);margin-bottom:22px}html:lang(zh-CN) h1,html:lang(zh-CN) h2{line-height:1.35;font-family:Songti SC,serif}p{max-width:780px;margin:15px 0}header p{font-size:21px;color:#3b6264}section{border-top:1px solid #cadad3;padding:43px 0}small,.legend,figcaption{font-size:15px;color:#436566}.eyebrow{color:#007063;font:bold 14px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px}.band{background:#153b43;color:white;padding:22px 28px;display:flex;gap:15px;justify-content:space-around;flex-wrap:wrap;font:23px/1.5 Georgia,serif}.band b{color:#ffb468}button,select{cursor:pointer;border:1px solid #78a29a;border-radius:6px;background:white;color:inherit;font:600 15px/1.5 system-ui;padding:8px 13px;min-height:42px}button:hover,button[aria-pressed=true],#play{background:#006858;color:white}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d5660a;outline-offset:3px}label{font-size:15px;font-weight:600}.panel{background:#eef5f1;padding:24px 26px;margin-top:25px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}.controls strong{font:italic bold 24px Georgia}.bar{margin-top:15px;border-top:1px solid #c2d6d2;padding-top:18px}.stats{margin:22px 0 8px;padding:15px 0;border-top:2px solid #133a44}.stats b{font-size:33px;padding-left:10px;font-variant-numeric:tabular-nums}#explain{margin-bottom:0;min-height:3.4em}svg,img{width:100%;height:auto;display:block}svg{overflow:visible}.legend{justify-content:center;gap:20px}.dot:before,.line:before{content:"";display:inline-block;width:13px;height:13px;border-radius:100%;background:#ffaf60;border:1px solid #153b43;vertical-align:-2px;margin-right:7px}.line:before{border:0;height:5px;width:21px;background:#008373;vertical-align:3px;border-radius:0}figure{margin:28px 0}figcaption{margin-top:14px}#play{margin-top:14px}table{margin:26px auto 0;border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #cadad3;padding:9px 12px}th{background:#eef5f1}th:first-child,td:first-child{text-align:left}footer{border-top:1px solid #cadad3;margin-bottom:40px}
+@media(max-width:640px){body{font-size:16px}main,nav,footer{padding-inline:17px}.panel{margin-inline:-12px;padding:16px 8px}.controls{gap:5px}.controls strong{width:100%;text-align:center}.pair{gap:3px}.legend{gap:4px}.stats{gap:3px;font-size:14px}.stats b{display:block;font-size:24px;padding:0}th,td{padding:7px;font-size:14px}.bar{justify-content:center}.bar button{font-size:14px;padding-inline:9px}.band{font-size:19px}header{padding-top:36px}section{padding:30px 0}header p{font-size:18px}}
+</style></head><body>
+<nav><strong>AI4MATH &nbsp; / &nbsp; 三次图上的流</strong><a href="guide.html">English</a></nav>
+<main><header><div class="eyebrow">2026 年 12 月 12 日</div><h1>至少需要多少个分支顶点？</h1><p>从四个顶点开始。选取两个流，标出所有取值改变的边，再数一数有多少个顶点的三条边同时改变。</p><small>Gemini 4 Neon, GPT 6.3 Astra and Igniz</small><div class="bar"><a href="z4_flow_reconfig.pdf">阅读论文 ↗</a><a href="lean/README.md">证明对照表 ↗</a></div></header>
+<section><div class="eyebrow">01 / Z₄</div><h2>从一个顶点看起</h2><p>三次图的每个顶点都与三条边关联。记录流值时，假设每条边都指向顶点外部。同一条边在另一端的值取相反数。一个顶点上的三个向外流值之和必须为零。</p><p>在模四运算中，4 相当于 0，−2 相当于 2。边上不允许取零。如果忽略顺序，只有两种可能的组合。</p><div class="band"><span><b>2</b> + 1 + 1 ≡ 0 &nbsp; (mod 4)</span><span><b>2</b> − 1 − 1 = 0</span></div><p>青绿色粗边的值为 2。每个顶点恰好属于这样的一条边，因此这些边形成完美匹配。顶点内的符号表示其余两条边在该端的流值。</p></section>
+<section><div class="eyebrow">02 / K₄</div><h2>比较四面体上的两个流</h2><p>K₄ 的四个顶点两两相连。中心点与三个角点都有边相连。每个流有三种匹配选择，顶部符号有两种选择。你可以试遍全部 36 个有序流对。</p>
+<div class="panel"><div class="pair"><div><div class="controls"><strong>f</strong><label>匹配 <select aria-label="f 匹配" id="fmatch"><option selected>0</option><option>1</option><option>2</option></select></label><button aria-label="f 反转顶部符号" id="fsign" aria-pressed="false">反转顶部符号</button></div><svg role="img" aria-label="流 f" viewBox="0 0 436 390" id="fsvg"></svg></div><div><div class="controls"><strong>g</strong><label>匹配 <select aria-label="g 匹配" id="gmatch"><option>0</option><option selected>1</option><option>2</option></select></label><button aria-label="g 反转顶部符号" id="gsign" aria-pressed="false">反转顶部符号</button></div><svg role="img" aria-label="流 g" viewBox="0 0 436 390" id="gsvg"></svg></div></div>
+<div class="legend"><span class="line">粗线 · 匹配边</span><span class="dot">橙色顶点 · 三条边全变</span></div>
+<div class="bar"><button id="expand" aria-pressed="false">展开所有顶点</button><button id="reset">重置示例</button></div>
+<div aria-live="polite"><div class="stats"><span>分支数 <b id="b"></b></span><span>顶点数 <b id="n"></b></span><span>改变的边数 <b id="edges"></b></span></div><p id="explain"></p></div></div>
+</section>
+<section><div class="eyebrow">03 / 2 → 6 → 18</div><h2>从流对到阈值</h2><p>默认示例中，顶部顶点在左图的值是 (2, 1, 1)，右图是 (1, 2, 1)。第三个端口的值相同。左下角比较的是 (2, 1, 1) 与 (−1, 2, −1)。三个端口都变了，因此该顶点贡献一个分支。</p><p>一次变换改变一组连通的边。预算限制每次变换中分支顶点的数目。允许经过中间流时，能让任意两个流互相到达的最小预算就是阈值。若差的支撑不连通，可以分成多步且不增加代价。</p><p>在 K₄ 上，预算低于二时，即使经过中间状态也不能改变匹配。预算二对所有流对都足够。每一轮展开都将一个顶点变成一个三角形。若两个流的匹配不同，展开前后的分支数之和等于原顶点数的两倍。阈值因此变为原来的三倍。</p>
+<figure><img id="movie" src="tetrahedron.png" width="900" height="476" alt="K₄ 上的两个流及其三角形展开"><button id="play" aria-pressed="false">播放展开过程</button><figcaption>定理 9 的动态演示。观察下方两个橙色顶点，它们各自展开为只有一个橙色角点的三角形。顶部与中心顶点则各产生两个橙色角点。</figcaption></figure>
+<table><thead><tr><th>展开轮数</th><th>顶点数</th><th>模四流与整数流</th><th>克莱因流</th></tr></thead><tbody><tr><td>0</td><td>4</td><td>2</td><td>0</td></tr><tr><td>1</td><td>12</td><td>6</td><td>0</td></tr><tr><td>2</td><td>36</td><td>18</td><td>0</td></tr><tr><td>3</td><td>108</td><td>54</td><td>0</td></tr><tr><td>4</td><td>324</td><td>162</td><td>0</td></tr></tbody></table>
+</section>
+<section><div class="eyebrow">04 / Z₄ · V₄</div><h2>群的选择为何重要</h2><p>整数 4-流取值为 ±1、±2 或 ±3，每个顶点的和必须恰好为零。例如 (2, 1, −3) 约化为 (2, 1, 1)。提升还必须与相邻顶点相容。定理 6 用一个额外匹配和一个定向来协调这些选择。上述图族的三边着色在颜色重命名意义下唯一，因此模四与整数阈值相同。</p><p>克莱因四元群使用两个比特。三个非零值是 01、10 和 11，逐位异或得到 00。因此每个顶点都要使用三种颜色。在这个图族中，整体交换颜色就可以在零预算下连通所有着色。</p></section>
+<section><div class="eyebrow">05 / C₁₀ₖ</div><h2>为何只看一个静止状态还不够</h2><p>在立方体图上，取四条竖边作为匹配。上下两个正方形的符号沿圈交替，并让各竖边两端同号。起初不能立即改变匹配。反转底面正方形的符号后，就能利用一个侧面正方形改变匹配。例 4 形式化检验了这个反例。</p><p>五列纳米管图需要更强的论证。用一行五个比特记录哪些竖边的匹配选择发生改变。端盖限制可能出现的行。将这些限制向前传递，再把末端强制得到的全零行向后传递，便迫使整个匹配保持不变。该论证覆盖所有长度及所有允许的符号选择。构造见引理 12、13 与定理 14。</p></section>
+<section><div class="eyebrow">06 / 812</div><h2>普查结果</h2><p>在不超过 50 个顶点的 812 个富勒烯图中，模四阈值为 2、4、6、8 的图依次有 4、715、91、2 个。阈值为 8 的两个图都有 48 个顶点。C++ 与 Python 对每个图的计算结果一致。有限普查无法判定所有富勒烯图的模四阈值是否均为正。</p></section></main>
+<footer><a href="census.csv">数据 · CSV</a><a href="README.md">复现说明</a><a href="z4_flow_reconfig_CN.md">阅读论文 · Markdown</a></footer>
+<script>
+const id=k=>document.getElementById(k),points=[[218,45],[38,355],[398,355],[218,251]];
+let expanded=false,playing=false;
+function svgNode(tag,attrs){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+ return el;
+}
+function render(){
+ const m=['f','g'].map(q=>Number(id(q+'match').value)),flip=['f','g'].map(q=>id(q+'sign').getAttribute('aria-pressed')==='true');
+ const nodes=[],links=[],key=(v,i)=>expanded?3*v+i:v;
+ for(let v=0;v<4;v++)for(let i=0;i<3;i++){
+  const w=v^(i+1),[x,y]=points[v],[a,b]=points[w],t=expanded?51/Math.hypot(a-x,b-y):0;
+  if(expanded||i===0)nodes.push({x:x+(a-x)*t,y:y+(b-y)*t,s:m.map((p,q)=>((v===0||v===p+1)!==flip[q])!==(expanded&&p===i)),deg:0});
+  if(v<w)links.push([key(v,i),key(w,i),i]);
+  if(expanded)for(let j=0;j<i;j++)links.push([key(v,i),key(v,j),3-i-j]);
+ }
+ const val=(v,p,q)=>p===m[q]?2:(nodes[v].s[q]?1:-1);
+ let changes=0;
+ for(const [v,w,p] of links){
+  for(let q=0;q<2;q++)if((val(v,p,q)+val(w,p,q))%4!==0)throw Error("edge");
+  if(val(v,p,0)!==val(v,p,1)){changes++;nodes[v].deg++;nodes[w].deg++}
+ }
+ const cost=nodes.filter(x=>x.deg===3).length;
+ ['f','g'].forEach((q,k)=>{
+  const svg=id(q+'svg');svg.replaceChildren();
+  for(const [v,w,p] of links){
+   const active=p===m[k];
+   svg.append(svgNode('line',{x1:nodes[v].x,y1:nodes[v].y,x2:nodes[w].x,y2:nodes[w].y,stroke:active?'#008373':'#879f9f','stroke-width':active?7:2.5}));
+  }
+  for(const {x,y,s,deg} of nodes){
+   const r=expanded?11:18;
+   svg.append(svgNode('circle',{cx:x,cy:y,r,fill:deg===3?'#ffaf60':'white',stroke:'#153b43','stroke-width':1.7}));
+   let txt=svgNode('text',{x,y:y+r*.42,'font-size':r*1.38,'text-anchor':'middle',fill:'#153b43','font-family':'Arial'});
+   txt.textContent=s[k]?'+':'−';svg.append(txt);
+  }
+ });
+ id('expand').setAttribute('aria-pressed',String(expanded));
+ id('b').textContent=cost;id('n').textContent=nodes.length;id('edges').textContent=changes;
+ id('explain').textContent=!changes?'两流处处相同，无须变换。':!cost?'符号不同但匹配不变。每个顶点都保留取值为 2 的边。代价为零。':expanded?'原来每个分支顶点产生一个新分支。其余两个顶点各产生两个。总计 2 × 1 + 2 × 2 = 6。':'两个橙色顶点的匹配和符号都变了。另外两个顶点各保留一个相同的值。代价为二。';
+}
+['f','g'].forEach(q=>{
+ id(q+'match').onchange=render;
+ id(q+'sign').onclick=function(){this.setAttribute('aria-pressed',String(this.getAttribute('aria-pressed')!=='true'));render()};
+});
+id('expand').onclick=()=>{expanded=!expanded;render()};
+id('reset').onclick=()=>{expanded=false;['f','g'].forEach((q,i)=>{id(q+'match').value=i;id(q+'sign').setAttribute('aria-pressed','false')});render()};
+id('play').onclick=function(){playing=!playing;id('movie').src=playing?'tetrahedron.gif':'tetrahedron.png';this.textContent=playing?'返回首帧':'播放展开过程';this.setAttribute('aria-pressed',String(playing))};
+render();
+</script></body></html>

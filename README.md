@@ -2,6 +2,19 @@
 
 AI4MATH collects experimental mathematics research developed with AI. Each project provides its manuscript, computational checks and Lean verification scope.
 
+## Branching thresholds for cubic flows
+
+**Branching thresholds for cyclic and integer flows on cubic graphs**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.
+
+Proof completed December 12, 2026.
+
+After $k$ simultaneous truncations of $K_4$, cyclic and integer 4-flows have threshold $2\cdot3^k$ and Klein flows have threshold zero. On five-lane nanotubes of every length $k\ge2$, a prescribed matching survives every cycle move. The census compares the cyclic and Klein thresholds on 812 fullerenes.
+
+- **Manuscript** · [PDF](z4_flow_reconfig/z4_flow_reconfig.pdf) · [English](z4_flow_reconfig/z4_flow_reconfig.md) · [简体中文](z4_flow_reconfig/z4_flow_reconfig_CN.md) · [LaTeX](z4_flow_reconfig/z4_flow_reconfig.tex)
+- **Interactive guides** · [English](z4_flow_reconfig/guide.html) · [简体中文](z4_flow_reconfig/guide_CN.html). Extract the ZIP to compare two tetrahedron flows and expand every vertex into a triangle.
+- **Lean 4** · All 14 numbered results, including the cut implications and the all-length induction. [Sources](z4_flow_reconfig/lean/Z4.lean) · [Proof map and replay](z4_flow_reconfig/lean/README.md) · [Axiom audit](z4_flow_reconfig/lean/Audit.lean)
+- **Computations and release** · [C++20](z4_flow_reconfig/z4_fullerene_census_mt.cpp) · [Python](z4_flow_reconfig/verify_all_theorems.py) · [Data](z4_flow_reconfig/census.csv) · [Reproduction](z4_flow_reconfig/README.md) · [Project ZIP](z4_flow_reconfig/z4_flow_reconfig.zip). The census is independently computed outside Lean.
+
 ## Perfect matchings of fullerene nanotubes
 
 **Exact Alternating-Cycle Reconfiguration Thresholds for Perfect Matchings of Fullerene Nanotubes**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.
