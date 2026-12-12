@@ -12,6 +12,8 @@ __pycache__/
 # Verification executables built alongside their sources
 /z4_flow_reconfig/census
 /z4_flow_reconfig/reproduced.csv
+/snark_5cdc_reconfiguration/snark_5cdc_reconfig
+/snark_5cdc_reconfiguration/census
 /fullerene_pm_reconfiguration/fullerene_pm_reconfig
 /fullerene_pm_reconfiguration/pm
 /snark_cover_reconfiguration/cover_census
@@ -28,6 +30,9 @@ __pycache__/
 /z4_flow_reconfig/z4_flow_reconfig.log
 /z4_flow_reconfig/z4_flow_reconfig.out
 /z4_flow_reconfig/z4_flow_reconfig.xdv
+/snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.log
+/snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.out
+/snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.xdv
 /fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.log
 /fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.out
 /fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.xdv

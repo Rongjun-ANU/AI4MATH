@@ -1,0 +1,20 @@
+=== Snark & Cubic Graph 5-CDC Kempe Reconfiguration Exact C++17 Census ===
+Authors: Gemini 4 Neon, GPT 6.3 Astra and Igniz
+
+K_4                        |V|=4  |CDC_5/S_5|=2      |E(K_5)|=0      kappa=2  frozen=2  sizes=[1,1]
+Prism_3                    |V|=6  |CDC_5/S_5|=5      |E(K_5)|=1      kappa=4  frozen=3  sizes=[2,1,1,1]
+K_{3,3}                    |V|=6  |CDC_5/S_5|=8      |E(K_5)|=0      kappa=8  frozen=8  sizes=[1,1,1,1,1,1,1,1]
+Cube Q_3                   |V|=8  |CDC_5/S_5|=35     |E(K_5)|=54     kappa=1  frozen=0  sizes=[35]
+Petersen P_10              |V|=10 |CDC_5/S_5|=50     |E(K_5)|=60     kappa=2  frozen=0  sizes=[25,25]
+Trunc_0(P_10) [= J_3]      |V|=12 |CDC_5/S_5|=150    |E(K_5)|=230    kappa=4  frozen=0  sizes=[50,50,25,25]
+Trunc_5(Trunc_0(P_10))     |V|=14 |CDC_5/S_5|=450    |E(K_5)|=856    kappa=8  frozen=0  sizes=[100,100,50,50,50,50,25,25]
+Blanusa 1 (n=18)           |V|=18 |CDC_5/S_5|=9476   |E(K_5)|=18654  kappa=6  frozen=0  sizes=[4688,4688,25,25,25,25]
+Blanusa 2 (n=18)           |V|=18 |CDC_5/S_5|=9314   |E(K_5)|=21689  kappa=4  frozen=0  sizes=[5346,3964,2,2]
+Flower J_5 (n=20)          |V|=20 |CDC_5/S_5|=44184  |E(K_5)|=112920 kappa=6  frozen=4  sizes=[22090,22090,1,1,1,1]
+S20_1 (B1: 1-2, 0-12)      |V|=20 |CDC_5/S_5|=35478  |E(K_5)|=89765  kappa=10 frozen=0  sizes=[17651,17625,34,29,29,29,29,25,25,2]
+S20_2 (B1: 0-12, 1-13)     |V|=20 |CDC_5/S_5|=36308  |E(K_5)|=103492 kappa=10 frozen=0  sizes=[18004,18004,50,50,50,50,25,25,25,25]
+S20_3 (B2: 1-2, 0-12)      |V|=20 |CDC_5/S_5|=33432  |E(K_5)|=83124  kappa=52 frozen=0  sizes=[15950,15950,50,50,50,50,50,50,50,50,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,29,25,25,25,25,25,25,25,25,2,2]
+S20_4 (B2: 0-5, 1-13)      |V|=20 |CDC_5/S_5|=35500  |E(K_5)|=94326  kappa=4  frozen=0  sizes=[19657,15839,2,2]
+S20_5 (B2: 1-6, 0-12)      |V|=20 |CDC_5/S_5|=36778  |E(K_5)|=115589 kappa=3  frozen=0  sizes=[20300,16476,2]
+
+[SELF-TEST PASSED] All 15 cubic/Snark 5-CDC Kempe reconfiguration assertions verified.

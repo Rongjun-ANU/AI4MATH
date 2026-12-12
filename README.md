@@ -15,6 +15,19 @@ After $k$ simultaneous truncations of $K_4$, cyclic and integer 4-flows have thr
 - **Lean 4** · All 14 numbered results, including the cut implications and the all-length induction. [Sources](z4_flow_reconfig/lean/Z4.lean) · [Proof map and replay](z4_flow_reconfig/lean/README.md) · [Axiom audit](z4_flow_reconfig/lean/Audit.lean)
 - **Computations and release** · [C++20](z4_flow_reconfig/z4_fullerene_census_mt.cpp) · [Python](z4_flow_reconfig/verify_all_theorems.py) · [Data](z4_flow_reconfig/census.csv) · [Reproduction](z4_flow_reconfig/README.md) · [Project ZIP](z4_flow_reconfig/z4_flow_reconfig.zip). The census is independently computed outside Lean.
 
+## Kempe reconfiguration of 5-cycle double covers
+
+**Kempe Reconfiguration of 5-Cycle Double Covers on Snarks: Petersen Subdivisions, Exact Truncation Doubling, and Frozen Embeddings**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.
+
+Proof completed December 12, 2026.
+
+The Petersen graph has 50 unordered five-colour cycle double covers. Their switch graph consists of two disjoint subdivisions of the Petersen graph, and every switch between distinct states reverses orientability. When a cubic graph has no four-colour cycle double cover, replacing a vertex by a triangle splits each component of size $s$ into components of sizes $s$ and $2s$. The census covers 15 graphs, including all six non-trivial snarks of order 20.
+
+- **Manuscript** · [PDF](snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.pdf) · [English](snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.md) · [简体中文](snark_5cdc_reconfiguration/snark_5cdc_reconfiguration_CN.md) · [LaTeX source](snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.tex)
+- **Interactive guides (HTML)** · [English](snark_5cdc_reconfiguration/guide.html) · [简体中文](snark_5cdc_reconfiguration/guide_CN.html) · [Switch animation](snark_5cdc_reconfiguration/petersen_switch.gif). Extract the ZIP to try all 50 states and explore repeated triangle expansions.
+- **Lean 4 formalization** · Theorems 2.1, 3.1 and 4.1 and Corollary 4.2 are proved in the incidence and circuit model. Lean verifies all 15 census rows, the four Blanuša 1 subdivisions and the complete frozen flower orbit. The surface names and the external count of order-20 snarks use classical surface classification and Brinkmann et al., respectively. [Sources](snark_5cdc_reconfiguration/lean/FiveCDC.lean) · [Theorem map](snark_5cdc_reconfiguration/lean/README.md) · [Axiom audit](snark_5cdc_reconfiguration/lean/Audit.lean) · [Kernel replay](snark_5cdc_reconfiguration/lean/Replay.lean)
+- **Programs and release** · [C++17 census](snark_5cdc_reconfiguration/snark_5cdc_reconfig.cpp) · [Python verifier](snark_5cdc_reconfiguration/verify_snark_5cdc.py) · [Component sizes](snark_5cdc_reconfiguration/census.txt) · [Reproduction instructions](snark_5cdc_reconfiguration/README.md) · [Complete project (ZIP)](snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.zip)
+
 ## Perfect matchings of fullerene nanotubes
 
 **Exact Alternating-Cycle Reconfiguration Thresholds for Perfect Matchings of Fullerene Nanotubes**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.
