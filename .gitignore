@@ -10,6 +10,8 @@ __pycache__/
 *.ilean
 
 # Verification executables built alongside their sources
+/snark_sum_free_rank_bounds/engine
+/snark_sum_free_rank_bounds/snark_sum_free_rank_bounds_engine
 /z4_flow_reconfig/census
 /z4_flow_reconfig/reproduced.csv
 /snark_5cdc_reconfiguration/snark_5cdc_reconfig
@@ -26,6 +28,9 @@ __pycache__/
 /parity_tunneling_spectral/Fullerenes_[0-9][0-9]
 
 # TeX intermediates
+/snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.log
+/snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.out
+/snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.xdv
 /z4_flow_reconfig/z4_flow_reconfig.aux
 /z4_flow_reconfig/z4_flow_reconfig.log
 /z4_flow_reconfig/z4_flow_reconfig.out

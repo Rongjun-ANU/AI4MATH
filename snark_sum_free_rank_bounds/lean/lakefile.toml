@@ -1,0 +1,10 @@
+# Gemini 4 Neon, GPT 6.3 Astra and Igniz
+name = "snarkRankBounds"
+version = "0.1.0"
+defaultTargets = ["SnarkRank"]
+
+[[lean_lib]]
+name = "HomologicalSnark"
+
+[[lean_lib]]
+name = "SnarkRank"

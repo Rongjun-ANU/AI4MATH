@@ -1,0 +1,41 @@
+import SnarkRank.FirstRank
+import SnarkRank.FactorMasks
+/-! Certificates for the incidence lists in Table 1.
+Gemini 4 Neon, GPT 6.3 Astra and Igniz. December 13, 2026. -/
+namespace SnarkRank.Search
+open HomologicalSnark Presentation Census Packed
+set_option synthInstance.maxSize 512
+set_option maxRecDepth 32000
+set_option maxHeartbeats 20000000
+set_option Elab.async false
+
+def frameTG3 : Frame 36 :=
+  ⟨[(32,467),(33,2784),(34,283),(30,3229),(20,2272),(19,85),(28,2731),(31,363),(8,118),(35,1622),(18,1015),(16,431)],
+   [(0,[40717635542,64205737820,65983688540,65984122716,65984386413,65984620922]),
+    (1,[48832952221,64007946076,64205737820,65983688540,65984122610,65984386413,65984620922]),
+    (2,[64007946076,64205737820,68024774492]),
+    (3,[46094999026,64007946076,64205737820,65984386413,67064225628]),
+    (4,[40717635542,46094999026,65983688540,65984122610,65984122716,67064225628,68024774492]),
+    (5,[40717635542,48832952221,64007946076,65984122716,65984620922]),
+    (6,[46094999026,64007946076,65984122610,65984122716,65984386413,67064225628]),
+    (7,[48832952221,65983688540,65984122610,65984122716,65984386413,65984620922,68024774492]),
+    (8,[64205737820,65984620922,68024774492]),
+    (9,[40717635542,48832952221,65984122716,65984386413]),
+    (10,[40717635542,65984122716,65984386413,67064225628]),
+    (11,[40717635542,46094999026,65984122716,65984620922,67064225628,68024774492])]⟩
+
+theorem girthTG3 : simpleGirth TG3 3 := by decide +kernel
+
+theorem coordTG3 : checkFrame (masksTG3.map (BitVec.ofNat 36)) 12 frameTG3 := by decide +kernel
+
+theorem receiptTG3 : Receipt TG3 frameTG3 12 50 242 10 398 [(44,3),(47,4),(48,57),(49,18),(50,316)] := by
+  refine ⟨factorsOKTG3,by rw [enumTG3]; exact coordTG3,by decide,?_⟩
+  unfold Packed.census
+  rw [enumTG3]
+  unfold report
+  apply Packed.finish [44,47,48,49,50]
+  · decide
+  · decide
+  · decide +kernel
+
+end SnarkRank.Search

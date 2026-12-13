@@ -2,6 +2,19 @@
 
 AI4MATH collects experimental mathematics research developed with AI. Each project provides its manuscript, computational checks and Lean verification scope.
 
+## Homological sum-free rank bounds on snarks
+
+**Bounded and Unbounded Homological Sum-Free Obstructions on Snarks**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.
+
+Proof completed December 13, 2026.
+
+How many bits preserve the obstruction to a three-edge-coloring? The two Blanuša families have ranks 4 and 5 at $k=2$, then 5 and 6 for every $k\ge 3$. The Goldberg graph on $8k$ vertices has rank at least $k$ for odd $k\ge 5$. A different construction gives rings of rank at most 5 with arbitrarily large oddness and resistance.
+
+- **Manuscript** · [PDF](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.pdf) · [English](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.md) · [简体中文](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds_CN.md) · [LaTeX](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.tex)
+- **Interactive guides** · [English](snark_sum_free_rank_bounds/interactive_guide_snark_sum_free_rank_bounds.html) · [简体中文](snark_sum_free_rank_bounds/interactive_guide_snark_sum_free_rank_bounds_CN.html). Extract the ZIP and open either guide offline to test a one-bit encoding on the Petersen graph and explore all 17 census rows.
+- **Lean 4** · The proofs include the exact census of 954 optimal kernels across 15 snarks and two four-poles. [Sources](snark_sum_free_rank_bounds/lean/SnarkRank.lean) · [Proof map](snark_sum_free_rank_bounds/lean/README.md) · [Axiom audit](snark_sum_free_rank_bounds/lean/Audit.lean) · [Kernel replay](snark_sum_free_rank_bounds/lean/Replay.lean)
+- **Computations and release** · [C++17](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds_engine.cpp) · [Python](snark_sum_free_rank_bounds/verify_snark_sum_free_rank_bounds.py) · [Reproduction](snark_sum_free_rank_bounds/README.md) · [Checksums](snark_sum_free_rank_bounds/SHA256SUMS) · [Project ZIP](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.zip)
+
 ## Branching thresholds for cubic flows
 
 **Branching thresholds for cyclic and integer flows on cubic graphs**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.
