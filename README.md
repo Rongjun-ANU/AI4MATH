@@ -5,22 +5,36 @@ At **AI4MATH**, we work with AI to explore mathematical questions, test conjectu
 
 <a name="catalogue"></a>
 
-## Series 01 · Graph theory 图论
+## Series 01 · Colorings, reconfiguration and homology of cubic graphs<br><span lang="zh-Hans">立方图的着色、重构与同调</span>
 
 <details>
-<summary><strong>From the Four Color Problem to fullerenes and Kempe chains</strong> · 从四色猜想到富勒烯与坎普链</summary>
+<summary><strong>Where the Four Color Problem led us</strong>　<span lang="zh-Hans">从四色猜想出发，我们想研究什么？</span></summary>
 
-The Four Color Theorem answers a question about coloring maps. Tait gave an equivalent formulation for bridgeless plane cubic graphs, including fullerenes. We can color their edges with three colors so that each vertex meets one edge of each color. **Can we get from one Tait coloring to any other by swapping colors along Kempe chains?**
+We started with the **Four Color Problem**. Can we color any planar map with at most four colors so that regions sharing an edge have different colors? The Four Color Theorem says yes. We wanted to understand **how the colorings are connected**. Can we get from one coloring to any other by a sequence of local changes, keeping every intermediate coloring valid?
 
-四色定理回答了给地图着色的问题。泰特把它转化为一个等价的边着色问题。对任意无桥平面立方图，包括富勒烯图，都能用三种颜色给边着色，使每个顶点的三条边颜色各不相同。**从一种这样的泰特着色出发，每次沿一条坎普链交换两种颜色，能到达其余所有着色吗？**
+我们的研究从**四色猜想**开始。给任意一幅平面地图着色，要求共用一条边的区域颜色不同，四种颜色够不够？四色定理给出了肯定的答案。我们想进一步研究**不同着色之间的联系**。从一种合法着色出发，如果每次只做局部调整，并且每一步都满足着色规则，能否得到任意另一种合法着色？
 
-> In diagram A, turquoise and coral alternate around a hexagon. Swapping them leaves all six yellow edges in place. Each vertex still sees three different colors. This is a Kempe move.
->
-> 图 A 中，六边形的边交替着青色和珊瑚色。沿这个圈交换两种颜色，六条黄色的边保持不变，每个顶点仍有三种颜色。这就是一次坎普变换。
+Tait’s equivalent formulation of the Four Color Problem asks whether every bridgeless plane **cubic graph**, including every fullerene, admits a **Tait coloring**. The three edges at each vertex must have three different colors. We began by studying how to change these colorings. Two observations led us further. Each color forms a perfect matching, and each pair forms a **2-factor**, a collection of alternating cycles that visit every vertex exactly once.
 
-**Can we connect all Tait colorings of every fullerene with at most six branching vertices per move?** [A1](#plane-cubic-graphs-and-fullerenes) poses the conjecture. [A3](#parity-tunneling-and-kempe-spectral-gaps) found that six suffices for all 5,770 fullerene isomers through C₆₀. The general case remains open.
+泰特把四色猜想转化成了一个等价的边着色问题。对于包括富勒烯图在内的任意无桥平面**立方图**，能否只用三种颜色给边着色，使每个顶点上的三条边颜色各不相同？我们先研究这样的**泰特着色**如何相互转化。单看一种颜色，这些边构成一个完美匹配。任选两种颜色，它们的边组成一组交错圈，每个顶点恰好在其中一个圈上。这就是一个 **2-因子**。沿着这两条线索，我们又提出了下面几组问题。
 
-**对任意富勒烯，若每一步至多允许六个顶点分叉，能否连通所有泰特着色？** [A1](#plane-cubic-graphs-and-fullerenes) 提出了这个猜想，[A3](#parity-tunneling-and-kempe-spectral-gaps) 验证了 C₆₀ 及以下全部 5,770 个富勒烯异构体都满足这个上界。一般情形仍有待证明。
+**A · How can we move between colorings?　着色之间如何转化？**
+
+In diagram A, swapping turquoise and coral around the hexagon leaves the yellow edges fixed. When such Kempe moves cannot connect two colorings, how many vertices must we allow to change all three incident edge colors at once? [A1](#plane-cubic-graphs-and-fullerenes) conjectures that six per move suffice for every fullerene. [A3](#parity-tunneling-and-kempe-spectral-gaps) verified this for all 5,770 isomers through C₆₀. On toroidal fullerenes, [A2](#toroidal-fullerenes) shows that the number can grow without bound.
+
+在图 A 中，沿六边形交换青色和珊瑚色，黄色的边保持不变。若只靠这样的坎普换色无法连通所有着色，一步之内至少要允许多少个顶点的三条边同时换色？[A1](#plane-cubic-graphs-and-fullerenes) 猜想，对任意富勒烯，每步允许六个顶点分叉就够了。[A3](#parity-tunneling-and-kempe-spectral-gaps) 验证了 C₆₀ 及以下全部 5,770 种富勒烯异构体都满足这个上界。[A2](#toroidal-fullerenes) 则发现，在环面上，所需的分叉数可以任意大。
+
+**B · What else can we reconfigure?　还有哪些结构可以重构？**
+
+When we flip a matching along alternating cycles, how short can we keep those cycles and still connect all perfect matchings? [B1](#perfect-matchings-of-fullerene-nanotubes) gives exact thresholds for two families of fullerene nanotubes. On snarks, [B2](#perfect-matching-covers-of-flower-snarks) studies exchanges between perfect-matching covers and [B3](#kempe-reconfiguration-of-5-cycle-double-covers) studies switches between five-color cycle double covers. Label the three colors with the nonzero elements of the Klein four-group and a Tait coloring becomes a flow. [B4](#branching-thresholds-for-cubic-flows) compares the branching thresholds for these flows, cyclic 4-flows and integer 4-flows.
+
+要连通所有完美匹配，至少要允许翻转多长的交错圈？[B1](#perfect-matchings-of-fullerene-nanotubes) 给出了两类富勒烯纳米管的精确阈值。对于斯纳克图，[B2](#perfect-matching-covers-of-flower-snarks) 研究完美匹配覆盖之间的交换，[B3](#kempe-reconfiguration-of-5-cycle-double-covers) 研究五色圈双覆盖之间的切换。用克莱因四元群的三个非零元素分别表示三种颜色，泰特着色就给出了一个流。[B4](#branching-thresholds-for-cubic-flows) 比较了这种流与循环群 4-流、整数 4-流的分叉阈值。
+
+**C · What can homology tell us about colorings?　同调与着色有何关系？**
+
+The three 2-factors cover each edge twice, so their homology classes sum to zero modulo two. In the projective-plane embedding of the Petersen graph, every 2-factor has the same nonzero class. Three copies cannot sum to zero, ruling out a Tait coloring [C1](#homological-obstructions-to-tait-colorings). [C2](#homological-sum-free-rank-bounds-on-snarks) studies the minimum dimension needed to detect this obstruction in families of snarks. [C3](#foam-homology-of-fullerenes-and-surface-embedded-webs) compares coloring counts with foam homology. The dodecahedron has 60 Tait colorings, while its ordinary foam space has dimension 58.
+
+三个 2-因子恰好将每条边覆盖两次，因此它们的模二同调类之和为零。彼得森图嵌入射影平面后，所有 2-因子都代表同一个非零同调类。这个同调类相加三次不可能为零，[C1](#homological-obstructions-to-tait-colorings) 由此排除了泰特着色。[C2](#homological-sum-free-rank-bounds-on-snarks) 研究在不同的斯纳克图族中，检测这种障碍所需的最小维数。[C3](#foam-homology-of-fullerenes-and-surface-embedded-webs) 将着色数与泡沫同调联系起来。正十二面体有 60 种泰特着色，而它的普通泡沫态空间维数为 58。
 
 </details>
 
