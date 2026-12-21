@@ -38,6 +38,19 @@ The three 2-factors cover each edge twice, so their homology classes sum to zero
 
 </details>
 
+<details>
+<summary><strong>How to verify a result</strong>　<span lang="zh-Hans">如何核对证明与复现计算？</span></summary>
+
+Each paper’s **Proof map** lists the Lean statements and their hypotheses. In [A2](toroidal_tait_reconfig/lean/README.md), Lean proves eight of the nine numbered results in full. For Theorem 2.2, a geometric construction for arbitrary embeddings remains to be formalized. In [C3](jflat_foam_fullerenes/lean/README.md), the dimension results in Lean rely on explicit geometric and evaluation hypotheses.
+
+展开论文，点击**定理对照表**，可按定理编号查阅 Lean 中的命题及其假设。[A2](toroidal_tait_reconfig/lean/README.md) 的九项编号结果中，Lean 已完整证明八项。定理 2.2 对一般嵌入所需的几何构造仍待形式化。[C3](jflat_foam_fullerenes/lean/README.md) 中，Lean 在明确的几何与求值假设下证明了维数结论。
+
+To **reproduce a finite check**, unpack the B4 ZIP, enter the `z4_flow_reconfig` directory and run `python3 verify_all_theorems.py` with Python 3.10 or later. This tests 5,643 pairs of flows on small graphs and checks selected statistics from the census of 812 fullerenes. The [B4 project notes](z4_flow_reconfig/README.md) explain how to recompute the thresholds for every graph.
+
+要**复现一次有限计算**，请解压 B4 的 ZIP，进入 `z4_flow_reconfig` 目录，用 Python 3.10 或更高版本运行 `python3 verify_all_theorems.py`。程序会检查小图上的 5,643 对流，并核对 812 张富勒烯图的部分普查统计。要逐图重算阈值，请参阅 [B4 项目说明](z4_flow_reconfig/README.md)。
+
+</details>
+
 <table>
   <tr>
     <td align="center" valign="top" width="33%">
@@ -198,7 +211,8 @@ Lean 从带编号的关联关系和经过验证的有限证书出发，证明了
 
 - [Lean sources](fullerene_pm_reconfiguration/lean/Fullerene.lean) · [Proof map · 定理对照表](fullerene_pm_reconfiguration/lean/README.md) · [Axiom audit](fullerene_pm_reconfiguration/lean/Audit.lean)
 - [C++17](fullerene_pm_reconfiguration/fullerene_pm_reconfig.cpp) · [Python verifier](fullerene_pm_reconfiguration/verify_pm_reconfig.py) · [Component sizes](fullerene_pm_reconfiguration/census.txt)
-- [LaTeX](fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.tex) · [Project notes · 项目说明](fullerene_pm_reconfiguration/README.md)
+- [Matching flip · 匹配翻转动画](fullerene_pm_reconfiguration/assets/flip.gif) · [Flip diagram · 翻转示意图](fullerene_pm_reconfiguration/assets/flip.png)
+- [LaTeX](fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.tex) · [Project notes · 项目说明](fullerene_pm_reconfiguration/README.md) · [File checksums · 文件校验和](fullerene_pm_reconfiguration/SHA256SUMS)
 
 </details>
 </td>
@@ -232,6 +246,7 @@ Lean 从图的关联关系证明了全部五项编号结果，涵盖两种变换
 
 - [Lean sources](snark_cover_reconfiguration/lean/SnarkCovers.lean) · [Proof map · 定理对照表](snark_cover_reconfiguration/lean/README.md) · [Axiom audit](snark_cover_reconfiguration/lean/Audit.lean)
 - [C++17](snark_cover_reconfiguration/cover_census.cpp) · [Python verifier](snark_cover_reconfiguration/verify_covers.py) · [Component sizes](snark_cover_reconfiguration/census.txt)
+- [Swapping labels A and C · 标号 A 与 C 的交换动画](snark_cover_reconfiguration/rail_swaps.gif) · [Final configuration · 交换结果图](snark_cover_reconfiguration/rail_result.png)
 - [LaTeX](snark_cover_reconfiguration/flower_snark_covers.tex) · [Project notes · 项目说明](snark_cover_reconfiguration/README.md)
 
 </details>
@@ -266,7 +281,7 @@ Lean 在关联关系与回路模型中证明了定理 2.1、3.1、4.1 和推论 
 
 - [Lean sources](snark_5cdc_reconfiguration/lean/FiveCDC.lean) · [Proof map · 定理对照表](snark_5cdc_reconfiguration/lean/README.md) · [Axiom audit](snark_5cdc_reconfiguration/lean/Audit.lean) · [Kernel replay](snark_5cdc_reconfiguration/lean/Replay.lean)
 - [Switch animation · 切换动画](snark_5cdc_reconfiguration/petersen_switch.gif) · [C++17](snark_5cdc_reconfiguration/snark_5cdc_reconfig.cpp) · [Python verifier](snark_5cdc_reconfiguration/verify_snark_5cdc.py) · [Component sizes](snark_5cdc_reconfiguration/census.txt)
-- [LaTeX](snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.tex) · [Project notes · 项目说明](snark_5cdc_reconfiguration/README.md)
+- [LaTeX](snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.tex) · [Project notes · 项目说明](snark_5cdc_reconfiguration/README.md) · [File checksums · 文件校验和](snark_5cdc_reconfiguration/SHA256SUMS)
 
 </details>
 </td>
@@ -300,6 +315,7 @@ Lean 证明了全部 14 项编号结果，包括由割得到的推论和对管�
 
 - [Lean sources](z4_flow_reconfig/lean/Z4.lean) · [Proof map · 定理对照表](z4_flow_reconfig/lean/README.md) · [Axiom audit](z4_flow_reconfig/lean/Audit.lean)
 - [C++20](z4_flow_reconfig/z4_fullerene_census_mt.cpp) · [Python verifier](z4_flow_reconfig/verify_all_theorems.py) · [Census data](z4_flow_reconfig/census.csv)
+- [Triangle expansion · 三角形展开动画](z4_flow_reconfig/tetrahedron.gif) · [Tetrahedron diagram · 四面体展开示意图](z4_flow_reconfig/tetrahedron.png)
 - [LaTeX](z4_flow_reconfig/z4_flow_reconfig.tex) · [Project notes · 项目说明](z4_flow_reconfig/README.md)
 
 </details>
@@ -375,7 +391,7 @@ Lean 逐项验证了 15 张斯纳克图和两个四极片段的精确枚举结�
 
 - [Lean sources](snark_sum_free_rank_bounds/lean/SnarkRank.lean) · [Proof map · 定理对照表](snark_sum_free_rank_bounds/lean/README.md) · [Axiom audit](snark_sum_free_rank_bounds/lean/Audit.lean) · [Kernel replay](snark_sum_free_rank_bounds/lean/Replay.lean)
 - [C++17](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds_engine.cpp) · [Python verifier](snark_sum_free_rank_bounds/verify_snark_sum_free_rank_bounds.py)
-- [LaTeX](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.tex) · [Project notes · 项目说明](snark_sum_free_rank_bounds/README.md) · [File checksums](snark_sum_free_rank_bounds/SHA256SUMS)
+- [LaTeX](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.tex) · [Project notes · 项目说明](snark_sum_free_rank_bounds/README.md) · [File checksums · 文件校验和](snark_sum_free_rank_bounds/SHA256SUMS)
 
 </details>
 </td>
@@ -409,7 +425,8 @@ The Lean formalization is partial. It proves the dimension arguments under expli
 
 - [Lean sources](jflat_foam_fullerenes/lean/JFlat.lean) · [Proof map · 定理对照表](jflat_foam_fullerenes/lean/README.md) · [Axiom audit](jflat_foam_fullerenes/lean/Audit.lean) · [Kernel replay](jflat_foam_fullerenes/lean/Replay.lean)
 - [C++17](jflat_foam_fullerenes/jflat_foam_engine.cpp) · [Python verifier](jflat_foam_fullerenes/verify_jflat_theorems.py) · [Four-by-four minor](jflat_foam_fullerenes/supplement/marked_minor.py) · [Reproduction instructions](jflat_foam_fullerenes/supplement/README.md)
-- [LaTeX](jflat_foam_fullerenes/jflat_foam_fullerenes.tex) · [Project notes · 项目说明](jflat_foam_fullerenes/README.md) · [ZIP checksum](jflat_foam_fullerenes/jflat_foam_fullerenes.zip.sha256) · [File checksums](jflat_foam_fullerenes/SHA256SUMS)
+- [Two-color circuit on the dodecahedron · 正十二面体上的双色回路动画](jflat_foam_fullerenes/assets/dodecahedron.gif)
+- [LaTeX](jflat_foam_fullerenes/jflat_foam_fullerenes.tex) · [Project notes · 项目说明](jflat_foam_fullerenes/README.md) · [ZIP checksum · 压缩包校验和](jflat_foam_fullerenes/jflat_foam_fullerenes.zip.sha256) · [File checksums · 文件校验和](jflat_foam_fullerenes/SHA256SUMS)
 
 </details>
 </td>
@@ -417,5 +434,8 @@ The Lean formalization is partial. It proves the dimension arguments under expli
 <td valign="top"><a href="jflat_foam_fullerenes/jflat_foam_fullerenes.zip">ZIP</a></td>
 </tr>
 </table>
+
+Found an error? [Open a GitHub issue](https://github.com/Rongjun-ANU/AI4MATH/issues) with the paper ID and the theorem number or command you ran.<br>
+如发现问题，欢迎[在 GitHub 上反馈](https://github.com/Rongjun-ANU/AI4MATH/issues)，请注明论文编号及相关定理编号或运行的命令。
 
 [↑ Top · 返回页首](#ai4math)　[↑ Catalogue · 论文目录](#catalogue)
