@@ -7,6 +7,7 @@ layout: none
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI4MATH · Paper catalogue · 论文目录</title>
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/ai4math.svg' | relative_url }}#svgView(viewBox(779,0,300,300))">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <style>
     .markdown-body > details { margin-bottom: 1rem; }
@@ -48,6 +49,7 @@ layout: none
 
     {% comment %}Keep guides and downloads on Pages. GitHub renders manuscripts
     with formulas and provides a browser for source files and directories.{% endcomment %}
+    {%- assign branch = site.github.default_branch | default: 'main' -%}
     {%- assign parts = catalogue | split: 'href="' -%}
     {{- parts | first -}}
     {%- for part in parts offset:1 -%}
@@ -60,7 +62,7 @@ layout: none
       {%- unless start == '#' or start == '/' or href contains ':' or ext == 'html' or ext == 'pdf' or ext == 'zip' -%}
         {%- assign view = 'blob' -%}
         {%- if end == '/' -%}{%- assign view = 'tree' -%}{%- endif -%}
-        {%- capture prefix -%}{{ site.github.repository_url }}/{{ view }}/{{ site.github.default_branch }}/{%- endcapture -%}
+        {%- capture prefix -%}{{ site.github.repository_url }}/{{ view }}/{{ branch }}/{%- endcapture -%}
       {%- endunless -%}
       href="{{ prefix }}{{ part }}
     {%- endfor -%}
