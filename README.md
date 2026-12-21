@@ -51,6 +51,24 @@ To **reproduce a finite check**, unpack the B4 ZIP, enter the `z4_flow_reconfig`
 
 </details>
 
+<details>
+<summary><strong>How to cite this work</strong>　<span lang="zh-Hans">如何引用本项目及论文？</span></summary>
+
+**Project citation · 项目引用**
+
+Igniz (2026). *AI4MATH*. GitHub. [https://github.com/Rongjun-ANU/AI4MATH](https://github.com/Rongjun-ANU/AI4MATH)<br>
+[Citation file · 项目引用文件 (CFF)](CITATION.cff)
+
+**Paper citations · 论文引用**
+
+Select Cite beside a paper to copy its reference or download its BibTeX entry. Each entry preserves the original byline and identifies the AI models.
+
+点击论文旁的 Cite，即可复制参考文献或下载该篇论文的 BibTeX 条目。每条记录均保留原文署名及顺序，并注明其中的 AI 模型。
+
+[All papers in BibTeX · 全部论文的 BibTeX 条目](CITATIONS.bib)
+
+</details>
+
 <table>
   <tr>
     <td align="center" valign="top" width="33%">
@@ -65,8 +83,8 @@ To **reproduce a finite check**, unpack the B4 ZIP, enter the `z4_flow_reconfig`
   </tr>
 </table>
 
-Select a title for results, guides and code. **PDF** opens the paper directly. **ZIP** includes the offline guides.<br>
-点击题名展开主要结果、交互导读与代码。点击 **PDF** 直接阅读论文，解压 **ZIP** 后可在浏览器中打开离线导读。
+Select a title for results, guides and code. **PDF** opens the paper. **ZIP** includes the offline guides. **Cite** opens the citation and BibTeX.<br>
+点击题名展开主要结果、交互导读与代码。点击 **PDF** 阅读论文，下载 **ZIP** 获取离线导读，点击 **Cite** 引用论文或下载 BibTeX 条目。
 
 <a name="results"></a>
 
@@ -108,6 +126,7 @@ Lean 覆盖第 2 至 6 节的十项编号结果。命题 6.1 引用 Harry Wang �
 </td>
 <td valign="top"><a href="Tait_Reconfig/Branching_Complexity_of_Tait_Coloring_Reconfiguration_on_Plane_Cubic_Graphs_and_Fullerenes.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="Tait_Reconfig/Branching_Complexity_of_Tait_Coloring_Reconfiguration_on_Plane_Cubic_Graphs_and_Fullerenes.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-A1" title="Cite A1 · 引用 A1">Cite</a></td>
 </tr>
 <tr>
 <td width="100%" valign="top">
@@ -142,6 +161,7 @@ Lean fully proves eight of the nine numbered results and checks all 35 escape co
 </td>
 <td valign="top"><a href="toroidal_tait_reconfig/toroidal_tait_reconfiguration.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="toroidal_tait_reconfig/toroidal_tait_reconfig.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-A2" title="Cite A2 · 引用 A2">Cite</a></td>
 </tr>
 <tr>
 <td width="100%" valign="top">
@@ -176,6 +196,7 @@ Lean 验证了第 3、4 节的八项编号结果。谱隙上界适用于五重�
 </td>
 <td valign="top"><a href="parity_tunneling_spectral/parity_tunneling_spectral.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="parity_tunneling_spectral/parity_tunneling_spectral.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-A3" title="Cite A3 · 引用 A3">Cite</a></td>
 </tr>
 </table>
 
@@ -218,6 +239,7 @@ Lean 从带编号的关联关系和经过验证的有限证书出发，证明了
 </td>
 <td valign="top"><a href="fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-B1" title="Cite B1 · 引用 B1">Cite</a></td>
 </tr>
 <tr>
 <td width="100%" valign="top">
@@ -253,6 +275,7 @@ Lean 从图的关联关系证明了全部五项编号结果，涵盖两种变换
 </td>
 <td valign="top"><a href="snark_cover_reconfiguration/flower_snark_covers.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="snark_cover_reconfiguration/snark_cover_reconfiguration.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-B2" title="Cite B2 · 引用 B2">Cite</a></td>
 </tr>
 <tr>
 <td width="100%" valign="top">
@@ -287,6 +310,7 @@ Lean 在关联关系与回路模型中证明了定理 2.1、3.1、4.1 和推论 
 </td>
 <td valign="top"><a href="snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-B3" title="Cite B3 · 引用 B3">Cite</a></td>
 </tr>
 <tr>
 <td width="100%" valign="top">
@@ -322,6 +346,7 @@ Lean 证明了全部 14 项编号结果，包括由割得到的推论和对管�
 </td>
 <td valign="top"><a href="z4_flow_reconfig/z4_flow_reconfig.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="z4_flow_reconfig/z4_flow_reconfig.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-B4" title="Cite B4 · 引用 B4">Cite</a></td>
 </tr>
 </table>
 
@@ -363,6 +388,7 @@ Lean 验证了定理 3.1、4.1 和 5.1。有关障碍的结论覆盖所有胞腔
 </td>
 <td valign="top"><a href="homological_snark/homological_snark_obstructions.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="homological_snark/homological_snark.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-C1" title="Cite C1 · 引用 C1">Cite</a></td>
 </tr>
 <tr>
 <td width="100%" valign="top">
@@ -397,6 +423,7 @@ Lean 逐项验证了 15 张斯纳克图和两个四极片段的精确枚举结�
 </td>
 <td valign="top"><a href="snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-C2" title="Cite C2 · 引用 C2">Cite</a></td>
 </tr>
 <tr>
 <td width="100%" valign="top">
@@ -432,6 +459,7 @@ The Lean formalization is partial. It proves the dimension arguments under expli
 </td>
 <td valign="top"><a href="jflat_foam_fullerenes/jflat_foam_fullerenes.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="jflat_foam_fullerenes/jflat_foam_fullerenes.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-C3" title="Cite C3 · 引用 C3">Cite</a></td>
 </tr>
 </table>
 

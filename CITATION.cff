@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: AI4MATH
+authors:
+  - name: Igniz
+message: >-
+  Cite AI4MATH as a project using the reference below. For a result from a
+  particular paper, use that paper's entry in CITATIONS.bib.
+repository-code: https://github.com/Rongjun-ANU/AI4MATH
+url: https://rongjun-anu.github.io/AI4MATH/
+license-url: https://github.com/Rongjun-ANU/AI4MATH/blob/main/LICENSE
+preferred-citation:
+  type: generic
+  title: AI4MATH
+  authors:
+    - name: Igniz
+  year: 2026
+  publisher:
+    name: GitHub
+  url: https://github.com/Rongjun-ANU/AI4MATH

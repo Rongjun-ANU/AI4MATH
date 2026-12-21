@@ -124,11 +124,37 @@ layout: none
   <main class="catalogue">
     {{ sections[0] }}
   </main>
+  {% comment %}The same records serve as plain #cite-… targets without JavaScript
+  and supply the exact text for the citation dialog and its downloads.
+  Use quoted BibTeX name and title fields to keep braces literal in Liquid.{% endcomment %}
+  {%- capture bibliography -%}{% include_relative CITATIONS.bib %}{%- endcapture -%}
+  {%- assign records = bibliography | split: '@misc{' -%}
+  {%- for record in records offset:1 -%}
+    {%- assign key = record | split: ',' | first | remove_first: 'AI4MATH-' -%}
+    <pre class="bib-source" id="cite-{{ key | escape }}">{{ record | strip | prepend: '@misc{' | escape }}</pre>
+  {%- endfor -%}
+  <dialog id="citation" aria-labelledby="citation-title">
+    <form method="dialog">
+      <h2 id="citation-title">Cite <bdi></bdi> <span lang="zh-Hans">引用论文</span></h2>
+      <button autofocus aria-label="Close · 关闭">×</button>
+    </form>
+    <div class="citation-body">
+      <p id="reference"></p>
+      <button type="button" data-copy="reference">Copy citation · <span lang="zh-Hans">复制引用</span></button>
+      <h3>BibTeX <span lang="zh-Hans">引用条目</span></h3>
+      <pre id="bibtex" tabindex="0" aria-label="BibTeX"></pre>
+      <div class="citation-actions">
+        <button type="button" data-copy="bibtex">Copy BibTeX · <span lang="zh-Hans">复制条目</span></button>
+        <a download>Download .bib · <span lang="zh-Hans">下载</span></a>
+      </div>
+      <p role="status"></p>
+    </div>
+  </dialog>
   <footer>
     {{ sections[1] }}
   </footer>
   <script>
-    // Give repeated PDF and ZIP links their paper title for screen readers.
+    // Give repeated PDF, ZIP and Cite links their paper title for screen readers.
     document.querySelectorAll('main tr').forEach((row, index) => {
       const title = row.querySelector('summary');
       if (!title) return;
@@ -138,5 +164,6 @@ layout: none
       });
     });
   </script>
+  <script src="{{ '/assets/citations.js' | relative_url }}"></script>
 </body>
 </html>
