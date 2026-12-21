@@ -1,4 +1,4 @@
-<h1 align="center"><img src="assets/ai4math.svg" width="100%" alt="AI4MATH"></h1>
+<h1 align="center"><a name="ai4math"></a><img src="assets/ai4math.svg" width="100%" alt="AI4MATH"></h1>
 
 At **AI4MATH**, we work with AI to explore mathematical questions, test conjectures and develop proofs.<br>
 **AI4MATH** 记录我们与 AI 一起探索数学问题、检验猜想和推导证明的过程。
@@ -418,4 +418,4 @@ The Lean formalization is partial. It proves the dimension arguments under expli
 </tr>
 </table>
 
-[↑ Back to the catalogue · 返回论文目录](#catalogue)
+[↑ Top · 返回页首](#ai4math)　[↑ Catalogue · 论文目录](#catalogue)
