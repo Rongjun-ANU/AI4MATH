@@ -1,0 +1,69 @@
+---
+layout: none
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI4MATH · Paper catalogue · 论文目录</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <style>
+    .markdown-body > details { margin-bottom: 1rem; }
+    .markdown-body summary { cursor: pointer; }
+    .markdown-body details[open] > summary { margin-bottom: .8rem; }
+    .markdown-body td { vertical-align: top; overflow-wrap: anywhere; }
+    .markdown-body td:not([width]) > a { white-space: nowrap; }
+    .markdown-body td > details > :last-child { margin-bottom: .25rem; }
+    .markdown-body a[id] { scroll-margin-top: 1rem; }
+    .markdown-body p:has(> a:target) + h3,
+    .markdown-body td:has(> a:target) summary { color: #0366d6; }
+    @media (max-width: 600px) {
+      .markdown-body h3 { text-wrap: balance; }
+      .markdown-body summary { font-size: .94rem; text-wrap: balance; }
+      .markdown-body td summary strong::after { content: "\A"; white-space: pre; }
+      .markdown-body table td { padding: 6px 8px; }
+      .markdown-body td[align="center"] { font-size: .85rem; }
+    }
+  </style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"
+    integrity="sha384-KKWa9jJ1MZvssLeOoXG6FiOAZfAgmzsIIfw8BXwI9+kYm0lPCbC6yTQPBC00F1/L"
+    crossorigin="anonymous"></script>
+</head>
+<body>
+  <main class="container-lg px-3 my-5 markdown-body">
+    {% comment %}Use the repository README directly. Parse Markdown inside disclosures
+    and preserve TeX's escaped braces when Kramdown processes inline math.{% endcomment %}
+    {%- capture readme -%}{% include_relative README.md %}{%- endcapture -%}
+    {%- assign catalogue = readme
+      | replace: '<details>', '<details markdown="1">'
+      | replace: '<a name="', '<a id="'
+      | replace: '</strong>　', '</strong> '
+      | replace: '\{', '&#92;{'
+      | replace: '\}', '&#92;}'
+      | markdownify -%}
+
+    {% comment %}Keep guides and downloads on Pages. GitHub renders manuscripts
+    with formulas and provides a browser for source files and directories.{% endcomment %}
+    {%- assign parts = catalogue | split: 'href="' -%}
+    {{- parts | first -}}
+    {%- for part in parts offset:1 -%}
+      {%- assign href = part | split: '"' | first -%}
+      {%- assign path = href | split: '#' | first | split: '?' | first -%}
+      {%- assign ext = path | split: '.' | last -%}
+      {%- assign start = href | slice: 0 -%}
+      {%- assign end = path | slice: -1 -%}
+      {%- assign prefix = '' -%}
+      {%- unless start == '#' or start == '/' or href contains ':' or ext == 'html' or ext == 'pdf' or ext == 'zip' -%}
+        {%- assign view = 'blob' -%}
+        {%- if end == '/' -%}{%- assign view = 'tree' -%}{%- endif -%}
+        {%- capture prefix -%}{{ site.github.repository_url }}/{{ view }}/{{ site.github.default_branch }}/{%- endcapture -%}
+      {%- endunless -%}
+      href="{{ prefix }}{{ part }}
+    {%- endfor -%}
+  </main>
+</body>
+</html>
