@@ -41,13 +41,13 @@ The three 2-factors cover each edge twice, so their homology classes sum to zero
 <details>
 <summary><strong>How to verify a result</strong>　<span lang="zh-Hans">如何核对证明与复现计算？</span></summary>
 
-Each paper’s **Proof map** lists the Lean statements and their hypotheses. In [A2](toroidal_tait_reconfig/lean/README.md), Lean proves eight of the nine numbered results in full. For Theorem 2.2, a geometric construction for arbitrary embeddings remains to be formalized. In [C3](jflat_foam_fullerenes/lean/README.md), the dimension results in Lean rely on explicit geometric and evaluation hypotheses.
+Each paper’s **Proof map** lists the Lean statements and their hypotheses. In [A2](series/01-cubic-graphs/toroidal_tait_reconfig/lean/README.md), Lean proves eight of the nine numbered results in full. For Theorem 2.2, a geometric construction for arbitrary embeddings remains to be formalized. In [C3](series/01-cubic-graphs/jflat_foam_fullerenes/lean/README.md), the dimension results in Lean rely on explicit geometric and evaluation hypotheses.
 
-展开论文，点击**定理对照表**，可按定理编号查阅 Lean 中的命题及其假设。[A2](toroidal_tait_reconfig/lean/README.md) 的九项编号结果中，Lean 已完整证明八项。定理 2.2 对一般嵌入所需的几何构造仍待形式化。[C3](jflat_foam_fullerenes/lean/README.md) 中，Lean 在明确的几何与求值假设下证明了维数结论。
+展开论文，点击**定理对照表**，可按定理编号查阅 Lean 中的命题及其假设。[A2](series/01-cubic-graphs/toroidal_tait_reconfig/lean/README.md) 的九项编号结果中，Lean 已完整证明八项。定理 2.2 对一般嵌入所需的几何构造仍待形式化。[C3](series/01-cubic-graphs/jflat_foam_fullerenes/lean/README.md) 中，Lean 在明确的几何与求值假设下证明了维数结论。
 
-To **reproduce a finite check**, unpack the B4 ZIP, enter the `z4_flow_reconfig` directory and run `python3 verify_all_theorems.py` with Python 3.10 or later. This tests 5,643 pairs of flows on small graphs and checks selected statistics from the census of 812 fullerenes. The [B4 project notes](z4_flow_reconfig/README.md) explain how to recompute the thresholds for every graph.
+To **reproduce a finite check**, unpack the B4 ZIP, enter the `z4_flow_reconfig` directory and run `python3 verify_all_theorems.py` with Python 3.10 or later. This tests 5,643 pairs of flows on small graphs and checks selected statistics from the census of 812 fullerenes. The [B4 project notes](series/01-cubic-graphs/z4_flow_reconfig/README.md) explain how to recompute the thresholds for every graph.
 
-要**复现一次有限计算**，请解压 B4 的 ZIP，进入 `z4_flow_reconfig` 目录，用 Python 3.10 或更高版本运行 `python3 verify_all_theorems.py`。程序会检查小图上的 5,643 对流，并核对 812 张富勒烯图的部分普查统计。要逐图重算阈值，请参阅 [B4 项目说明](z4_flow_reconfig/README.md)。
+要**复现一次有限计算**，请解压 B4 的 ZIP，进入 `z4_flow_reconfig` 目录，用 Python 3.10 或更高版本运行 `python3 verify_all_theorems.py`。程序会检查小图上的 5,643 对流，并核对 812 张富勒烯图的部分普查统计。要逐图重算阈值，请参阅 [B4 项目说明](series/01-cubic-graphs/z4_flow_reconfig/README.md)。
 
 </details>
 
@@ -103,10 +103,10 @@ Select a title for results, guides and code. **PDF** opens the paper. **ZIP** in
 **平面立方图与富勒烯上泰特着色重构的分叉复杂度**<br>
 <sub>Gemini 4 Neon, GPT 6.2 Astra and Igniz　·　Proof completed December 2, 2026.</sub>
 
-[English paper](Tait_Reconfig/branching_reconfiguration_fullerenes.md) · [中文论文](Tait_Reconfig/branching_reconfiguration_fullerenes_cn.md)
+[English paper](series/01-cubic-graphs/Tait_Reconfig/branching_reconfiguration_fullerenes.md) · [中文论文](series/01-cubic-graphs/Tait_Reconfig/branching_reconfiguration_fullerenes_cn.md)
 
-Guide · [From four map colors to three edge colors](Tait_Reconfig/interactive_guide_branching_complexity_of_tait_coloring_reconfiguration_on_plane_cubic_graphs_and_fullerenes.html)<br>
-中文交互导读 · [从地图四色到泰特着色重构](Tait_Reconfig/interactive_guide_branching_complexity_of_tait_coloring_reconfiguration_on_plane_cubic_graphs_and_fullerenes_CN.html)
+Guide · [From four map colors to three edge colors](series/01-cubic-graphs/Tait_Reconfig/interactive_guide_branching_complexity_of_tait_coloring_reconfiguration_on_plane_cubic_graphs_and_fullerenes.html)<br>
+中文交互导读 · [从地图四色到泰特着色重构](series/01-cubic-graphs/Tait_Reconfig/interactive_guide_branching_complexity_of_tait_coloring_reconfiguration_on_plane_cubic_graphs_and_fullerenes_CN.html)
 
 A vertex branches when all three incident edges change color in one move. On the tetrahedral fullerene $C_{28}(T_d)$, connecting the two Kempe classes requires six branching vertices in a single move. More generally, replacing every vertex of a 2-connected plane cubic graph by a triangle triples its branching threshold.
 
@@ -118,14 +118,14 @@ Lean covers the ten numbered results in Sections 2–6. Proposition 6.1 uses Har
 
 Lean 覆盖第 2 至 6 节的十项编号结果。命题 6.1 引用 Harry Wang 对四色定理的形式化证明。部分有限计算使用 `native_decide`。关于所有富勒烯分叉阈值上界的猜想 7.1 仍未解决。
 
-- [Proof map · 定理对照表](Tait_Reconfig/lean/README.md) · [Lean sources](Tait_Reconfig/lean/)
-- [Python verifier](Tait_Reconfig/verify_all.py) · [C++17](Tait_Reconfig/fullerene_beta_census.cpp)
-- [LaTeX](Tait_Reconfig/branching_reconfiguration_fullerenes.tex) · [Project notes · 项目说明](Tait_Reconfig/README.md)
+- [Proof map · 定理对照表](series/01-cubic-graphs/Tait_Reconfig/lean/README.md) · [Lean sources](series/01-cubic-graphs/Tait_Reconfig/lean/)
+- [Python verifier](series/01-cubic-graphs/Tait_Reconfig/verify_all.py) · [C++17](series/01-cubic-graphs/Tait_Reconfig/fullerene_beta_census.cpp)
+- [LaTeX](series/01-cubic-graphs/Tait_Reconfig/branching_reconfiguration_fullerenes.tex) · [Project notes · 项目说明](series/01-cubic-graphs/Tait_Reconfig/README.md)
 
 </details>
 </td>
-<td valign="top"><a href="Tait_Reconfig/Branching_Complexity_of_Tait_Coloring_Reconfiguration_on_Plane_Cubic_Graphs_and_Fullerenes.pdf"><strong>PDF</strong></a></td>
-<td valign="top"><a href="Tait_Reconfig/Branching_Complexity_of_Tait_Coloring_Reconfiguration_on_Plane_Cubic_Graphs_and_Fullerenes.zip">ZIP</a></td>
+<td valign="top"><a href="preprint/AI4MATH-01-A1.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/01-cubic-graphs/Tait_Reconfig/Branching_Complexity_of_Tait_Coloring_Reconfiguration_on_Plane_Cubic_Graphs_and_Fullerenes.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-A1" title="Cite A1 · 引用 A1">Cite</a></td>
 </tr>
 <tr>
@@ -138,10 +138,10 @@ Lean 覆盖第 2 至 6 节的十项编号结果。命题 6.1 引用 Harry Wang �
 **环面富勒烯上泰特着色重构的无界分叉复杂度**<br>
 <sub>Gemini 4 Neon, GPT 6.2 Astra and Igniz　·　Proof completed December 3, 2026.</sub>
 
-[English paper](toroidal_tait_reconfig/toroidal_tait_reconfiguration.md) · [中文论文](toroidal_tait_reconfig/toroidal_tait_reconfiguration_CN.md)
+[English paper](series/01-cubic-graphs/toroidal_tait_reconfig/toroidal_tait_reconfiguration.md) · [中文论文](series/01-cubic-graphs/toroidal_tait_reconfig/toroidal_tait_reconfiguration_CN.md)
 
-Guide · [Escaping a Kempe class](toroidal_tait_reconfig/interactive_guide_toroidal_tait_reconfiguration.html)<br>
-中文交互导读 · [怎样跳出环面上的坎普类？](toroidal_tait_reconfig/interactive_guide_toroidal_tait_reconfiguration_CN.html)
+Guide · [Escaping a Kempe class](series/01-cubic-graphs/toroidal_tait_reconfig/interactive_guide_toroidal_tait_reconfiguration.html)<br>
+中文交互导读 · [怎样跳出环面上的坎普类？](series/01-cubic-graphs/toroidal_tait_reconfig/interactive_guide_toroidal_tait_reconfiguration_CN.html)
 
 On the toroidal fullerene $T(b^3+1,b)$ with $n$ vertices, the minimum branching cost of leaving the directional coloring’s Kempe class grows as $\Theta(n^{1/3})$.
 
@@ -153,14 +153,14 @@ Lean fully proves eight of the nine numbered results and checks all 35 escape co
 
 九项编号结果中，Lean 已完整证明八项，并核对了表 2 的全部 35 个精确值。对定理 2.2，Lean 已证明每个满足条件的 $T(a,b)$ 上的结论。从闭可定向曲面上的任意嵌入构造带标记的双侧领邻域和曲面基本闭链，仍待形式化。
 
-- [Lean sources](toroidal_tait_reconfig/lean/Toroidal/) · [Proof map · 定理对照表](toroidal_tait_reconfig/lean/README.md) · [Axiom audit](toroidal_tait_reconfig/lean/Audit.lean) · [Kernel replay](toroidal_tait_reconfig/lean/Replay.lean)
-- [C++17](toroidal_tait_reconfig/toroidal_beta_solver.cpp) · [Python verifier](toroidal_tait_reconfig/verify_toroidal_all.py)
-- [LaTeX](toroidal_tait_reconfig/toroidal_tait_reconfiguration.tex) · [Project notes · 项目说明](toroidal_tait_reconfig/README.md)
+- [Lean sources](series/01-cubic-graphs/toroidal_tait_reconfig/lean/Toroidal/) · [Proof map · 定理对照表](series/01-cubic-graphs/toroidal_tait_reconfig/lean/README.md) · [Axiom audit](series/01-cubic-graphs/toroidal_tait_reconfig/lean/Audit.lean) · [Kernel replay](series/01-cubic-graphs/toroidal_tait_reconfig/lean/Replay.lean)
+- [C++17](series/01-cubic-graphs/toroidal_tait_reconfig/toroidal_beta_solver.cpp) · [Python verifier](series/01-cubic-graphs/toroidal_tait_reconfig/verify_toroidal_all.py)
+- [LaTeX](series/01-cubic-graphs/toroidal_tait_reconfig/toroidal_tait_reconfiguration.tex) · [Project notes · 项目说明](series/01-cubic-graphs/toroidal_tait_reconfig/README.md)
 
 </details>
 </td>
-<td valign="top"><a href="toroidal_tait_reconfig/toroidal_tait_reconfiguration.pdf"><strong>PDF</strong></a></td>
-<td valign="top"><a href="toroidal_tait_reconfig/toroidal_tait_reconfig.zip">ZIP</a></td>
+<td valign="top"><a href="preprint/AI4MATH-01-A2.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/01-cubic-graphs/toroidal_tait_reconfig/toroidal_tait_reconfig.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-A2" title="Cite A2 · 引用 A2">Cite</a></td>
 </tr>
 <tr>
@@ -173,10 +173,10 @@ Lean fully proves eight of the nine numbered results and checks all 35 escape co
 **富勒烯与平面立方图上的奇偶隧穿、Kempe 谱瓶颈与重构结构**<br>
 <sub>Gemini 4 Neon, GPT 6.2 Astra and Igniz　·　Proof completed December 4, 2026.</sub>
 
-[English paper](parity_tunneling_spectral/parity_tunneling_spectral.md) · [中文论文](parity_tunneling_spectral/parity_tunneling_spectral_CN.md)
+[English paper](series/01-cubic-graphs/parity_tunneling_spectral/parity_tunneling_spectral.md) · [中文论文](series/01-cubic-graphs/parity_tunneling_spectral/parity_tunneling_spectral_CN.md)
 
-Guide · [A shortcut through the opposite parity](parity_tunneling_spectral/interactive_guide_parity_tunneling_spectral.html)<br>
-中文交互导读 · [绕道换色，分叉数能少多少？](parity_tunneling_spectral/interactive_guide_parity_tunneling_spectral_CN.html)
+Guide · [A shortcut through the opposite parity](series/01-cubic-graphs/parity_tunneling_spectral/interactive_guide_parity_tunneling_spectral.html)<br>
+中文交互导读 · [绕道换色，分叉数能少多少？](series/01-cubic-graphs/parity_tunneling_spectral/interactive_guide_parity_tunneling_spectral_CN.html)
 
 For a family built from fullerene $C_{40}$ no. 11, staying within one parity forces the branching threshold to grow linearly with graph size. Allowing a detour through the other parity keeps the threshold at four. On five- and six-fold nanotubes, explicit cuts give $O(1/k)$ upper bounds on the normalized Laplacian spectral gap.
 
@@ -188,14 +188,14 @@ Lean verifies all eight numbered results in Sections 3 and 4. The spectral bound
 
 Lean 验证了第 3、4 节的八项编号结果。谱隙上界适用于五重纳米管的两个分量、奇数长度六重纳米管的整个重构图，以及偶数长度情形的最大分量。普查覆盖到 $C_{60}$ 为止的 5,770 个富勒烯异构体。猜想 5.1 和开放问题 5.2 仍未解决。
 
-- [Lean sources](parity_tunneling_spectral/lean/ParityTunneling/) · [Proof map · 定理对照表](parity_tunneling_spectral/lean/README.md) · [Axiom audit](parity_tunneling_spectral/lean/Audit.lean) · [Kernel replay](parity_tunneling_spectral/lean/Replay.lean)
-- [C++17](parity_tunneling_spectral/fullerene_kempe_census.cpp) · [Python verifier](parity_tunneling_spectral/verify_parity_tunneling.py)
-- [LaTeX](parity_tunneling_spectral/parity_tunneling_spectral.tex) · [Project notes · 项目说明](parity_tunneling_spectral/README.md)
+- [Lean sources](series/01-cubic-graphs/parity_tunneling_spectral/lean/ParityTunneling/) · [Proof map · 定理对照表](series/01-cubic-graphs/parity_tunneling_spectral/lean/README.md) · [Axiom audit](series/01-cubic-graphs/parity_tunneling_spectral/lean/Audit.lean) · [Kernel replay](series/01-cubic-graphs/parity_tunneling_spectral/lean/Replay.lean)
+- [C++17](series/01-cubic-graphs/parity_tunneling_spectral/fullerene_kempe_census.cpp) · [Python verifier](series/01-cubic-graphs/parity_tunneling_spectral/verify_parity_tunneling.py)
+- [LaTeX](series/01-cubic-graphs/parity_tunneling_spectral/parity_tunneling_spectral.tex) · [Project notes · 项目说明](series/01-cubic-graphs/parity_tunneling_spectral/README.md)
 
 </details>
 </td>
-<td valign="top"><a href="parity_tunneling_spectral/parity_tunneling_spectral.pdf"><strong>PDF</strong></a></td>
-<td valign="top"><a href="parity_tunneling_spectral/parity_tunneling_spectral.zip">ZIP</a></td>
+<td valign="top"><a href="preprint/AI4MATH-01-A3.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/01-cubic-graphs/parity_tunneling_spectral/parity_tunneling_spectral.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-A3" title="Cite A3 · 引用 A3">Cite</a></td>
 </tr>
 </table>
@@ -215,10 +215,10 @@ Lean 验证了第 3、4 节的八项编号结果。谱隙上界适用于五重�
 **富勒烯纳米管完美匹配的交错圈重构精确阈值**<br>
 <sub>Gemini 4 Neon, GPT 6.3 Astra and Igniz　·　Proof completed December 12, 2026.</sub>
 
-[English paper](fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.md) · [中文论文](fullerene_pm_reconfiguration/fullerene_pm_reconfiguration_CN.md)
+[English paper](series/01-cubic-graphs/fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.md) · [中文论文](series/01-cubic-graphs/fullerene_pm_reconfiguration/fullerene_pm_reconfiguration_CN.md)
 
-Guide · [How long must a flip be?](fullerene_pm_reconfiguration/guide.html)<br>
-中文交互导读 · [交错圈要多长才能连通所有匹配？](fullerene_pm_reconfiguration/guide_CN.html)
+Guide · [How long must a flip be?](series/01-cubic-graphs/fullerene_pm_reconfiguration/guide.html)<br>
+中文交互导读 · [交错圈要多长才能连通所有匹配？](series/01-cubic-graphs/fullerene_pm_reconfiguration/guide_CN.html)
 
 For capped nanotubes with $k\ge 2$ cuts, the shortest alternating cycle that changes flux has length $4k$. Connecting all perfect matchings takes cycles of length up to $4k$ on five-column tubes and $\max\{12,4k\}$ on six-column tubes. The paper also gives the thresholds within each sector and the components at length bound eight in the three sectors where seam parity matters.
 
@@ -230,15 +230,15 @@ Lean proves all 17 numbered results from the indexed incidences and verified fin
 
 Lean 从带编号的关联关系和经过验证的有限证书出发，证明了全部 17 项编号结果。另用程序对 11 张图进行普查，并比较了一个 52 个顶点的例子。
 
-- [Lean sources](fullerene_pm_reconfiguration/lean/Fullerene.lean) · [Proof map · 定理对照表](fullerene_pm_reconfiguration/lean/README.md) · [Axiom audit](fullerene_pm_reconfiguration/lean/Audit.lean)
-- [C++17](fullerene_pm_reconfiguration/fullerene_pm_reconfig.cpp) · [Python verifier](fullerene_pm_reconfiguration/verify_pm_reconfig.py) · [Component sizes](fullerene_pm_reconfiguration/census.txt)
-- [Matching flip · 匹配翻转动画](fullerene_pm_reconfiguration/assets/flip.gif) · [Flip diagram · 翻转示意图](fullerene_pm_reconfiguration/assets/flip.png)
-- [LaTeX](fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.tex) · [Project notes · 项目说明](fullerene_pm_reconfiguration/README.md) · [File checksums · 文件校验和](fullerene_pm_reconfiguration/SHA256SUMS)
+- [Lean sources](series/01-cubic-graphs/fullerene_pm_reconfiguration/lean/Fullerene.lean) · [Proof map · 定理对照表](series/01-cubic-graphs/fullerene_pm_reconfiguration/lean/README.md) · [Axiom audit](series/01-cubic-graphs/fullerene_pm_reconfiguration/lean/Audit.lean)
+- [C++17](series/01-cubic-graphs/fullerene_pm_reconfiguration/fullerene_pm_reconfig.cpp) · [Python verifier](series/01-cubic-graphs/fullerene_pm_reconfiguration/verify_pm_reconfig.py) · [Component sizes](series/01-cubic-graphs/fullerene_pm_reconfiguration/census.txt)
+- [Matching flip · 匹配翻转动画](series/01-cubic-graphs/fullerene_pm_reconfiguration/assets/flip.gif) · [Flip diagram · 翻转示意图](series/01-cubic-graphs/fullerene_pm_reconfiguration/assets/flip.png)
+- [LaTeX](series/01-cubic-graphs/fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.tex) · [Project notes · 项目说明](series/01-cubic-graphs/fullerene_pm_reconfiguration/README.md) · [File checksums · 文件校验和](series/01-cubic-graphs/fullerene_pm_reconfiguration/SHA256SUMS)
 
 </details>
 </td>
-<td valign="top"><a href="fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.pdf"><strong>PDF</strong></a></td>
-<td valign="top"><a href="fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.zip">ZIP</a></td>
+<td valign="top"><a href="preprint/AI4MATH-01-B1.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/01-cubic-graphs/fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-B1" title="Cite B1 · 引用 B1">Cite</a></td>
 </tr>
 <tr>
@@ -251,10 +251,10 @@ Lean 从带编号的关联关系和经过验证的有限证书出发，证明了
 **花形斯纳克图上完美匹配覆盖的重构**<br>
 <sub>Gemini 4 Neon, GPT 6.3 Astra and Igniz　·　Proof completed December 12, 2026.</sub>
 
-[English paper](snark_cover_reconfiguration/flower_snark_covers.md) · [中文论文](snark_cover_reconfiguration/flower_snark_covers_CN.md)
+[English paper](series/01-cubic-graphs/snark_cover_reconfiguration/flower_snark_covers.md) · [中文论文](series/01-cubic-graphs/snark_cover_reconfiguration/flower_snark_covers_CN.md)
 
-Guide · [When do four matchings close?](snark_cover_reconfiguration/guide.html)<br>
-中文交互导读 · [四个匹配何时能闭合？](snark_cover_reconfiguration/guide_CN.html)
+Guide · [When do four matchings close?](series/01-cubic-graphs/snark_cover_reconfiguration/guide.html)<br>
+中文交互导读 · [四个匹配何时能闭合？](series/01-cubic-graphs/snark_cover_reconfiguration/guide_CN.html)
 
 Fix the doubled matching of a four-cover on the flower snark $J_k$. For odd $k\ge 5$, the covers still occupy at least $5\cdot 2^{k-5}$ components, even with pair exchanges and single-layer flips. A Berge–Fulkerson cover realizes a prescribed direction word exactly when at least three claws are mixed.
 
@@ -266,15 +266,15 @@ Lean proves the five numbered results from the graph’s incidences, including b
 
 Lean 从图的关联关系证明了全部五项编号结果，涵盖两种变换的不变量、闭合判据、缺额的锐界、忽略层的排列顺序后的覆盖数及分量数的界。Lean 还验证了五层搜索的化简及表中算术。第 5 节中七张图的分量由两个独立程序枚举。
 
-- [Lean sources](snark_cover_reconfiguration/lean/SnarkCovers.lean) · [Proof map · 定理对照表](snark_cover_reconfiguration/lean/README.md) · [Axiom audit](snark_cover_reconfiguration/lean/Audit.lean)
-- [C++17](snark_cover_reconfiguration/cover_census.cpp) · [Python verifier](snark_cover_reconfiguration/verify_covers.py) · [Component sizes](snark_cover_reconfiguration/census.txt)
-- [Swapping labels A and C · 标号 A 与 C 的交换动画](snark_cover_reconfiguration/rail_swaps.gif) · [Final configuration · 交换结果图](snark_cover_reconfiguration/rail_result.png)
-- [LaTeX](snark_cover_reconfiguration/flower_snark_covers.tex) · [Project notes · 项目说明](snark_cover_reconfiguration/README.md)
+- [Lean sources](series/01-cubic-graphs/snark_cover_reconfiguration/lean/SnarkCovers.lean) · [Proof map · 定理对照表](series/01-cubic-graphs/snark_cover_reconfiguration/lean/README.md) · [Axiom audit](series/01-cubic-graphs/snark_cover_reconfiguration/lean/Audit.lean)
+- [C++17](series/01-cubic-graphs/snark_cover_reconfiguration/cover_census.cpp) · [Python verifier](series/01-cubic-graphs/snark_cover_reconfiguration/verify_covers.py) · [Component sizes](series/01-cubic-graphs/snark_cover_reconfiguration/census.txt)
+- [Swapping labels A and C · 标号 A 与 C 的交换动画](series/01-cubic-graphs/snark_cover_reconfiguration/rail_swaps.gif) · [Final configuration · 交换结果图](series/01-cubic-graphs/snark_cover_reconfiguration/rail_result.png)
+- [LaTeX](series/01-cubic-graphs/snark_cover_reconfiguration/flower_snark_covers.tex) · [Project notes · 项目说明](series/01-cubic-graphs/snark_cover_reconfiguration/README.md)
 
 </details>
 </td>
-<td valign="top"><a href="snark_cover_reconfiguration/flower_snark_covers.pdf"><strong>PDF</strong></a></td>
-<td valign="top"><a href="snark_cover_reconfiguration/snark_cover_reconfiguration.zip">ZIP</a></td>
+<td valign="top"><a href="preprint/AI4MATH-01-B2.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/01-cubic-graphs/snark_cover_reconfiguration/snark_cover_reconfiguration.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-B2" title="Cite B2 · 引用 B2">Cite</a></td>
 </tr>
 <tr>
@@ -287,10 +287,10 @@ Lean 从图的关联关系证明了全部五项编号结果，涵盖两种变换
 **斯纳克图上五色圈双覆盖的 Kempe 重构：彼得森图的细分、顶点截断下分支数的精确倍增与冻结嵌入**<br>
 <sub>Gemini 4 Neon, GPT 6.3 Astra and Igniz　·　Proof completed December 12, 2026.</sub>
 
-[English paper](snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.md) · [中文论文](snark_5cdc_reconfiguration/snark_5cdc_reconfiguration_CN.md)
+[English paper](series/01-cubic-graphs/snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.md) · [中文论文](series/01-cubic-graphs/snark_5cdc_reconfiguration/snark_5cdc_reconfiguration_CN.md)
 
-Guide · [Two components, 50 covers](snark_5cdc_reconfiguration/guide.html)<br>
-中文交互导读 · [彼得森图上的两片连通区域](snark_5cdc_reconfiguration/guide_CN.html)
+Guide · [Two components, 50 covers](series/01-cubic-graphs/snark_5cdc_reconfiguration/guide.html)<br>
+中文交互导读 · [彼得森图上的两片连通区域](series/01-cubic-graphs/snark_5cdc_reconfiguration/guide_CN.html)
 
 The Petersen graph has 50 unordered five-color cycle double covers. Their switch graph consists of two disjoint subdivisions of the Petersen graph. Every switch between distinct states reverses orientability. In a cubic graph with no four-color cycle double cover, expanding a vertex to a triangle turns each component of size $s$ into two of sizes $s$ and $2s$.
 
@@ -302,14 +302,14 @@ Lean proves Theorems 2.1, 3.1 and 4.1 and Corollary 4.2 in the incidence and cir
 
 Lean 在关联关系与回路模型中证明了定理 2.1、3.1、4.1 和推论 4.2，并验证了普查表的 15 行、Blanuša 1 图的四个细分和完整的花形斯纳克图冻结轨道。曲面的识别依据经典曲面分类定理。20 阶非平凡斯纳克图共六张的结论来自 Brinkmann 等人。
 
-- [Lean sources](snark_5cdc_reconfiguration/lean/FiveCDC.lean) · [Proof map · 定理对照表](snark_5cdc_reconfiguration/lean/README.md) · [Axiom audit](snark_5cdc_reconfiguration/lean/Audit.lean) · [Kernel replay](snark_5cdc_reconfiguration/lean/Replay.lean)
-- [Switch animation · 切换动画](snark_5cdc_reconfiguration/petersen_switch.gif) · [C++17](snark_5cdc_reconfiguration/snark_5cdc_reconfig.cpp) · [Python verifier](snark_5cdc_reconfiguration/verify_snark_5cdc.py) · [Component sizes](snark_5cdc_reconfiguration/census.txt)
-- [LaTeX](snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.tex) · [Project notes · 项目说明](snark_5cdc_reconfiguration/README.md) · [File checksums · 文件校验和](snark_5cdc_reconfiguration/SHA256SUMS)
+- [Lean sources](series/01-cubic-graphs/snark_5cdc_reconfiguration/lean/FiveCDC.lean) · [Proof map · 定理对照表](series/01-cubic-graphs/snark_5cdc_reconfiguration/lean/README.md) · [Axiom audit](series/01-cubic-graphs/snark_5cdc_reconfiguration/lean/Audit.lean) · [Kernel replay](series/01-cubic-graphs/snark_5cdc_reconfiguration/lean/Replay.lean)
+- [Switch animation · 切换动画](series/01-cubic-graphs/snark_5cdc_reconfiguration/petersen_switch.gif) · [C++17](series/01-cubic-graphs/snark_5cdc_reconfiguration/snark_5cdc_reconfig.cpp) · [Python verifier](series/01-cubic-graphs/snark_5cdc_reconfiguration/verify_snark_5cdc.py) · [Component sizes](series/01-cubic-graphs/snark_5cdc_reconfiguration/census.txt)
+- [LaTeX](series/01-cubic-graphs/snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.tex) · [Project notes · 项目说明](series/01-cubic-graphs/snark_5cdc_reconfiguration/README.md) · [File checksums · 文件校验和](series/01-cubic-graphs/snark_5cdc_reconfiguration/SHA256SUMS)
 
 </details>
 </td>
-<td valign="top"><a href="snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.pdf"><strong>PDF</strong></a></td>
-<td valign="top"><a href="snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.zip">ZIP</a></td>
+<td valign="top"><a href="preprint/AI4MATH-01-B3.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/01-cubic-graphs/snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-B3" title="Cite B3 · 引用 B3">Cite</a></td>
 </tr>
 <tr>
@@ -322,10 +322,10 @@ Lean 在关联关系与回路模型中证明了定理 2.1、3.1、4.1 和推论 
 **三次图上循环群流与整数流的分支阈值**<br>
 <sub>Gemini 4 Neon, GPT 6.3 Astra and Igniz　·　Proof completed December 12, 2026.</sub>
 
-[English paper](z4_flow_reconfig/z4_flow_reconfig.md) · [中文论文](z4_flow_reconfig/z4_flow_reconfig_CN.md)
+[English paper](series/01-cubic-graphs/z4_flow_reconfig/z4_flow_reconfig.md) · [中文论文](series/01-cubic-graphs/z4_flow_reconfig/z4_flow_reconfig_CN.md)
 
-Guide · [How many vertices have to branch?](z4_flow_reconfig/guide.html)<br>
-中文交互导读 · [至少需要多少个分支顶点？](z4_flow_reconfig/guide_CN.html)
+Guide · [How many vertices have to branch?](series/01-cubic-graphs/z4_flow_reconfig/guide.html)<br>
+中文交互导读 · [至少需要多少个分支顶点？](series/01-cubic-graphs/z4_flow_reconfig/guide_CN.html)
 
 After $k$ rounds of truncating every vertex of $K_4$, the branching threshold is $2\cdot 3^k$ for cyclic and integer 4-flows and zero for Klein flows. On the five-lane nanotubes of every length $k\ge 2$, a prescribed matching survives every cycle move.
 
@@ -337,15 +337,15 @@ Lean proves all 14 numbered results, including the cut implications and the indu
 
 Lean 证明了全部 14 项编号结果，包括由割得到的推论和对管长的归纳证明。另用程序比较了 812 个富勒烯图的循环群流和克莱因四元群流阈值。
 
-- [Lean sources](z4_flow_reconfig/lean/Z4.lean) · [Proof map · 定理对照表](z4_flow_reconfig/lean/README.md) · [Axiom audit](z4_flow_reconfig/lean/Audit.lean)
-- [C++20](z4_flow_reconfig/z4_fullerene_census_mt.cpp) · [Python verifier](z4_flow_reconfig/verify_all_theorems.py) · [Census data](z4_flow_reconfig/census.csv)
-- [Triangle expansion · 三角形展开动画](z4_flow_reconfig/tetrahedron.gif) · [Tetrahedron diagram · 四面体展开示意图](z4_flow_reconfig/tetrahedron.png)
-- [LaTeX](z4_flow_reconfig/z4_flow_reconfig.tex) · [Project notes · 项目说明](z4_flow_reconfig/README.md)
+- [Lean sources](series/01-cubic-graphs/z4_flow_reconfig/lean/Z4.lean) · [Proof map · 定理对照表](series/01-cubic-graphs/z4_flow_reconfig/lean/README.md) · [Axiom audit](series/01-cubic-graphs/z4_flow_reconfig/lean/Audit.lean)
+- [C++20](series/01-cubic-graphs/z4_flow_reconfig/z4_fullerene_census_mt.cpp) · [Python verifier](series/01-cubic-graphs/z4_flow_reconfig/verify_all_theorems.py) · [Census data](series/01-cubic-graphs/z4_flow_reconfig/census.csv)
+- [Triangle expansion · 三角形展开动画](series/01-cubic-graphs/z4_flow_reconfig/tetrahedron.gif) · [Tetrahedron diagram · 四面体展开示意图](series/01-cubic-graphs/z4_flow_reconfig/tetrahedron.png)
+- [LaTeX](series/01-cubic-graphs/z4_flow_reconfig/z4_flow_reconfig.tex) · [Project notes · 项目说明](series/01-cubic-graphs/z4_flow_reconfig/README.md)
 
 </details>
 </td>
-<td valign="top"><a href="z4_flow_reconfig/z4_flow_reconfig.pdf"><strong>PDF</strong></a></td>
-<td valign="top"><a href="z4_flow_reconfig/z4_flow_reconfig.zip">ZIP</a></td>
+<td valign="top"><a href="preprint/AI4MATH-01-B4.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/01-cubic-graphs/z4_flow_reconfig/z4_flow_reconfig.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-B4" title="Cite B4 · 引用 B4">Cite</a></td>
 </tr>
 </table>
@@ -365,10 +365,10 @@ Lean 证明了全部 14 项编号结果，包括由割得到的推论和对管�
 **曲面上斯纳克图泰特着色的同调无和障碍**<br>
 <sub>Gemini 4 Neon, GPT 6.3 Astra and Igniz　·　Proof completed December 10, 2026.</sub>
 
-[English paper](homological_snark/homological_snark_obstructions.md) · [中文论文](homological_snark/homological_snark_obstructions_CN.md)
+[English paper](series/01-cubic-graphs/homological_snark/homological_snark_obstructions.md) · [中文论文](series/01-cubic-graphs/homological_snark/homological_snark_obstructions_CN.md)
 
-Guide · [Can a surface rule out three colors?](homological_snark/interactive_guide_homological_snark_obstructions.html)<br>
-中文交互导读 · [曲面能排除三边着色吗？](homological_snark/interactive_guide_homological_snark_obstructions_CN.html)
+Guide · [Can a surface rule out three colors?](series/01-cubic-graphs/homological_snark/interactive_guide_homological_snark_obstructions.html)<br>
+中文交互导读 · [曲面能排除三边着色吗？](series/01-cubic-graphs/homological_snark/interactive_guide_homological_snark_obstructions_CN.html)
 
 On the projective plane all six 2-factors of the Petersen graph have the same nonzero homology class, which rules out a Tait coloring. For every other cyclically 4-edge-connected snark, no continuous map to a closed surface of first mod-two Betti number at most three gives a sum-free image of the 2-factors. The flower snarks $J_k$ have sum-free rank $2k$ for odd $k\ge 5$. The two Blanuša snarks first achieve sum-free images at orientable genera three and four, respectively.
 
@@ -380,14 +380,14 @@ Lean verifies Theorems 3.1, 4.1 and 5.1. The cellular obstructions apply to arbi
 
 Lean 验证了定理 3.1、4.1 和 5.1。有关障碍的结论覆盖所有胞腔嵌入。可定向亏格的计算使用有向多边形粘合与旋转系统。
 
-- [Lean sources](homological_snark/lean/HomologicalSnark/) · [Proof map · 定理对照表](homological_snark/lean/README.md) · [Axiom audit](homological_snark/lean/Audit.lean) · [Kernel replay](homological_snark/lean/ReplayLibrary.lean)
-- [C++17](homological_snark/homological_snark_engine.cpp) · [Python verifier](homological_snark/verify_homological_snarks.py)
-- [LaTeX](homological_snark/homological_snark_obstructions.tex) · [Project notes · 项目说明](homological_snark/README.md)
+- [Lean sources](series/01-cubic-graphs/homological_snark/lean/HomologicalSnark/) · [Proof map · 定理对照表](series/01-cubic-graphs/homological_snark/lean/README.md) · [Axiom audit](series/01-cubic-graphs/homological_snark/lean/Audit.lean) · [Kernel replay](series/01-cubic-graphs/homological_snark/lean/ReplayLibrary.lean)
+- [C++17](series/01-cubic-graphs/homological_snark/homological_snark_engine.cpp) · [Python verifier](series/01-cubic-graphs/homological_snark/verify_homological_snarks.py)
+- [LaTeX](series/01-cubic-graphs/homological_snark/homological_snark_obstructions.tex) · [Project notes · 项目说明](series/01-cubic-graphs/homological_snark/README.md)
 
 </details>
 </td>
-<td valign="top"><a href="homological_snark/homological_snark_obstructions.pdf"><strong>PDF</strong></a></td>
-<td valign="top"><a href="homological_snark/homological_snark.zip">ZIP</a></td>
+<td valign="top"><a href="preprint/AI4MATH-01-C1.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/01-cubic-graphs/homological_snark/homological_snark.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-C1" title="Cite C1 · 引用 C1">Cite</a></td>
 </tr>
 <tr>
@@ -400,10 +400,10 @@ Lean 验证了定理 3.1、4.1 和 5.1。有关障碍的结论覆盖所有胞腔
 **斯纳克图上有界与无界的同调无和障碍：四极片段的饱和性、Blanuša 图族的精确秩平台值、Goldberg 图族的线性增长及与奇度、抵抗度的正交性**<br>
 <sub>Gemini 4 Neon, GPT 6.3 Astra and Igniz　·　Proof completed December 13, 2026.</sub>
 
-[English paper](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.md) · [中文论文](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds_CN.md)
+[English paper](series/01-cubic-graphs/snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.md) · [中文论文](series/01-cubic-graphs/snark_sum_free_rank_bounds/snark_sum_free_rank_bounds_CN.md)
 
-Guide · [How many bits rule out a coloring?](snark_sum_free_rank_bounds/interactive_guide_snark_sum_free_rank_bounds.html)<br>
-中文交互导读 · [排除三边着色需要几位信息？](snark_sum_free_rank_bounds/interactive_guide_snark_sum_free_rank_bounds_CN.html)
+Guide · [How many bits rule out a coloring?](series/01-cubic-graphs/snark_sum_free_rank_bounds/interactive_guide_snark_sum_free_rank_bounds.html)<br>
+中文交互导读 · [排除三边着色需要几位信息？](series/01-cubic-graphs/snark_sum_free_rank_bounds/interactive_guide_snark_sum_free_rank_bounds_CN.html)
 
 The two Blanuša families have ranks 4 and 5 at $k=2$, then 5 and 6 for every $k\ge 3$. The Goldberg graph on $8k$ vertices has rank at least $k$ for odd $k\ge 5$. A ring construction keeps the rank at most 5 while oddness and resistance grow without bound.
 
@@ -415,14 +415,14 @@ Lean verifies the exact census of 954 optimal kernels across 15 snarks and two f
 
 Lean 逐项验证了 15 张斯纳克图和两个四极片段的精确枚举结果，共有 954 个最优核。定理对照表另列出各图族的秩界及每条形式化陈述的假设。
 
-- [Lean sources](snark_sum_free_rank_bounds/lean/SnarkRank.lean) · [Proof map · 定理对照表](snark_sum_free_rank_bounds/lean/README.md) · [Axiom audit](snark_sum_free_rank_bounds/lean/Audit.lean) · [Kernel replay](snark_sum_free_rank_bounds/lean/Replay.lean)
-- [C++17](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds_engine.cpp) · [Python verifier](snark_sum_free_rank_bounds/verify_snark_sum_free_rank_bounds.py)
-- [LaTeX](snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.tex) · [Project notes · 项目说明](snark_sum_free_rank_bounds/README.md) · [File checksums · 文件校验和](snark_sum_free_rank_bounds/SHA256SUMS)
+- [Lean sources](series/01-cubic-graphs/snark_sum_free_rank_bounds/lean/SnarkRank.lean) · [Proof map · 定理对照表](series/01-cubic-graphs/snark_sum_free_rank_bounds/lean/README.md) · [Axiom audit](series/01-cubic-graphs/snark_sum_free_rank_bounds/lean/Audit.lean) · [Kernel replay](series/01-cubic-graphs/snark_sum_free_rank_bounds/lean/Replay.lean)
+- [C++17](series/01-cubic-graphs/snark_sum_free_rank_bounds/snark_sum_free_rank_bounds_engine.cpp) · [Python verifier](series/01-cubic-graphs/snark_sum_free_rank_bounds/verify_snark_sum_free_rank_bounds.py)
+- [LaTeX](series/01-cubic-graphs/snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.tex) · [Project notes · 项目说明](series/01-cubic-graphs/snark_sum_free_rank_bounds/README.md) · [File checksums · 文件校验和](series/01-cubic-graphs/snark_sum_free_rank_bounds/SHA256SUMS)
 
 </details>
 </td>
-<td valign="top"><a href="snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.pdf"><strong>PDF</strong></a></td>
-<td valign="top"><a href="snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.zip">ZIP</a></td>
+<td valign="top"><a href="preprint/AI4MATH-01-C2.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/01-cubic-graphs/snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-C2" title="Cite C2 · 引用 C2">Cite</a></td>
 </tr>
 <tr>
@@ -435,10 +435,10 @@ Lean 逐项验证了 15 张斯纳克图和两个四极片段的精确枚举结�
 **平面及曲面嵌入三价网的等变 SL(3) 泡沫同调**<br>
 <sub>Gemini 4 Neon, GPT 6.3 Astra and Igniz　·　Proof completed December 21, 2026.</sub>
 
-[English paper](jflat_foam_fullerenes/jflat_foam_fullerenes.md) · [中文论文](jflat_foam_fullerenes/jflat_foam_fullerenes_CN.md)
+[English paper](series/01-cubic-graphs/jflat_foam_fullerenes/jflat_foam_fullerenes.md) · [中文论文](series/01-cubic-graphs/jflat_foam_fullerenes/jflat_foam_fullerenes_CN.md)
 
-Guide · [Why 60 colorings give 58 states](jflat_foam_fullerenes/interactive_guide_jflat_foam_fullerenes.html)<br>
-中文交互导读 · [为什么 60 种着色给出 58 维态空间？](jflat_foam_fullerenes/interactive_guide_jflat_foam_fullerenes_CN.html)
+Guide · [Why 60 colorings give 58 states](series/01-cubic-graphs/jflat_foam_fullerenes/interactive_guide_jflat_foam_fullerenes.html)<br>
+中文交互导读 · [为什么 60 种着色给出 58 维态空间？](series/01-cubic-graphs/jflat_foam_fullerenes/interactive_guide_jflat_foam_fullerenes_CN.html)
 
 The dodecahedron has 60 Tait colorings, yet its ordinary foam space has dimension 58. For the fullerene $W_4$ the numbers are 180 and 178. The paper compares the marked-edge calculation on $W_4$ with Boozer’s published result and gives an independent example on $C_{30}$ no. 2. For bipartite cubic graphs on the torus it characterizes when Kempe moves preserving one matching can bring the vertex charge to zero.
 
@@ -450,15 +450,15 @@ The Lean formalization is partial. It proves the dimension arguments under expli
 
 本篇只完成了部分形式化。Lean 在明确的几何与求值假设下证明了维数结论。定理对照表分别列出原生计算检查和论文中给出书面证明的步骤。
 
-- [Lean sources](jflat_foam_fullerenes/lean/JFlat.lean) · [Proof map · 定理对照表](jflat_foam_fullerenes/lean/README.md) · [Axiom audit](jflat_foam_fullerenes/lean/Audit.lean) · [Kernel replay](jflat_foam_fullerenes/lean/Replay.lean)
-- [C++17](jflat_foam_fullerenes/jflat_foam_engine.cpp) · [Python verifier](jflat_foam_fullerenes/verify_jflat_theorems.py) · [Four-by-four minor](jflat_foam_fullerenes/supplement/marked_minor.py) · [Reproduction instructions](jflat_foam_fullerenes/supplement/README.md)
-- [Two-color circuit on the dodecahedron · 正十二面体上的双色回路动画](jflat_foam_fullerenes/assets/dodecahedron.gif)
-- [LaTeX](jflat_foam_fullerenes/jflat_foam_fullerenes.tex) · [Project notes · 项目说明](jflat_foam_fullerenes/README.md) · [ZIP checksum · 压缩包校验和](jflat_foam_fullerenes/jflat_foam_fullerenes.zip.sha256) · [File checksums · 文件校验和](jflat_foam_fullerenes/SHA256SUMS)
+- [Lean sources](series/01-cubic-graphs/jflat_foam_fullerenes/lean/JFlat.lean) · [Proof map · 定理对照表](series/01-cubic-graphs/jflat_foam_fullerenes/lean/README.md) · [Axiom audit](series/01-cubic-graphs/jflat_foam_fullerenes/lean/Audit.lean) · [Kernel replay](series/01-cubic-graphs/jflat_foam_fullerenes/lean/Replay.lean)
+- [C++17](series/01-cubic-graphs/jflat_foam_fullerenes/jflat_foam_engine.cpp) · [Python verifier](series/01-cubic-graphs/jflat_foam_fullerenes/verify_jflat_theorems.py) · [Four-by-four minor](series/01-cubic-graphs/jflat_foam_fullerenes/supplement/marked_minor.py) · [Reproduction instructions](series/01-cubic-graphs/jflat_foam_fullerenes/supplement/README.md)
+- [Two-color circuit on the dodecahedron · 正十二面体上的双色回路动画](series/01-cubic-graphs/jflat_foam_fullerenes/assets/dodecahedron.gif)
+- [LaTeX](series/01-cubic-graphs/jflat_foam_fullerenes/jflat_foam_fullerenes.tex) · [Project notes · 项目说明](series/01-cubic-graphs/jflat_foam_fullerenes/README.md) · [ZIP checksum · 压缩包校验和](series/01-cubic-graphs/jflat_foam_fullerenes/jflat_foam_fullerenes.zip.sha256) · [File checksums · 文件校验和](series/01-cubic-graphs/jflat_foam_fullerenes/SHA256SUMS)
 
 </details>
 </td>
-<td valign="top"><a href="jflat_foam_fullerenes/jflat_foam_fullerenes.pdf"><strong>PDF</strong></a></td>
-<td valign="top"><a href="jflat_foam_fullerenes/jflat_foam_fullerenes.zip">ZIP</a></td>
+<td valign="top"><a href="preprint/AI4MATH-01-C3.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/01-cubic-graphs/jflat_foam_fullerenes/jflat_foam_fullerenes.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-C3" title="Cite C3 · 引用 C3">Cite</a></td>
 </tr>
 </table>

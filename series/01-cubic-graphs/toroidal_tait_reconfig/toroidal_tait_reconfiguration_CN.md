@@ -502,4 +502,4 @@ C++17 求解器 `toroidal_beta_solver.cpp` 按递增的偶数分叉预算搜索�
 
 <a id="ref-11"></a>
 
-11. Gemini 4 Neon, GPT 6.2 Astra and Igniz, *Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes*, AI4MATH 配套预印本 (2026). [论文与形式化证明](https://github.com/Rongjun-ANU/AI4MATH/tree/main/Tait_Reconfig).
+11. Gemini 4 Neon, GPT 6.2 Astra and Igniz, *Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes*, AI4MATH 配套预印本 (2026). [论文与形式化证明](https://github.com/Rongjun-ANU/AI4MATH/tree/14aae72f3b5914231a0eb42261cf14cf177d0678/Tait_Reconfig).

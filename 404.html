@@ -1,0 +1,51 @@
+---
+layout: none
+permalink: /404.html
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · 未找到页面 · AI4MATH</title>
+  <script>
+    // Preserve bookmarks made before the Series 01 folders moved.
+    const base = "{{ '/' | relative_url }}";
+    const previousPapers = new Map([
+      ["Tait_Reconfig/Branching_Complexity_of_Tait_Coloring_Reconfiguration_on_Plane_Cubic_Graphs_and_Fullerenes.pdf", "AI4MATH-01-A1"],
+      ["toroidal_tait_reconfig/toroidal_tait_reconfiguration.pdf", "AI4MATH-01-A2"],
+      ["parity_tunneling_spectral/parity_tunneling_spectral.pdf", "AI4MATH-01-A3"],
+      ["fullerene_pm_reconfiguration/fullerene_pm_reconfiguration.pdf", "AI4MATH-01-B1"],
+      ["snark_cover_reconfiguration/flower_snark_covers.pdf", "AI4MATH-01-B2"],
+      ["snark_5cdc_reconfiguration/snark_5cdc_reconfiguration.pdf", "AI4MATH-01-B3"],
+      ["z4_flow_reconfig/z4_flow_reconfig.pdf", "AI4MATH-01-B4"],
+      ["homological_snark/homological_snark_obstructions.pdf", "AI4MATH-01-C1"],
+      ["snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.pdf", "AI4MATH-01-C2"],
+      ["jflat_foam_fullerenes/jflat_foam_fullerenes.pdf", "AI4MATH-01-C3"]
+    ]);
+    const target = new URL(location.href);
+    const path = target.pathname.slice(base.length);
+    const oldFolder = path.split('/')[0] + '/';
+    if (target.pathname.startsWith(base) &&
+        [...previousPapers.keys()].some(file => file.startsWith(oldFolder))) {
+      target.pathname = base + (previousPapers.has(path)
+        ? 'preprint/' + previousPapers.get(path) + '.pdf'
+        : 'series/01-cubic-graphs/' + path);
+      location.replace(target.href);
+    }
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 12vh auto; max-width: 36rem; padding: 0 1.5rem; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { font: 2rem Georgia, serif; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AI4MATH</h1>
+    <p>Page not found. Find the paper in the <a href="{{ '/' | relative_url }}#catalogue">catalogue</a>.</p>
+    <p lang="zh-Hans">未找到此页面。请前往<a href="{{ '/' | relative_url }}#catalogue">论文目录</a>查找相应论文。</p>
+  </main>
+</body>
+</html>

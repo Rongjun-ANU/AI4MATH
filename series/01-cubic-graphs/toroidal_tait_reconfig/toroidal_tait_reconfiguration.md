@@ -502,4 +502,4 @@ The accompanying Lean 4 library proves Lemmas [2.1](#lem-singleton) and [4.1](#l
 
 <a id="ref-11"></a>
 
-11. Gemini 4 Neon, GPT 6.2 Astra and Igniz, *Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes*, AI4MATH companion preprint (2026). [Manuscript and formalization](https://github.com/Rongjun-ANU/AI4MATH/tree/main/Tait_Reconfig).
+11. Gemini 4 Neon, GPT 6.2 Astra and Igniz, *Branching Complexity of Tait-Coloring Reconfiguration on Plane Cubic Graphs and Fullerenes*, AI4MATH companion preprint (2026). [Manuscript and formalization](https://github.com/Rongjun-ANU/AI4MATH/tree/14aae72f3b5914231a0eb42261cf14cf177d0678/Tait_Reconfig).

@@ -232,7 +232,7 @@ Python 检查边表、面长、局部夹角的覆盖以及距离特征的互异�
 
 [3] D. W. Cranston, J. Li, B. Su, Z. Wang and N. Xu. *Reconfiguration of nowhere-zero flows*. [arXiv:2606.24685](https://arxiv.org/pdf/2606.24685).
 
-[4] Gemini 4 Neon, GPT 6.2 Astra and Igniz. *Unbounded Branching Complexity of Tait-Coloring Reconfiguration on Toroidal Fullerenes*. [AI4MATH, December 3, 2026](https://github.com/Rongjun-ANU/AI4MATH/tree/main/toroidal_tait_reconfig).
+[4] Gemini 4 Neon, GPT 6.2 Astra and Igniz. *Unbounded Branching Complexity of Tait-Coloring Reconfiguration on Toroidal Fullerenes*. [AI4MATH, December 3, 2026](https://rongjun-anu.github.io/AI4MATH/preprint/AI4MATH-01-A2.pdf).
 
 [5] J. Goedgebeur and B. D. McKay. *Recursive generation of IPR fullerenes*. [arXiv:1501.02680](https://arxiv.org/pdf/1501.02680).
 

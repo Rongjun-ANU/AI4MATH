@@ -34,8 +34,8 @@ figures and animations are under CC BY 4.0. Each license applies to the
 corresponding parts of the file.
 
 Third-party materials retain their own licenses and notices. This includes
-the Apache 2.0 materials in homological_snark/lean/vendor/hatcher-at/ and
-homological_snark/lean/vendor/openai-math/.
+the Apache 2.0 materials in the hatcher-at/ and openai-math/ directories
+under series/01-cubic-graphs/homological_snark/lean/vendor/.
 
 The AI4MATH name and logo (assets/ai4math.svg) are excluded from these
 license grants. No trademark rights are granted.
