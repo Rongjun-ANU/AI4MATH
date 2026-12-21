@@ -80,7 +80,7 @@ layout: none
       }
     });
   </script>
-  <main class="catalogue">
+  {%- capture page_content -%}
     {% comment %}Use the repository README directly. Parse Markdown inside disclosures
     and preserve TeX's escaped braces when Kramdown processes inline math.{% endcomment %}
     {%- capture readme -%}{% include_relative README.md %}{%- endcapture -%}
@@ -118,7 +118,15 @@ layout: none
       {%- endunless -%}
       href="{{ prefix }}{{ part }}
     {%- endfor -%}
+  {%- endcapture -%}
+  {% comment %}Both sections use the README's Markdown and link handling.{% endcomment %}
+  {%- assign sections = page_content | split: '<!-- site-footer -->' -%}
+  <main class="catalogue">
+    {{ sections[0] }}
   </main>
+  <footer>
+    {{ sections[1] }}
+  </footer>
   <script>
     // Give repeated PDF and ZIP links their paper title for screen readers.
     document.querySelectorAll('main tr').forEach((row, index) => {

@@ -439,3 +439,14 @@ Found an error? [Open a GitHub issue](https://github.com/Rongjun-ANU/AI4MATH/iss
 如发现问题，欢迎[在 GitHub 上反馈](https://github.com/Rongjun-ANU/AI4MATH/issues)，请注明论文编号及相关定理编号或运行的命令。
 
 [↑ Top · 返回页首](#ai4math)　[↑ Catalogue · 论文目录](#catalogue)
+
+<!-- site-footer -->
+
+---
+
+<p>
+  <strong>© 2026 Igniz · AI4MATH</strong><br>
+  <span>Code · <span lang="zh-Hans">代码</span> <a href="LICENSES/MIT.txt">MIT</a></span><br>
+  <span>Papers &amp; illustrations · <span lang="zh-Hans">论文与图示</span> <a href="LICENSES/CC-BY-4.0.txt">CC BY 4.0</a></span><br>
+  <a href="LICENSE">License scope · <span lang="zh-Hans">许可范围</span></a>
+</p>
