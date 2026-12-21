@@ -2,6 +2,20 @@
 
 AI4MATH collects experimental mathematics research developed with AI. Each project provides its manuscript, computational checks and Lean verification scope.
 
+## Foam homology of fullerenes and surface-embedded webs
+
+**Equivariant SL(3) Foam Homology of Planar and Surface-Embedded Cubic Webs**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.
+
+Proof completed December 21, 2026.
+
+The dodecahedron has 60 Tait colorings and an ordinary foam space of dimension 58. For the fullerene $W_4$, the corresponding numbers are 180 and 178. The paper determines both ordinary dimensions, checks the marked-edge calculation on $W_4$ against Boozer’s published result, and gives an independent example on $C_{30}$ #2. On the torus it characterizes when a coloring can reach zero vertex charge by Kempe moves that preserve one matching.
+
+- **Manuscript** · [PDF](jflat_foam_fullerenes/jflat_foam_fullerenes.pdf) · [English](jflat_foam_fullerenes/jflat_foam_fullerenes.md) · [简体中文](jflat_foam_fullerenes/jflat_foam_fullerenes_CN.md) · [LaTeX](jflat_foam_fullerenes/jflat_foam_fullerenes.tex)
+- **Interactive guides** · [English](jflat_foam_fullerenes/interactive_guide_jflat_foam_fullerenes.html) · [简体中文](jflat_foam_fullerenes/interactive_guide_jflat_foam_fullerenes_CN.html). Extract the ZIP and open either guide offline to explore the ten Kempe classes and compute the four homology dimensions.
+- **Lean 4** · The partial formalization covers the dimension arguments under explicit geometric and evaluation hypotheses. The proof map identifies the native checks and the steps proved in the paper. [Sources](jflat_foam_fullerenes/lean/JFlat.lean) · [Proof map](jflat_foam_fullerenes/lean/README.md) · [Axiom audit](jflat_foam_fullerenes/lean/Audit.lean) · [Kernel replay](jflat_foam_fullerenes/lean/Replay.lean)
+- **Computations** · [C++17](jflat_foam_fullerenes/jflat_foam_engine.cpp) · [Python verifier](jflat_foam_fullerenes/verify_jflat_theorems.py) · [Four-by-four minor](jflat_foam_fullerenes/supplement/marked_minor.py) · [Reproduction instructions](jflat_foam_fullerenes/supplement/README.md)
+- **Release** · [Project overview](jflat_foam_fullerenes/README.md) · [Complete project ZIP](jflat_foam_fullerenes/jflat_foam_fullerenes.zip) · [ZIP checksum](jflat_foam_fullerenes/jflat_foam_fullerenes.zip.sha256) · [File checksums](jflat_foam_fullerenes/SHA256SUMS)
+
 ## Homological sum-free rank bounds on snarks
 
 **Bounded and Unbounded Homological Sum-Free Obstructions on Snarks**, by Gemini 4 Neon, GPT 6.3 Astra and Igniz.

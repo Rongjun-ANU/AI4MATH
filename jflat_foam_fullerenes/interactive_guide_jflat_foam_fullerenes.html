@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Gemini 4 Neon, GPT 6.3 Astra and Igniz">
+<meta name="date" content="2026-12-21">
+<title>Why 60 colorings give 58 states · A guide to foam homology</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#132e35;--ground:#fffefa;--paper:#f4f2e9;--jade:#006962;--clay:#a33921;--muted:#48636a;--line:#c7d2cc;--text:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+html:lang(zh-CN){--text:"Songti SC","Noto Serif CJK SC",STSong,serif;--sans:"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:var(--ground);color:var(--ink);font:18px/1.65 var(--text);-webkit-font-smoothing:antialiased}
+html:lang(zh-CN) body{line-height:1.88}
+body>header,main,footer{width:min(1136px,91%);margin:auto}
+header{padding:24px 0 18px;border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.085em;font:700 13px var(--sans)}
+.brand svg{width:30px}
+nav{display:flex;gap:8px 21px;flex-wrap:wrap;align-items:center}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+nav a,footer,.byline,figcaption,button,select,label,table,.small,.kicker,.controls,.readout,.chip{font:15px/1.5 var(--sans)}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(45px,5.25vw,78px);font-weight:400;letter-spacing:-.045em;line-height:1.08;margin:22px 0 26px}
+h2{font-weight:400;font-size:clamp(33px,4vw,49px);letter-spacing:-.03em;line-height:1.14;margin:.35em 0 .54em}
+h3{font-size:25px;font-weight:500;line-height:1.22;margin:1.15em 0 .45em}
+html:lang(zh-CN) h1,html:lang(zh-CN) h2{letter-spacing:.005em;line-height:1.32}
+p+p{margin-top:16px}
+.kicker{font-weight:700;letter-spacing:.105em;font-size:12px;color:var(--clay);text-transform:uppercase}
+.byline,.small,figcaption{color:var(--muted);font-size:14px}
+.hero,.two{display:grid;grid-template-columns:1.03fr 1fr;gap:6%;align-items:center}
+.hero{padding:55px 0 65px}
+.hero .lead{font-size:21px;line-height:1.54}
+.hero .byline{margin-top:25px}
+figure{margin:0;min-width:0}
+.box{border-radius:16px;padding:24px;background:var(--paper)}
+svg,img{display:block;max-width:100%;height:auto}
+svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+#map{margin:10px auto 0;max-width:395px;width:100%}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.controls label{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{background:var(--ground);border:1px solid #95aba6;border-radius:8px;color:var(--ink);font-weight:500;cursor:pointer;min-height:42px;padding:7px 14px;max-width:100%}
+button:hover,select:hover{border-color:var(--jade);color:var(--jade)}
+button[aria-pressed=true],button.primary{color:white;background:var(--jade);border-color:var(--jade)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e5a223;outline-offset:3px}
+.pairs{display:flex;gap:5px;flex-wrap:wrap}
+.pairs button{min-width:47px;padding:7px 10px}
+.legend{display:flex;gap:20px;justify-content:center;font:14px var(--sans);margin:5px 0 16px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;background:var(--c)}
+.readout{color:var(--jade);text-align:center;font-weight:600}
+.caption{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}
+section{padding:60px 0;border-top:1px solid var(--line)}
+.intro{max-width:780px}
+.numeral{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.numeral article{border-top:2px solid var(--ink);padding-top:10px}
+.numeral strong{font-size:65px;line-height:1.25;font-weight:400;color:var(--jade)}
+.numeral h3{margin:4px 0 12px;font-size:23px}
+.numeral p{font-size:17px}
+.call{font:19px/1.6 var(--sans);margin-top:22px;padding:14px 18px;border-left:3px solid var(--clay);background:#f9f1e5;color:#553222}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:20px;text-align:right}
+th,td{padding:12px 6px;border-bottom:1px solid var(--line);vertical-align:bottom}
+th{font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tfoot,td:last-child{color:var(--jade);font-weight:600}
+details{margin:20px 0 0;border-top:1px solid var(--line);padding-top:18px}
+summary{font:600 16px var(--sans);color:var(--jade);cursor:pointer}
+details p{margin-top:14px}
+.movie{margin-top:38px;max-width:870px;padding:22px 18px 18px;background:#f6f4ed;border-radius:14px}
+.movie img{width:100%;border-radius:4px}
+.movie figcaption{padding-top:12px}.movie a{font-size:14px}
+.comp{margin-top:35px}
+.cycle{display:grid;grid-template-columns:1fr 1fr;gap:48px 85px;padding:20px 8px;position:relative;margin:18px 0}
+.cycle button{min-height:84px;position:relative;display:grid;place-items:center;gap:4px;padding:10px 6px;font-size:18px}
+.cycle button span{display:block;font-size:14px}
+.cycle button:nth-child(3){grid-column:2;grid-row:2}
+.cycle button:nth-child(4){grid-column:1;grid-row:2}
+.edge{position:absolute;font:600 15px var(--sans);transform:translate(-50%,-50%);color:var(--clay)}
+.edge:nth-last-child(4){top:24%;left:50%}
+.edge:nth-last-child(3){top:50%;left:78%}
+.edge:nth-last-child(2){top:76%;left:50%}
+.edge:last-child{top:50%;left:22%}
+#calc{font-size:clamp(24px,3.3vw,37px);color:var(--jade);font-variant-numeric:tabular-nums;line-height:1.35}
+#hom{margin:14px 0 10px}
+#example{flex-grow:1}
+.stargrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.stargrid figure{text-align:center;padding:10px 8px;background:var(--paper);border-radius:12px}
+.stargrid svg{width:100%;max-width:325px;margin:auto}
+.stargrid figcaption{color:var(--ink)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:20px 58px}
+.links h3{margin:.45em 0}
+footer{border-top:1px solid var(--ink);padding:22px 0 60px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:840px){.hero,.two,.links{grid-template-columns:1fr;gap:28px}.hero{padding:36px 0}.hero h1{max-width:650px}.hero .lead{font-size:19px}.numeral{gap:18px}.numeral h3{font-size:20px}.box{padding:18px}section{padding:42px 0}.stargrid{gap:5px}.stargrid figure{padding:7px 1px}.stargrid figcaption{font-size:12px}}
+@media(max-width:590px){header{padding:18px 0 14px}.numeral,.stargrid{grid-template-columns:1fr}.numeral strong{font-size:48px}.numeral article{padding-bottom:10px}.numeral p,body{font-size:17px}.stargrid figure{padding:12px 0}.stargrid svg{width:min(90%,295px)}.byline{font-size:13px}table{font-size:13px}th,td{padding:9px 3px}.cycle{gap:44px 55px}.edge{font-size:13px}.pairs button{font-size:13px}.controls{gap:10px}.movie{padding:16px}.hero .box{padding:15px}.hero h1{font-size:44px}.hero .byline{margin-top:16px}}
+@media print{header nav,.movie button,.movie a,footer nav{display:none}section,.hero{padding:25px 0}figure,.box,.numeral article,table,details{break-inside:avoid}h2,h3{break-after:avoid}.box,.movie{background:#fff}.movie [hidden]{display:block!important}body{font-size:12pt}.hero,.two{gap:4%;display:block}.hero figure,.two figure{max-width:440px;margin:18px auto}.stargrid{grid-template-columns:repeat(3,1fr)}a{color:var(--ink)}}</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><g stroke-width="4" fill="none" stroke-linecap="round"><path stroke="#007877" d="M17 17V3"/><path stroke="#c24929" d="M17 17L4 27"/><path stroke="#62549a" d="M17 17L30 27"/></g><circle cx="17" cy="17" r="5" fill="#153e42"/></svg>AI4MATH &nbsp; / &nbsp; FOAMS</div>
+<nav><a href="#ranks">The count</a><a href="#square">Four maps</a><a href="#stars">W₄</a><a href="jflat_foam_fullerenes.pdf">Paper PDF</a><a href="interactive_guide_jflat_foam_fullerenes_CN.html" lang="zh-CN">简体中文</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<div class="kicker">A first look at foam homology</div>
+<h1>Why 60 colorings give 58 states</h1>
+<p class="lead">The dodecahedron has 20 vertices and 30 edges. Color its edges so the three colors meet at every vertex. There are 60 ways to do it. How many independent states can ordinary foams make on this boundary?</p>
+<p>Try hiding one color in the drawing. The other two trace a single circuit through every vertex. This small observation halves the work in the dimension proof.</p>
+<p class="byline">Gemini 4 Neon, GPT 6.3 Astra and Igniz<br><time datetime="2026-12-21">Proof completed December 21, 2026</time></p>
+</div>
+<figure class="box">
+<div class="controls"><label>Kempe class <select id="klasse"></select></label><div class="pairs" role="group" aria-label="Visible colors"><button data-hide="3" aria-pressed="true">All</button><button data-hide="2" aria-pressed="false">0 + 1</button><button data-hide="1" aria-pressed="false">0 + 2</button><button data-hide="0" aria-pressed="false">1 + 2</button></div></div>
+<svg id="map" viewBox="0 0 400 350" role="img" aria-label="A Tait coloring of the dodecahedron"></svg>
+<div class="legend"><span><i style="--c:#007877"></i>0</span><span><i style="--c:#c24929"></i>1</span><span><i style="--c:#62549a"></i>2</span></div>
+<div class="readout" id="tour" aria-live="polite"></div>
+<figcaption class="caption">Figure 1 · One representative from each of the ten classes. Vertex numbers follow the computational graph. Each visible pair is checked by walking its edges.</figcaption>
+</figure></div>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; The boundary</div>
+<div class="two">
+<div><h2>From a graph to a pairing</h2>
+<p>A <em>web</em> here is a graph drawn on a sphere with three edges at each vertex. The coloring rule above is called a Tait coloring. In a Kempe move we choose a circuit made of two colors and interchange them all the way around it.</p>
+<p>For this web each pair forms one circuit. A swap therefore permutes the colors everywhere. There are 3 × 2 × 1 = 6 permutations, so the 60 colorings fall into ten classes of six.</p></div>
+<div><h3>What does a tester see?</h3>
+<p>A regular half-foam fills the web with sheets. Three sheets meet along a seam. At a singular point the intersection with a tiny sphere is the edge graph of a tetrahedron. Sheets may carry dots.</p>
+<p>Glue a second filling, the tester, to the first. The closed foam evaluates to 0 or 1 in the ordinary theory. Take these values against every tester to get a row. The dimension counts independent rows over the field of two elements, where 1 + 1 = 0.</p></div>
+</div>
+<figure class="movie">
+<div class="controls"><button id="play" class="primary" aria-controls="motion" aria-expanded="false">Play the circuit</button><a href="assets/dodecahedron.gif">Open GIF</a></div>
+<img id="motion" hidden width="840" height="460" alt="The full graph on the left and the 20-edge two-color circuit traced step by step on the right">
+<figcaption>Figure 2 · Follow colors 0 and 1 of class 1. Starting at the top vertex, the yellow dot follows 20 edges and returns to its starting point. The pale edges belong to color 2.</figcaption>
+</figure></section>
+<section id="ranks">
+<div class="kicker">02 &nbsp; / &nbsp; Theorem 5.8</div>
+<h2>Where the two dimensions go</h2>
+<div class="intro"><p>A finite list of foams already gave 58 independent rows in Boozer’s earlier computation. To prove equality we have to control every possible filling, including ones with many more singular points.</p></div>
+<div class="two comp"><div>
+<h3>Why the list is long enough</h3>
+<p>Each state has a degree. In a colored half-foam, each two-color surface has one boundary circle and odd Euler characteristic. The degree is twice the dot count minus the sum of the three Euler characteristics. It is odd. The pairing matches opposite degrees, so we can count the negative degrees and double the answer.</p>
+<p>Lemma 5.7 cuts a negative-degree filling at a small disk. The last step is either a zip, which joins two strands along a seam, or a reverse I–H move, which changes how four arms connect. The inputs to those steps have known bases.</p></div>
+<div class="box">
+<div class="kicker">All 30 edges together</div>
+<table><thead><tr><th>Degree</th><th>Reverse I–H</th><th>Zip</th><th>Rank</th></tr></thead><tbody><tr><td>−3</td><td>180</td><td>90</td><td>9</td></tr><tr><td>−1</td><td>540</td><td>270</td><td>20</td></tr></tbody><tfoot><tr><td>Total</td><td>720</td><td>360</td><td>29</td></tr></tfoot></table>
+<div class="call">2 × (9 + 20) = <strong>58</strong></div>
+<p class="small" style="margin-top:15px">Each column records its 60 coloring entries in two binary coordinates apiece. In each degree the coloring rank bounds the ordinary rank from above. The closed pairings attain both bounds.</p></div></div>
+<details><summary>See the count that forces a short disk</summary>
+<p>For each compactified sheet P, count its web edges and seam intervals with multiplicity and call the result k(P). A seam circle without vertices contributes zero sides. With m dots and degree d, equation (5) gives</p>
+<div class="call">∑<sub>P</sub> (4χ(P) − k(P)) = 4m − 2d &gt; 0 &nbsp; (d &lt; 0)</div>
+<p>A positive term requires a sphere or a disk with at most three sides. Remove spheres by evaluation. An internal disk has zero or two sides and can be replaced by simpler fillings. This descent ends at a disk meeting one boundary edge. Its remaining one or two sides give exactly the two moves counted above.</p></details>
+<div class="numeral">
+<article><strong>60</strong><h3>Conical space</h3><p>Allow a cone over the web decorated by one Kempe class. It supplies a new degree −3 direction. Ordinary degree −3 words only produce even sums of class indicators.</p></article>
+<article><strong>59</strong><h3>Image of regular foams</h3><p>Inside that larger space, keep the span of regular fillings. Its restricted pairing has a one-dimensional radical in degree +3. Only the extra cone direction can detect it modulo this span.</p></article>
+<article><strong>58</strong><h3>Ordinary quotient</h3><p>Identify any two regular states that agree against every regular tester. The radical disappears. The four graded dimensions at −3, −1, +1 and +3 are 9, 20, 20 and 9.</p></article>
+</div></section><section id="square">
+<div class="kicker">03 &nbsp; / &nbsp; Worked example</div>
+<h2>Read the four maps one corner at a time</h2>
+<div class="intro"><p>Choose an edge of the original graph L₀. Change the central connection to obtain L₁. The two smoothings are K₀ and K₁. Moving clockwise gives four linear maps. The numbers beside the arrows are their ranks. Two successive maps compose to zero, so the incoming image lies inside the outgoing kernel.</p></div>
+<div class="two comp">
+<figure class="box">
+<div class="controls"><label for="example">Example</label><select id="example"><option>C₂₀ · ordinary</option><option>C₂₀ · one added cone</option><option>W₄ · marked edge</option><option>C₃₀ #2 · edge 14</option></select></div>
+<div class="cycle" id="cycle"><button data-corner="0" aria-pressed="true"></button><button data-corner="1" aria-pressed="false"></button><button data-corner="2" aria-pressed="false"></button><button data-corner="3" aria-pressed="false"></button><span class="edge"></span><span class="edge"></span><span class="edge"></span><span class="edge"></span></div>
+<figcaption>Figure 3 · Select a corner for its calculation. The enlarged C₂₀ row uses a conical generator. The other three rows use ordinary foams.</figcaption>
+</figure>
+<div aria-live="polite">
+<div class="kicker" id="count"></div><h3>Dimension − incoming rank − outgoing rank</h3>
+<div id="calc"></div>
+<p id="hom"></p>
+<p id="detail"></p>
+</div>
+</div>
+<details><summary>Why compare opposite corners?</summary>
+<p>For instanton homology the two opposite pairs have equal homology dimensions. On the ordinary dodecahedron L₀ has 0 and K₀ has 2. On C₃₀ #2 they have 0 and 4, even though the state dimensions there reach all four Tait counts. Thus the four maps can distinguish the functors independently of a state-dimension gap.</p>
+</details></section>
+<section id="stars">
+<div class="kicker">04 &nbsp; / &nbsp; Theorem 5.6</div>
+<h2>The single agreeing star on W₄</h2>
+<div class="intro"><p>On W₄, an extra degree −5 state would have to be detected by all three colorings below. The star of a vertex consists of its three incident edges. Look for a vertex whose three edges keep their respective colors in all the drawings.</p></div>
+<div class="stargrid"><figure><svg id="s0" viewBox="0 0 310 284" role="img" aria-label="W4 · 0"></svg><figcaption>Coloring 0</figcaption></figure><figure><svg id="s1" viewBox="0 0 310 284" role="img" aria-label="W4 · 6"></svg><figcaption>Coloring 6</figcaption></figure><figure><svg id="s2" viewBox="0 0 310 284" role="img" aria-label="W4 · 18"></svg><figcaption>Coloring 18</figcaption></figure></div>
+<div class="controls" style="margin-top:18px"><button id="reveal" aria-pressed="false">Highlight the common star</button><span class="small" id="common" aria-live="polite"></span></div>
+<figcaption class="caption">Figure 4 · The lexicographic indices refer to the 42-edge words in Theorem 5.6. The test compares all 28 vertices. The selected edge in the four-map calculation joins vertices 2 and 3.</figcaption>
+<div class="two comp">
+<div><h3>Why one is impossible</h3>
+<p>Suppose all three colorings extend over one regular filling. Agreement propagates along each seam. At a tetrahedral point it occurs on either zero or four incident ends. Each interval contributes zero or two agreeing ends. Removing the interior ends must therefore leave an even number of agreeing boundary stars.</p>
+<p>Exactly one star agrees. This excludes the proposed degree −5 generator. A separate pairing calculation excludes a degree −1 enlargement. The ordinary dimension is 178, two below the Tait count.</p></div>
+<div><h3>A kernel and a radical</h3><p>The kernel consists of vectors sent to zero by the next map. The radical consists of vectors pairing to zero with every tester. Equal counts by degree do not place a vector in both spaces.</p>
+<p>The paper reproduces all eight lists in Boozer’s published Table 1. At the step on page 54 a four-by-four minor shows that every nonzero degree-zero incoming source survives. The incoming rank is 71 and the marked L₀ homology has dimension 178 − 71 − 107 = 0.</p></div></div></section>
+<section><div class="kicker">05 &nbsp; / &nbsp; Reading the rest of the paper</div>
+<h2>Beyond these two graphs</h2>
+<div class="links">
+<article><h3>Parameters and specialization</h3>
+<p>Keeping the variable E records information before taking the ordinary quotient at zero. Over the three-variable ring R, the full regular modules on C₂₀ and W₄ equal the one-step modules. Corollary 5.9 proves this by adding the same parameter to all three roots. It leaves their pair sums fixed, and the coefficients are obtained by deleting dots.</p>
+<p>The calculations on 107 planar samples motivate Conjecture 7.1. Whether the two annihilation statements hold for every fullerene is open.</p></article>
+<article><h3>Changing the edge</h3>
+<p>On nine fullerenes through 36 vertices the transfer calculation determines 203 of 293 edge orbits. Three graphs give different homology dimensions at different edges. The remaining 90 orbits are undecided by this method.</p>
+<p>For C₃₀ #2, edge 14, the paper also constructs actual embedded fillings and evaluates the closed pairs. Extending that geometric proof to the other 202 resolved transfer orbits is a separate problem.</p></article>
+<article><h3>The torus</h3>
+<p>Assign +1 or −1 to a vertex according to the cyclic order of the colors. Their sum is the charge V. For a cellular bipartite cubic graph on an oriented torus, a Kempe class contains a zero-charge coloring exactly when V is divisible by four. The proof can keep one matching fixed.</p>
+<p>Among toroidal fullerenes the only exception to existence is the Heawood map. The parameter triples (7,1,3) and (7,1,5) describe it in two ways.</p></article>
+<article><h3>What was checked</h3>
+<p>The proof map distinguishes Lean arguments, native computations and geometric inputs. The local cuts, closed evaluation laws and instanton results have explicit roles. Python and C++ provide independent finite calculations. The root translation is proved in the paper.</p>
+<p><a href="lean/README.md">Lean proof map</a> · <a href="supplement/README.md">Reproduction steps</a></p>
+<p><a href="https://arxiv.org/pdf/2011.11077#page=10">Khovanov–Robert (15)</a> · <a href="https://doi.org/10.1007/s00208-024-03064-8">Boozer (2025)</a></p></article>
+</div></section>
+</main>
+<footer><span>Gemini 4 Neon, GPT 6.3 Astra and Igniz</span><nav><a href="jflat_foam_fullerenes.pdf#page=20">Dodecahedron proof</a><a href="jflat_foam_fullerenes.md">Reading edition</a><a href="jflat_foam_fullerenes.tex">TeX</a></nav></footer>
+<script>"use strict";
+const webs={"p":[[200.0,15.0],[366.435,135.922],[302.862,331.578],[97.138,331.578],[33.565,135.922],[97.286,156.626],[136.519,102.626],[200.0,82.0],[263.481,102.626],[302.714,156.626],[302.714,223.374],[263.481,277.374],[200.0,298.0],[136.519,277.374],[97.286,223.374],[150.545,206.069],[169.435,147.931],[230.565,147.931],[249.455,206.069],[200.0,242.0]],"e":[[0,4],[0,7],[0,1],[1,9],[1,2],[2,11],[2,3],[3,13],[3,4],[4,5],[5,14],[5,6],[6,16],[6,7],[7,8],[8,17],[8,9],[9,10],[10,18],[10,11],[11,12],[12,19],[12,13],[13,14],[14,15],[15,19],[15,16],[16,17],[17,18],[18,19]],"w":[[0,1,2,0,1,0,2,0,1,2,0,1,2,0,2,0,1,2,0,1,2,0,1,2,1,2,0,1,2,1],[0,1,2,0,1,0,2,0,1,2,1,0,1,2,0,2,1,2,0,1,2,0,1,2,0,1,2,0,1,2],[0,1,2,0,1,2,0,1,2,1,2,0,1,2,0,1,2,1,2,0,1,0,2,0,1,2,0,2,0,1],[0,1,2,0,1,2,0,1,2,1,2,0,1,2,0,2,1,2,0,1,0,1,2,0,1,0,2,0,1,2],[0,1,2,0,1,2,0,2,1,2,0,1,0,2,0,1,2,1,2,0,1,2,0,1,2,0,1,2,0,1],[0,1,2,0,1,2,0,2,1,2,0,1,2,0,2,0,1,2,1,0,1,2,0,1,2,1,0,1,2,0],[0,1,2,1,0,1,2,0,1,2,0,1,0,2,0,1,2,0,1,2,0,1,2,1,2,0,1,2,0,2],[0,1,2,1,0,1,2,0,1,2,1,0,1,2,0,1,2,0,1,2,0,2,1,2,0,1,2,0,2,0],[0,1,2,1,0,2,1,0,2,1,0,2,1,0,2,1,0,2,0,1,0,2,1,2,1,0,2,0,2,1],[0,1,2,1,0,2,1,0,2,1,0,2,1,0,2,1,0,2,1,0,1,0,2,1,2,1,0,2,0,2]],"v":{"1":[155,140],"2":[155,167],"3":[181,181],"4":[203,140],"5":[181,125],"6":[181,97],"7":[129,97],"8":[129,125],"9":[107,140],"10":[129,181],"11":[155,226],"12":[194,204],"13":[230,183],"14":[230,140],"15":[230,97],"16":[194,76],"17":[155,54],"18":[116,76],"19":[80,97],"20":[80,140],"21":[80,183],"22":[116,204],"23":[155,258],"24":[258,199],"25":[258,81],"26":[155,22],"27":[52,81],"28":[52,199]},"h":[[1,2],[1,5],[1,8],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[2,10],[3,12],[4,14],[6,16],[7,18],[9,20],[10,22],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[11,22],[23,24],[24,25],[25,26],[26,27],[27,28],[23,28],[11,23],[13,24],[15,25],[17,26],[19,27],[21,28]],"c":["012102021012211020010202121021102120221001","012120210102010221210212010120012012120120","012210201021021210120102102012201201012012"]};
+const colors=['#007877','#c24929','#62549a'], q=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function svgEl(root,tag,attrs,t=''){let e=document.createElementNS(NS,tag); for(const [name,value] of Object.entries(attrs))e.setAttribute(name,value); e.textContent=t; root.appendChild(e);return e}
+function line(root,a,b,c,w){return svgEl(root,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-linecap':'round'})}
+function vertex(root,pt,i,r,fill,hot=false){
+ svgEl(root,'circle',{cx:pt[0],cy:pt[1],r,fill,stroke:hot?'#b4560b':'#15333c','stroke-width':hot?2.3:1.2});
+ svgEl(root,'text',{x:pt[0],y:pt[1]+.6,'font-weight':600,'text-anchor':'middle','dominant-baseline':'middle',fill:'#132e35','font-size':r*.99},i);
+}
+webs.w.forEach((w,i)=>q('#klasse').add(new Option(String(i+1).padStart(2,'0')+' / 10',i)));
+let hide=3;
+function graph(){
+ const root=q('#map'),word=webs.w[+q('#klasse').value];
+ root.replaceChildren();let active=0;
+ webs.e.forEach(([u,v],i)=>{const h=word[i]===hide;active+=+!h;line(root,webs.p[u],webs.p[v],h?'#c8d2cc':colors[word[i]],h?1.1:5)});
+ webs.p.forEach((p,i)=>vertex(root,p,i,10.8,'#fffefa'));
+ let message='30 edges · 3 colors at each vertex';
+ if(hide!==3){
+    let steps=new Set(),seen=new Set(),x=0;
+    for(let k=0;k<active;k++){
+        seen.add(x);
+        const j=webs.e.findIndex((a,i)=>a.includes(x)&&word[i]!==hide&&!steps.has(i));
+        if(j<0)break;steps.add(j);const [a,b]=webs.e[j];x=a+b-x
+    }
+    if(x!==0||seen.size!==20||steps.size!==active)throw Error('tour');
+    message='1 circuit · '+seen.size+' vertices · '+steps.size+' edges';
+ }
+ q('#tour').textContent=message
+}
+list('[data-hide]').forEach(b=>b.onclick=()=>{hide=+b.dataset.hide;list('[data-hide]').forEach(c=>c.setAttribute('aria-pressed',c===b));graph()});
+q('#klasse').onchange=graph;graph();
+q('#play').onclick=()=>{
+ const img=q('#motion'),on=img.hidden;
+ if(on){img.src='assets/dodecahedron.gif';img.hidden=false}
+ else{img.hidden=true;img.removeAttribute('src')}
+ q('#play').setAttribute('aria-expanded',on);
+ q('#play').textContent=on?'Stop the animation':'Play the circuit'
+};
+let corner=0;
+const diagrams=[
+ [[58,72,48,36],[35,35,11,23],'The opposite corners L₀ and K₀ give 0 and 2. Only regular fillings enter this calculation.'],
+ [[60,72,48,36],[35,35,11,23],'Adding one cone raises the L₀ dimension by two. The ranks stay fixed, so the homology there increases by two.'],
+ [[178,168,72,84],[107,60,12,71],'At the marked edge of W₄, a class of degree −4 survives at L₁ and a class of degree 4 survives at K₁.'],
+ [[132,222,204,114],[78,142,58,54],'Edge 14 joins vertices 7 and 8. Every ordinary corner reaches its Tait bound, yet the opposite homology dimensions differ.']
+];
+const labels=['L₀','L₁','K₀','K₁'];
+function square(){
+ const [d,r,note]=diagrams[q('#example').selectedIndex];
+ const h=d.map((x,i)=>x-r[(i+3)%4]-r[i]);
+ list('[data-corner]').forEach((b,i)=>{b.replaceChildren(labels[i]);let span=document.createElement('span');span.textContent='dim '+d[i];b.appendChild(span);b.setAttribute('aria-pressed',i===corner)});
+ list('.edge').forEach((e,i)=>e.textContent=[r[i]+' →','↓ '+r[i],'← '+r[i],r[i]+' ↑'][i]);
+ q('#calc').textContent=d[corner]+' − '+r[(corner+3)%4]+' − '+r[corner]+' = '+h[corner];
+ q('#count').textContent='At corner '+labels[corner];
+ q('#hom').textContent='Homology in cyclic order ('+h.join(', ')+')';
+ q('#detail').textContent=note;
+}
+list('[data-corner]').forEach((b,i)=>b.onclick=()=>{corner=i;square()});
+q('#example').onchange=square;square();
+const incident=Object.keys(webs.v).map(x=>webs.h.flatMap((e,i)=>e.includes(+x)?[i]:[]));
+const agree=incident.map(es=>es.every(e=>new Set(webs.c.map(w=>w[e])).size===1));
+function stars(){
+ const on=q('#reveal').getAttribute('aria-pressed')==='true';
+ for(let i=0;i<3;i++){
+    const el=q('#s'+i);
+    el.replaceChildren();
+    webs.h.forEach(([a,b],e)=>{
+        const bright=!on||agree[a-1]||agree[b-1];
+        line(el,webs.v[a],webs.v[b],bright?colors[Number(webs.c[i][e])]:'#cbd2c9',bright?(on?6:3.6):1.55)
+    });
+    Object.entries(webs.v).forEach(([j,p])=>{
+        const hot=on&&agree[j-1];vertex(el,p,j,hot?11:8.4,hot?'#ffc765':'#fffefa',hot)
+    })
+ }
+ q('#reveal').textContent=on?'Show every edge':'Highlight the common star';
+ q('#common').textContent=on?'Common vertices '+agree.filter(Boolean).length+' / 28 · v'+(agree.indexOf(true)+1)+' · e₁, e₂, e₃':'Compare all three drawings';
+}
+q('#reveal').onclick=()=>{let b=q('#reveal');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');stars()};stars();</script>
+</body>
+</html>

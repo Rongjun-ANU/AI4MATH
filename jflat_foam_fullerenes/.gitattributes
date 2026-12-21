@@ -1,0 +1,8 @@
+# Preserve the bytes covered by SHA256SUMS on all platforms.
+* text=auto eol=lf
+*.pdf binary
+*.gif binary
+*.zip binary
+
+# Each unresolved record ends with five required empty TSV columns.
+lean/data/round9_edges.tsv whitespace=-blank-at-eol

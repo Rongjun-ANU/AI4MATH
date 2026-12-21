@@ -10,6 +10,12 @@ __pycache__/
 *.ilean
 
 # Verification executables built alongside their sources
+/jflat_foam_fullerenes/jflat
+/jflat_foam_fullerenes/jflat_foam_engine
+/jflat_foam_fullerenes/rotations
+/jflat_foam_fullerenes/lifts.in
+/jflat_foam_fullerenes/jflat-census.*/
+/jflat_foam_fullerenes/jflat-section5.*/
 /snark_sum_free_rank_bounds/engine
 /snark_sum_free_rank_bounds/snark_sum_free_rank_bounds_engine
 /z4_flow_reconfig/census
@@ -28,6 +34,9 @@ __pycache__/
 /parity_tunneling_spectral/Fullerenes_[0-9][0-9]
 
 # TeX intermediates
+/jflat_foam_fullerenes/jflat_foam_fullerenes.log
+/jflat_foam_fullerenes/jflat_foam_fullerenes.out
+/jflat_foam_fullerenes/jflat_foam_fullerenes.xdv
 /snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.log
 /snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.out
 /snark_sum_free_rank_bounds/snark_sum_free_rank_bounds.xdv

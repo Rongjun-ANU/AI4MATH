@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Gemini 4 Neon, GPT 6.3 Astra and Igniz">
+<meta name="date" content="2026-12-21">
+<title>为什么 60 种着色给出 58 维态空间 · 泡沫同调导读</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#132e35;--ground:#fffefa;--paper:#f4f2e9;--jade:#006962;--clay:#a33921;--muted:#48636a;--line:#c7d2cc;--text:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+html:lang(zh-CN){--text:"Songti SC","Noto Serif CJK SC",STSong,serif;--sans:"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:var(--ground);color:var(--ink);font:18px/1.65 var(--text);-webkit-font-smoothing:antialiased}
+html:lang(zh-CN) body{line-height:1.88}
+body>header,main,footer{width:min(1136px,91%);margin:auto}
+header{padding:24px 0 18px;border-bottom:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.085em;font:700 13px var(--sans)}
+.brand svg{width:30px}
+nav{display:flex;gap:8px 21px;flex-wrap:wrap;align-items:center}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+nav a,footer,.byline,figcaption,button,select,label,table,.small,.kicker,.controls,.readout,.chip{font:15px/1.5 var(--sans)}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(45px,5.25vw,78px);font-weight:400;letter-spacing:-.045em;line-height:1.08;margin:22px 0 26px}
+h2{font-weight:400;font-size:clamp(33px,4vw,49px);letter-spacing:-.03em;line-height:1.14;margin:.35em 0 .54em}
+h3{font-size:25px;font-weight:500;line-height:1.22;margin:1.15em 0 .45em}
+html:lang(zh-CN) h1,html:lang(zh-CN) h2{letter-spacing:.005em;line-height:1.32}
+p+p{margin-top:16px}
+.kicker{font-weight:700;letter-spacing:.105em;font-size:12px;color:var(--clay);text-transform:uppercase}
+.byline,.small,figcaption{color:var(--muted);font-size:14px}
+.hero,.two{display:grid;grid-template-columns:1.03fr 1fr;gap:6%;align-items:center}
+.hero{padding:55px 0 65px}
+.hero .lead{font-size:21px;line-height:1.54}
+.hero .byline{margin-top:25px}
+figure{margin:0;min-width:0}
+.box{border-radius:16px;padding:24px;background:var(--paper)}
+svg,img{display:block;max-width:100%;height:auto}
+svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+#map{margin:10px auto 0;max-width:395px;width:100%}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.controls label{display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{background:var(--ground);border:1px solid #95aba6;border-radius:8px;color:var(--ink);font-weight:500;cursor:pointer;min-height:42px;padding:7px 14px;max-width:100%}
+button:hover,select:hover{border-color:var(--jade);color:var(--jade)}
+button[aria-pressed=true],button.primary{color:white;background:var(--jade);border-color:var(--jade)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e5a223;outline-offset:3px}
+.pairs{display:flex;gap:5px;flex-wrap:wrap}
+.pairs button{min-width:47px;padding:7px 10px}
+.legend{display:flex;gap:20px;justify-content:center;font:14px var(--sans);margin:5px 0 16px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;background:var(--c)}
+.readout{color:var(--jade);text-align:center;font-weight:600}
+.caption{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}
+section{padding:60px 0;border-top:1px solid var(--line)}
+.intro{max-width:780px}
+.numeral{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.numeral article{border-top:2px solid var(--ink);padding-top:10px}
+.numeral strong{font-size:65px;line-height:1.25;font-weight:400;color:var(--jade)}
+.numeral h3{margin:4px 0 12px;font-size:23px}
+.numeral p{font-size:17px}
+.call{font:19px/1.6 var(--sans);margin-top:22px;padding:14px 18px;border-left:3px solid var(--clay);background:#f9f1e5;color:#553222}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:20px;text-align:right}
+th,td{padding:12px 6px;border-bottom:1px solid var(--line);vertical-align:bottom}
+th{font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tfoot,td:last-child{color:var(--jade);font-weight:600}
+details{margin:20px 0 0;border-top:1px solid var(--line);padding-top:18px}
+summary{font:600 16px var(--sans);color:var(--jade);cursor:pointer}
+details p{margin-top:14px}
+.movie{margin-top:38px;max-width:870px;padding:22px 18px 18px;background:#f6f4ed;border-radius:14px}
+.movie img{width:100%;border-radius:4px}
+.movie figcaption{padding-top:12px}.movie a{font-size:14px}
+.comp{margin-top:35px}
+.cycle{display:grid;grid-template-columns:1fr 1fr;gap:48px 85px;padding:20px 8px;position:relative;margin:18px 0}
+.cycle button{min-height:84px;position:relative;display:grid;place-items:center;gap:4px;padding:10px 6px;font-size:18px}
+.cycle button span{display:block;font-size:14px}
+.cycle button:nth-child(3){grid-column:2;grid-row:2}
+.cycle button:nth-child(4){grid-column:1;grid-row:2}
+.edge{position:absolute;font:600 15px var(--sans);transform:translate(-50%,-50%);color:var(--clay)}
+.edge:nth-last-child(4){top:24%;left:50%}
+.edge:nth-last-child(3){top:50%;left:78%}
+.edge:nth-last-child(2){top:76%;left:50%}
+.edge:last-child{top:50%;left:22%}
+#calc{font-size:clamp(24px,3.3vw,37px);color:var(--jade);font-variant-numeric:tabular-nums;line-height:1.35}
+#hom{margin:14px 0 10px}
+#example{flex-grow:1}
+.stargrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.stargrid figure{text-align:center;padding:10px 8px;background:var(--paper);border-radius:12px}
+.stargrid svg{width:100%;max-width:325px;margin:auto}
+.stargrid figcaption{color:var(--ink)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:20px 58px}
+.links h3{margin:.45em 0}
+footer{border-top:1px solid var(--ink);padding:22px 0 60px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:840px){.hero,.two,.links{grid-template-columns:1fr;gap:28px}.hero{padding:36px 0}.hero h1{max-width:650px}.hero .lead{font-size:19px}.numeral{gap:18px}.numeral h3{font-size:20px}.box{padding:18px}section{padding:42px 0}.stargrid{gap:5px}.stargrid figure{padding:7px 1px}.stargrid figcaption{font-size:12px}}
+@media(max-width:590px){header{padding:18px 0 14px}.numeral,.stargrid{grid-template-columns:1fr}.numeral strong{font-size:48px}.numeral article{padding-bottom:10px}.numeral p,body{font-size:17px}.stargrid figure{padding:12px 0}.stargrid svg{width:min(90%,295px)}.byline{font-size:13px}table{font-size:13px}th,td{padding:9px 3px}.cycle{gap:44px 55px}.edge{font-size:13px}.pairs button{font-size:13px}.controls{gap:10px}.movie{padding:16px}.hero .box{padding:15px}.hero h1{font-size:44px}.hero .byline{margin-top:16px}}
+@media print{header nav,.movie button,.movie a,footer nav{display:none}section,.hero{padding:25px 0}figure,.box,.numeral article,table,details{break-inside:avoid}h2,h3{break-after:avoid}.box,.movie{background:#fff}.movie [hidden]{display:block!important}body{font-size:12pt}.hero,.two{gap:4%;display:block}.hero figure,.two figure{max-width:440px;margin:18px auto}.stargrid{grid-template-columns:repeat(3,1fr)}a{color:var(--ink)}}</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><g stroke-width="4" fill="none" stroke-linecap="round"><path stroke="#007877" d="M17 17V3"/><path stroke="#c24929" d="M17 17L4 27"/><path stroke="#62549a" d="M17 17L30 27"/></g><circle cx="17" cy="17" r="5" fill="#153e42"/></svg>AI4MATH &nbsp; / &nbsp; 泡沫同调</div>
+<nav><a href="#ranks">维数</a><a href="#square">四个映射</a><a href="#stars">W₄</a><a href="jflat_foam_fullerenes.pdf">论文 PDF</a><a href="interactive_guide_jflat_foam_fullerenes.html" lang="en">English</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<div class="kicker">初识泡沫同调</div>
+<h1>为什么 60 种着色给出 58 维态空间</h1>
+<p class="lead">正十二面体有 20 个顶点、30 条边。给边着色，使每个顶点处三种颜色各出现一次。这样的着色有 60 种。以它为边界，普通泡沫能产生多少个线性无关的态？</p>
+<p>试着在图中隐藏一种颜色。余下两种颜色形成一条经过所有顶点的回路。这个观察把维数证明中的计算减到了一半。</p>
+<p class="byline">Gemini 4 Neon, GPT 6.3 Astra and Igniz<br><time datetime="2026-12-21">证明于 2026 年 12 月 21 日完成</time></p>
+</div>
+<figure class="box">
+<div class="controls"><label>Kempe 类 <select id="klasse"></select></label><div class="pairs" role="group" aria-label="显示的颜色"><button data-hide="3" aria-pressed="true">全部</button><button data-hide="2" aria-pressed="false">0 + 1</button><button data-hide="1" aria-pressed="false">0 + 2</button><button data-hide="0" aria-pressed="false">1 + 2</button></div></div>
+<svg id="map" viewBox="0 0 400 350" role="img" aria-label="正十二面体的 Tait 着色"></svg>
+<div class="legend"><span><i style="--c:#007877"></i>0</span><span><i style="--c:#c24929"></i>1</span><span><i style="--c:#62549a"></i>2</span></div>
+<div class="readout" id="tour" aria-live="polite"></div>
+<figcaption class="caption">图 1　十个类各取一个代表。顶点编号与计算程序一致。程序沿显示的双色边逐步行走，核对回路。</figcaption>
+</figure></div>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; 边界</div>
+<div class="two">
+<div><h2>从图到配对</h2>
+<p>这里的<em>网</em>是画在球面上的图，每个顶点接三条边。满足上面规则的着色称为 Tait 着色。一次 Kempe 变换选取一条双色回路，沿整条回路交换两种颜色。</p>
+<p>在这张网上，每对颜色都只形成一条回路，所以每次交换都在全图上置换颜色。颜色置换共有 3 × 2 × 1 = 6 种，因此 60 种着色分成十个类，每类六种。</p></div>
+<div><h3>测试泡沫能区分什么？</h3>
+<p>正则半泡沫用膜片填充这张网，三张膜片沿一条奇异缝相接。在奇异顶点周围取一个小球面，交线组成四面体的棱图。膜片上可以带点。</p>
+<p>将另一个填充作为测试泡沫，与第一个填充粘合。普通理论给这个闭泡沫赋值 0 或 1。对所有测试泡沫求值便得到一行。维数就是这些行在二元域上能取出的最大线性无关行数，在该域中 1 + 1 = 0。</p></div>
+</div>
+<figure class="movie">
+<div class="controls"><button id="play" class="primary" aria-controls="motion" aria-expanded="false">播放回路动画</button><a href="assets/dodecahedron.gif">打开 GIF</a></div>
+<img id="motion" hidden width="840" height="460" alt="左侧是全图，右侧逐步描出由 20 条边组成的双色回路">
+<figcaption>图 2　跟随第 1 类的颜色 0 和 1。从顶部顶点出发，黄色圆点沿 20 条边行走并回到起点。浅色细边对应颜色 2。</figcaption>
+</figure></section>
+<section id="ranks">
+<div class="kicker">02 &nbsp; / &nbsp; 定理 5.8</div>
+<h2>少了的两维在哪里</h2>
+<div class="intro"><p>Boozer 先前的有限计算已找到 58 个线性无关的行。要证明等号，还必须控制所有可能的填充，包括含有任意多个奇异顶点的填充。</p></div>
+<div class="two comp"><div>
+<h3>为什么有限列表已经足够</h3>
+<p>每个齐次态都有次数。在带着色的半泡沫中，每张双色曲面都只有一个边界圆周，欧拉示性数为奇数。次数等于点数的两倍减去三张双色曲面的欧拉示性数之和，因而也是奇数。配对将次数相反的分量对应，所以只需把负次维数相加后乘二。</p>
+<p>引理 5.7 在一张小圆盘处切开负次填充。末步或是沿一条奇异缝合拢两条弧，或是用逆向 I–H 变换改变四条臂的连接方式。两种操作的输入空间都有已知的基。</p></div>
+<div class="box">
+<div class="kicker">汇总全部 30 条边</div>
+<table><thead><tr><th>次数</th><th>逆向 I–H</th><th>合拢</th><th>秩</th></tr></thead><tbody><tr><td>−3</td><td>180</td><td>90</td><td>9</td></tr><tr><td>−1</td><td>540</td><td>270</td><td>20</td></tr></tbody><tfoot><tr><td>合计</td><td>720</td><td>360</td><td>29</td></tr></tfoot></table>
+<div class="call">2 × (9 + 20) = <strong>58</strong></div>
+<p class="small" style="margin-top:15px">每列记录 60 个着色分量，每个分量用两个二元坐标表示。在每个次数上，着色秩给出普通秩的上界。闭合配对在两个次数上都达到上界。</p></div></div>
+<details><summary>查看迫使短圆盘出现的计数公式</summary>
+<p>对每张紧化后的膜片 P，按重数统计它的网边和区间型奇异缝，记作 k(P)。无顶点的圆形奇异缝不贡献边。设点数为 m，次数为 d，由式 (5) 得</p>
+<div class="call">∑<sub>P</sub> (4χ(P) − k(P)) = 4m − 2d &gt; 0 &nbsp; (d &lt; 0)</div>
+<p>正项只能来自球面或至多三条边的圆盘。用求值消去球面。内部圆盘有零条或两条边，可用更简单的填充替换。这样逐步下降，最终遇到一张只接触一条边界网边的圆盘。其余的一条或两条边恰好给出上面计数的两种操作。</p></details>
+<div class="numeral">
+<article><strong>60</strong><h3>锥形态空间</h3><p>允许以一个 Kempe 类装饰整张网上的锥，就多出一个 −3 次方向。普通 −3 次的字只能给出偶数个类示性向量之和。</p></article>
+<article><strong>59</strong><h3>正则泡沫的像</h3><p>在较大空间中取正则填充张成的子空间。限制配对在 +3 次上有一维根基。模去这个子空间后，额外的锥方向恰好能检测到它。</p></article>
+<article><strong>58</strong><h3>普通商空间</h3><p>把对所有正则测试泡沫均给出相同结果的两个正则态视为相同，根基便消失了。在 −3、−1、+1 和 +3 次上，维数依次为 9、20、20 和 9。</p></article>
+</div></section><section id="square">
+<div class="kicker">03 &nbsp; / &nbsp; 算例</div>
+<h2>逐个角点读懂四个映射</h2>
+<div class="intro"><p>在原图 L₀ 中选定一条边。改变中心连接得到 L₁，两种光滑化给出 K₀ 和 K₁。顺时针方向有四个线性映射，箭头旁的数字表示秩。相邻映射的复合为零，所以入射映射的像包含在出射映射的核中。</p></div>
+<div class="two comp">
+<figure class="box">
+<div class="controls"><label for="example">实例</label><select id="example"><option>C₂₀ · 普通</option><option>C₂₀ · 添入一个锥</option><option>W₄ · 标记边</option><option>C₃₀ #2 · 边 14</option></select></div>
+<div class="cycle" id="cycle"><button data-corner="0" aria-pressed="true"></button><button data-corner="1" aria-pressed="false"></button><button data-corner="2" aria-pressed="false"></button><button data-corner="3" aria-pressed="false"></button><span class="edge"></span><span class="edge"></span><span class="edge"></span><span class="edge"></span></div>
+<figcaption>图 3　选择角点查看计算。扩充的 C₂₀ 一行使用了一个锥形生成元，其他三行仅使用普通泡沫。</figcaption>
+</figure>
+<div aria-live="polite">
+<div class="kicker" id="count"></div><h3>维数 − 入射秩 − 出射秩</h3>
+<div id="calc"></div>
+<p id="hom"></p>
+<p id="detail"></p>
+</div>
+</div>
+<details><summary>为何比较对角点？</summary>
+<p>在瞬子同调中，两对对角点的同调维数分别相等。在普通正十二面体上，L₀ 处为 0，K₀ 处为 2。在 C₃₀ #2 上两者分别为 0 和 4，而该图的四个态空间维数都已达到各自的 Tait 着色数。因此，即使不借助态空间维数之差，四个映射也能区分这两个函子。</p>
+</details></section>
+<section id="stars">
+<div class="kicker">04 &nbsp; / &nbsp; 定理 5.6</div>
+<h2>W₄ 上唯一共同的顶点星</h2>
+<div class="intro"><p>在 W₄ 上，若有额外的 −5 次态，它必须同时被下列三种着色检测到。一个顶点的星由与它相接的三条边组成。请找出这样的顶点，使三条边各自在三张图中保持颜色不变。</p></div>
+<div class="stargrid"><figure><svg id="s0" viewBox="0 0 310 284" role="img" aria-label="W4 · 0"></svg><figcaption>着色 0</figcaption></figure><figure><svg id="s1" viewBox="0 0 310 284" role="img" aria-label="W4 · 6"></svg><figcaption>着色 6</figcaption></figure><figure><svg id="s2" viewBox="0 0 310 284" role="img" aria-label="W4 · 18"></svg><figcaption>着色 18</figcaption></figure></div>
+<div class="controls" style="margin-top:18px"><button id="reveal" aria-pressed="false">标出共同的顶点星</button><span class="small" id="common" aria-live="polite"></span></div>
+<figcaption class="caption">图 4　字典序编号对应定理 5.6 中的 42 条边着色字。程序比较全部 28 个顶点。四映射计算所选的边连接顶点 2 和 3。</figcaption>
+<div class="two comp">
+<div><h3>为何不能恰有一个</h3>
+<p>假设这三种着色都能延拓到同一个正则填充。着色的一致性沿每条奇异缝传播。在四面体点，一致的端点数为零或四。每个区间贡献零或两个一致端点。去掉内部端点后，边界上一致的顶点星数必为偶数。</p>
+<p>实际恰有一个顶点星一致，排除了假设的 −5 次生成元。另一项配对计算排除了 −1 次扩格。因此普通维数为 178，比 Tait 着色数少二。</p></div>
+<div><h3>核与根基</h3><p>核由被下一映射送到零的向量组成。根基由与每个测试泡沫配对都为零的向量组成。按次数计数相同，无法推出某个向量同时属于这两个空间。</p>
+<p>论文复现了 Boozer 期刊版表 1 的全部八组数据。在第 54 页涉及的步骤中，一个四阶非零子式表明，零次入射源空间的所有非零向量在取商后都保留下来。入射秩为 71，标记网 L₀ 的同调维数为 178 − 71 − 107 = 0。</p></div></div></section>
+<section><div class="kicker">05 &nbsp; / &nbsp; 继续阅读</div>
+<h2>从两张网到一般问题</h2>
+<div class="links">
+<article><h3>参数与特化</h3>
+<p>保留变量 E 可以记录在零点取普通商之前的信息。在三变量环 R 上，C₂₀ 和 W₄ 的完整正则模都等于一步模。推论 5.9 的证明将同一个参数加到三个根上。两根之和保持不变，各系数可通过删去点饰得到。</p>
+<p>107 个平面样本的计算引出猜想 7.1。两条零化结论是否对所有富勒烯成立，仍是开放问题。</p></article>
+<article><h3>改变所选边</h3>
+<p>在顶点数不超过 36 的九个富勒烯上，传递计算确定了 293 个边轨道中的 203 个。其中三张图随所选边不同而得到不同的同调维数。其余 90 个轨道尚不能由这一方法确定。</p>
+<p>对 C₃₀ #2 的边 14，论文还构造了实际的嵌入填充并求出闭合配对。如何把这一几何证明推广到其余 202 个已有传递结果的轨道，是另一个问题。</p></article>
+<article><h3>环面</h3>
+<p>根据颜色的循环次序给顶点赋值 +1 或 −1，总和就是电荷 V。对胞腔嵌入定向环面的二分三价图，一个 Kempe 类含有零电荷着色当且仅当 V 能被四整除。证明中可保持一个匹配不变。</p>
+<p>在环面富勒烯中，唯一不存在零电荷着色的例外是 Heawood 地图。参数三元组 (7,1,3) 和 (7,1,5) 是它的两种表示。</p></article>
+<article><h3>验证范围</h3>
+<p>证明对照表区分 Lean 论证、原生计算和几何输入。文中明确列出了局部切割、闭合求值法则与瞬子结果的作用。Python 和 C++ 提供独立的有限计算。根的平移论证见正文。</p>
+<p><a href="lean/README.md">Lean 证明对照表</a> · <a href="supplement/README.md">复现步骤</a></p>
+<p><a href="https://arxiv.org/pdf/2011.11077#page=10">Khovanov–Robert (15)</a> · <a href="https://doi.org/10.1007/s00208-024-03064-8">Boozer (2025)</a></p></article>
+</div></section>
+</main>
+<footer><span>Gemini 4 Neon, GPT 6.3 Astra and Igniz</span><nav><a href="jflat_foam_fullerenes.pdf#page=20">正十二面体的证明</a><a href="jflat_foam_fullerenes_CN.md">中文阅读版</a><a href="jflat_foam_fullerenes.tex">TeX</a></nav></footer>
+<script>"use strict";
+const webs={"p":[[200.0,15.0],[366.435,135.922],[302.862,331.578],[97.138,331.578],[33.565,135.922],[97.286,156.626],[136.519,102.626],[200.0,82.0],[263.481,102.626],[302.714,156.626],[302.714,223.374],[263.481,277.374],[200.0,298.0],[136.519,277.374],[97.286,223.374],[150.545,206.069],[169.435,147.931],[230.565,147.931],[249.455,206.069],[200.0,242.0]],"e":[[0,4],[0,7],[0,1],[1,9],[1,2],[2,11],[2,3],[3,13],[3,4],[4,5],[5,14],[5,6],[6,16],[6,7],[7,8],[8,17],[8,9],[9,10],[10,18],[10,11],[11,12],[12,19],[12,13],[13,14],[14,15],[15,19],[15,16],[16,17],[17,18],[18,19]],"w":[[0,1,2,0,1,0,2,0,1,2,0,1,2,0,2,0,1,2,0,1,2,0,1,2,1,2,0,1,2,1],[0,1,2,0,1,0,2,0,1,2,1,0,1,2,0,2,1,2,0,1,2,0,1,2,0,1,2,0,1,2],[0,1,2,0,1,2,0,1,2,1,2,0,1,2,0,1,2,1,2,0,1,0,2,0,1,2,0,2,0,1],[0,1,2,0,1,2,0,1,2,1,2,0,1,2,0,2,1,2,0,1,0,1,2,0,1,0,2,0,1,2],[0,1,2,0,1,2,0,2,1,2,0,1,0,2,0,1,2,1,2,0,1,2,0,1,2,0,1,2,0,1],[0,1,2,0,1,2,0,2,1,2,0,1,2,0,2,0,1,2,1,0,1,2,0,1,2,1,0,1,2,0],[0,1,2,1,0,1,2,0,1,2,0,1,0,2,0,1,2,0,1,2,0,1,2,1,2,0,1,2,0,2],[0,1,2,1,0,1,2,0,1,2,1,0,1,2,0,1,2,0,1,2,0,2,1,2,0,1,2,0,2,0],[0,1,2,1,0,2,1,0,2,1,0,2,1,0,2,1,0,2,0,1,0,2,1,2,1,0,2,0,2,1],[0,1,2,1,0,2,1,0,2,1,0,2,1,0,2,1,0,2,1,0,1,0,2,1,2,1,0,2,0,2]],"v":{"1":[155,140],"2":[155,167],"3":[181,181],"4":[203,140],"5":[181,125],"6":[181,97],"7":[129,97],"8":[129,125],"9":[107,140],"10":[129,181],"11":[155,226],"12":[194,204],"13":[230,183],"14":[230,140],"15":[230,97],"16":[194,76],"17":[155,54],"18":[116,76],"19":[80,97],"20":[80,140],"21":[80,183],"22":[116,204],"23":[155,258],"24":[258,199],"25":[258,81],"26":[155,22],"27":[52,81],"28":[52,199]},"h":[[1,2],[1,5],[1,8],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[2,10],[3,12],[4,14],[6,16],[7,18],[9,20],[10,22],[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,18],[18,19],[19,20],[20,21],[21,22],[11,22],[23,24],[24,25],[25,26],[26,27],[27,28],[23,28],[11,23],[13,24],[15,25],[17,26],[19,27],[21,28]],"c":["012102021012211020010202121021102120221001","012120210102010221210212010120012012120120","012210201021021210120102102012201201012012"]};
+const colors=['#007877','#c24929','#62549a'], q=s=>document.querySelector(s), list=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+function svgEl(root,tag,attrs,t=''){let e=document.createElementNS(NS,tag); for(const [name,value] of Object.entries(attrs))e.setAttribute(name,value); e.textContent=t; root.appendChild(e);return e}
+function line(root,a,b,c,w){return svgEl(root,'line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:c,'stroke-width':w,'stroke-linecap':'round'})}
+function vertex(root,pt,i,r,fill,hot=false){
+ svgEl(root,'circle',{cx:pt[0],cy:pt[1],r,fill,stroke:hot?'#b4560b':'#15333c','stroke-width':hot?2.3:1.2});
+ svgEl(root,'text',{x:pt[0],y:pt[1]+.6,'font-weight':600,'text-anchor':'middle','dominant-baseline':'middle',fill:'#132e35','font-size':r*.99},i);
+}
+webs.w.forEach((w,i)=>q('#klasse').add(new Option(String(i+1).padStart(2,'0')+' / 10',i)));
+let hide=3;
+function graph(){
+ const root=q('#map'),word=webs.w[+q('#klasse').value];
+ root.replaceChildren();let active=0;
+ webs.e.forEach(([u,v],i)=>{const h=word[i]===hide;active+=+!h;line(root,webs.p[u],webs.p[v],h?'#c8d2cc':colors[word[i]],h?1.1:5)});
+ webs.p.forEach((p,i)=>vertex(root,p,i,10.8,'#fffefa'));
+ let message='30 条边 · 每个顶点恰有三种颜色';
+ if(hide!==3){
+    let steps=new Set(),seen=new Set(),x=0;
+    for(let k=0;k<active;k++){
+        seen.add(x);
+        const j=webs.e.findIndex((a,i)=>a.includes(x)&&word[i]!==hide&&!steps.has(i));
+        if(j<0)break;steps.add(j);const [a,b]=webs.e[j];x=a+b-x
+    }
+    if(x!==0||seen.size!==20||steps.size!==active)throw Error('tour');
+    message='1 条回路 · '+seen.size+' 个顶点 · '+steps.size+' 条边';
+ }
+ q('#tour').textContent=message
+}
+list('[data-hide]').forEach(b=>b.onclick=()=>{hide=+b.dataset.hide;list('[data-hide]').forEach(c=>c.setAttribute('aria-pressed',c===b));graph()});
+q('#klasse').onchange=graph;graph();
+q('#play').onclick=()=>{
+ const img=q('#motion'),on=img.hidden;
+ if(on){img.src='assets/dodecahedron.gif';img.hidden=false}
+ else{img.hidden=true;img.removeAttribute('src')}
+ q('#play').setAttribute('aria-expanded',on);
+ q('#play').textContent=on?'停止动画':'播放回路动画'
+};
+let corner=0;
+const diagrams=[
+ [[58,72,48,36],[35,35,11,23],'对角点 L₀ 与 K₀ 的结果分别为 0 和 2。这里仅计入正则填充。'],
+ [[60,72,48,36],[35,35,11,23],'添入一个锥使 L₀ 的维数增加二。各秩不变，故该处的同调维数也增加二。'],
+ [[178,168,72,84],[107,60,12,71],'在 W₄ 的标记边处，L₁ 留下一个 −4 次类，K₁ 留下一个 4 次类。'],
+ [[132,222,204,114],[78,142,58,54],'边 14 连接顶点 7 和 8。各普通角点均达到 Tait 上界，但对角点的同调维数不同。']
+];
+const labels=['L₀','L₁','K₀','K₁'];
+function square(){
+ const [d,r,note]=diagrams[q('#example').selectedIndex];
+ const h=d.map((x,i)=>x-r[(i+3)%4]-r[i]);
+ list('[data-corner]').forEach((b,i)=>{b.replaceChildren(labels[i]);let span=document.createElement('span');span.textContent='维数 '+d[i];b.appendChild(span);b.setAttribute('aria-pressed',i===corner)});
+ list('.edge').forEach((e,i)=>e.textContent=[r[i]+' →','↓ '+r[i],'← '+r[i],r[i]+' ↑'][i]);
+ q('#calc').textContent=d[corner]+' − '+r[(corner+3)%4]+' − '+r[corner]+' = '+h[corner];
+ q('#count').textContent='当前角点 '+labels[corner];
+ q('#hom').textContent='按循环次序排列的同调维数 ('+h.join(', ')+')';
+ q('#detail').textContent=note;
+}
+list('[data-corner]').forEach((b,i)=>b.onclick=()=>{corner=i;square()});
+q('#example').onchange=square;square();
+const incident=Object.keys(webs.v).map(x=>webs.h.flatMap((e,i)=>e.includes(+x)?[i]:[]));
+const agree=incident.map(es=>es.every(e=>new Set(webs.c.map(w=>w[e])).size===1));
+function stars(){
+ const on=q('#reveal').getAttribute('aria-pressed')==='true';
+ for(let i=0;i<3;i++){
+    const el=q('#s'+i);
+    el.replaceChildren();
+    webs.h.forEach(([a,b],e)=>{
+        const bright=!on||agree[a-1]||agree[b-1];
+        line(el,webs.v[a],webs.v[b],bright?colors[Number(webs.c[i][e])]:'#cbd2c9',bright?(on?6:3.6):1.55)
+    });
+    Object.entries(webs.v).forEach(([j,p])=>{
+        const hot=on&&agree[j-1];vertex(el,p,j,hot?11:8.4,hot?'#ffc765':'#fffefa',hot)
+    })
+ }
+ q('#reveal').textContent=on?'显示全部边':'标出共同的顶点星';
+ q('#common').textContent=on?'共同顶点数 '+agree.filter(Boolean).length+' / 28 · v'+(agree.indexOf(true)+1)+' · e₁, e₂, e₃':'对照三张图';
+}
+q('#reveal').onclick=()=>{let b=q('#reveal');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');stars()};stars();</script>
+</body>
+</html>

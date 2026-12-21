@@ -1,0 +1,204 @@
+graph	T	edge	L0	L1	K0	K1	H0	H1	H2	H3
+C24#1	120	0	primary	reduction	reduction	reduction	0	0	0	0
+C24#1	120	1	primary	reduction	reduction	reduction	0	0	0	0
+C24#1	120	2	primary	reduction	reduction	reduction	0	0	0	0
+C24#1	120	7	primary	reduction	reduction	reduction	0	0	0	0
+C28#1	162	0	primary	reduction	reduction	reduction	0	0	0	0
+C28#1	162	1	primary	reduction	reduction	reduction	0	0	0	0
+C28#1	162	2	primary	reduction	reduction	reduction	0	0	0	0
+C28#1	162	3	primary	reduction	reduction	reduction	0	0	0	0
+C28#1	162	4	primary	reduction	reduction	reduction	0	0	0	0
+C28#1	162	8	primary	reduction	reduction	reduction	0	0	0	0
+C28#1	162	9	primary	reduction	reduction	reduction	0	0	0	0
+C28#1	162	10	primary	reduction	reduction	reduction	0	0	0	0
+C28#1	162	14	primary	reduction	reduction	reduction	0	0	0	0
+C28#1	162	15	primary	primary	reduction	reduction	0	0	0	0
+C30#2	132	0	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	1	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	2	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	3	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	4	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	5	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	6	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	7	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	8	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	9	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	10	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	11	primary	reduction	primary	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	12	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	13	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	14	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	16	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	17	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	19	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	20	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	22	primary	reduction	primary	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C30#2	132	23	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#3	402	0	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	1	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	3	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	4	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	5	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	9	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	10	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	12	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	13	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	15	primary	primary	primary	reduction	0	0	0	0
+C36#3	402	17	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	20	primary	primary	reduction	reduction	0	0	0	0
+C36#3	402	21	primary	primary	reduction	reduction	0	0	0	0
+C36#3	402	22	primary	reduction	primary	reduction	0	0	0	0
+C36#3	402	24	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	26	primary	primary	primary	reduction	0	0	0	0
+C36#3	402	27	primary	primary	reduction	reduction	0	0	0	0
+C36#3	402	28	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	29	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	31	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	32	primary	reduction	primary	reduction	0	0	0	0
+C36#3	402	34	primary	primary	reduction	reduction	0	0	0	0
+C36#3	402	35	primary	primary	reduction	reduction	0	0	0	0
+C36#3	402	37	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	38	primary	reduction	reduction	primary	0	0	0	0
+C36#3	402	39	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	41	primary	primary	reduction	reduction	0	0	0	0
+C36#3	402	42	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	43	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	44	primary	primary	reduction	reduction	0	0	0	0
+C36#3	402	45	primary	reduction	primary	reduction	0	0	0	0
+C36#3	402	46	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	48	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	50	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	51	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	52	primary	reduction	reduction	reduction	0	0	0	0
+C36#3	402	53	primary	reduction	reduction	reduction	0	0	0	0
+C36#6	432	0	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	1	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	2	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	3	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	4	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	5	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	6	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	7	primary	reduction	primary	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	8	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	9	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	10	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	12	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	13	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	14	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	15	primary	primary	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	16	primary	reduction	primary	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	17	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	19	primary	reduction	primary	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	20	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	23	primary	primary	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	26	primary	reduction	primary	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#6	432	28	primary	reduction	primary	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#7	456	0	primary	primary	reduction	reduction	0	0	0	0
+C36#7	456	1	primary	primary	reduction	reduction	0	0	0	0
+C36#7	456	2	primary	reduction	reduction	primary	3:1 4:1	-2:1 -1:1 0:1 1:1	-5:1 -4:1	0
+C36#7	456	3	primary	reduction	reduction	primary	0	0	0	0
+C36#7	456	4	primary	reduction	reduction	primary	0	0	0	0
+C36#7	456	5	primary	primary	reduction	reduction	0	0	0	0
+C36#7	456	6	primary	primary	reduction	reduction	-4:1 -3:1	0	3:1 4:1	-1:1 0:1 1:1 2:1
+C36#7	456	8	primary	primary	reduction	reduction	-4:1 -3:1	0	3:1 4:1	-1:1 0:1 1:1 2:1
+C36#7	456	9	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	10	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	12	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	13	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	14	primary	primary	reduction	reduction	-4:1 -3:1	0	3:1 4:1	-1:1 0:1 1:1 2:1
+C36#7	456	16	primary	primary	reduction	reduction	-4:1 -3:1	0	3:1 4:1	-1:1 0:1 1:1 2:1
+C36#7	456	17	primary	primary	reduction	reduction	0	0	0	0
+C36#7	456	22	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	24	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	27	primary	primary	reduction	reduction	0	0	0	0
+C36#7	456	28	primary	primary	primary	reduction	0	0	0	0
+C36#7	456	29	primary	primary	reduction	reduction	-4:1 -3:1	0	3:1 4:1	-1:1 0:1 1:1 2:1
+C36#7	456	30	primary	primary	primary	reduction	0	0	0	0
+C36#7	456	31	primary	primary	reduction	reduction	0	0	0	0
+C36#7	456	34	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	36	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	41	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	42	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	43	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	44	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	46	primary	reduction	primary	reduction	0	0	0	0
+C36#7	456	47	primary	reduction	primary	reduction	0	0	0	0
+C36#7	456	49	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	50	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	51	primary	reduction	reduction	reduction	0	0	0	0
+C36#7	456	52	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	0	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	1	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	2	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	4	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	5	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	6	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	8	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	10	primary	primary	reduction	reduction	0	0	0	0
+C36#8	462	12	primary	primary	reduction	reduction	0	0	0	0
+C36#8	462	13	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	14	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	17	primary	reduction	primary	reduction	0	0	0	0
+C36#8	462	19	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	20	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	21	primary	primary	reduction	reduction	0	0	0	0
+C36#8	462	23	primary	primary	reduction	reduction	0	0	0	0
+C36#8	462	24	primary	reduction	primary	reduction	0	0	0	0
+C36#8	462	28	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	29	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	31	primary	primary	primary	reduction	0	0	0	0
+C36#8	462	32	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	37	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	39	primary	primary	reduction	reduction	0	0	0	0
+C36#8	462	42	primary	primary	reduction	reduction	-4:1 -3:1	0	3:1 4:1	-1:1 0:1 1:1 2:1
+C36#8	462	43	primary	reduction	primary	reduction	0	0	0	0
+C36#8	462	44	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	46	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	47	primary	reduction	reduction	primary	0	0	0	0
+C36#8	462	48	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	50	primary	primary	reduction	reduction	0	0	0	0
+C36#8	462	51	primary	reduction	reduction	reduction	0	0	0	0
+C36#8	462	52	primary	reduction	reduction	primary	0	0	0	0
+C36#8	462	53	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	0	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	1	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	2	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	4	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	5	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	6	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	8	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	10	primary	primary	reduction	reduction	0	0	0	0
+C36#12	564	12	primary	primary	reduction	reduction	0	0	0	0
+C36#12	564	13	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	14	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	15	primary	primary	reduction	reduction	0	0	0	0
+C36#12	564	16	primary	reduction	primary	reduction	0	0	0	0
+C36#12	564	17	primary	reduction	primary	reduction	0	0	0	0
+C36#12	564	18	primary	primary	reduction	reduction	0	0	0	0
+C36#12	564	19	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	20	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	21	primary	primary	reduction	reduction	0	0	0	0
+C36#12	564	23	primary	primary	reduction	reduction	0	0	0	0
+C36#12	564	27	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	28	primary	primary	reduction	reduction	-4:1 -3:1	0	3:1 4:1	-1:1 0:1 1:1 2:1
+C36#12	564	29	primary	primary	reduction	reduction	-4:1 -3:1	0	3:1 4:1	-1:1 0:1 1:1 2:1
+C36#12	564	31	primary	primary	primary	reduction	0	0	0	0
+C36#12	564	34	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	36	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	39	primary	primary	primary	reduction	0	0	0	0
+C36#12	564	41	primary	primary	reduction	reduction	-4:1 -3:1	0	3:1 4:1	-1:1 0:1 1:1 2:1
+C36#12	564	42	primary	primary	reduction	reduction	-4:1 -3:1	0	3:1 4:1	-1:1 0:1 1:1 2:1
+C36#12	564	43	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	44	primary	reduction	reduction	primary	3:1 4:1	-2:1 -1:1 0:1 1:1	-5:1 -4:1	0
+C36#12	564	45	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	46	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	49	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	50	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	51	primary	reduction	reduction	reduction	0	0	0	0
+C36#12	564	52	primary	reduction	reduction	reduction	0	0	0	0
+C36#14	888	1	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#14	888	2	primary	reduction	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#14	888	3	primary	reduction	primary	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#14	888	7	primary	reduction	primary	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#14	888	15	primary	primary	reduction	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
+C36#14	888	16	primary	reduction	primary	reduction	0	3:1 4:1	-2:1 -1:1 0:1 1:1	-4:1 -3:1
