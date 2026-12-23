@@ -1,0 +1,10 @@
+/lean/.lake/
+/trilinear_resonances
+/trilinear_resonances.log
+/trilinear_resonances.xdv
+/trilinear_resonances.out
+/rendered/
+__pycache__/
+*.py[co]
+*.olean
+*.ilean

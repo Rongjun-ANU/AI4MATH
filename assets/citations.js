@@ -26,7 +26,7 @@
     link.setAttribute('aria-haspopup', 'dialog');
     link.setAttribute('aria-controls', 'citation');
     const open = () => {
-      dialog.querySelector('bdi').textContent = link.hash.split('-').pop();
+      dialog.querySelector('bdi').textContent = link.hash.slice('#cite-'.length);
       const work = document.createElement('cite');
       work.textContent = title;
       const paperLink = document.createElement('a');

@@ -1,0 +1,107 @@
+/* SATG 02-A1 · KIMI K3.1 Pro, GEMINI 4 Neon, GPT Astra 6.3 and Igniz · 23 December 2026 */
+:root{--paper:#faf9f4;--ink:#102734;--text:#233843;--muted:#4e666f;--line:#d2dcd8;--mint:#65e0c5;--deep:#00675f;--coral:#aa4027;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif;--ui:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:18px/1.72 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:var(--deep);text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #bc642b;outline-offset:4px}
+header{background:var(--ink);color:#f7f4e8}
+.wrap{width:min(1070px,91%);margin-inline:auto}
+nav,.bar,.controls,.reading,.credit{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav{padding:21px 0;border-bottom:1px solid #395765;font:600 14px var(--ui)}
+nav a{color:#fff;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.brand{font:700 19px var(--serif);letter-spacing:.04em}
+.brand i{color:var(--mint)}
+nav .tools{display:flex;gap:24px}
+.hero{display:grid;grid-template-columns:1.34fr 1fr;gap:4%;align-items:center;padding-block:42px}
+.overline,.num{font:650 .75rem/1.5 var(--ui);letter-spacing:.15em;color:var(--deep);text-transform:uppercase}
+.overline{color:var(--mint)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:500;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,72px);line-height:1.07;letter-spacing:-.04em;color:#fff;margin:20px 0}
+h1 em{color:var(--mint);font-weight:400}
+.intro{font-size:clamp(18px,1.8vw,22px);color:#dae7e7;line-height:1.5;max-width:49ch}
+.hero figure{max-width:385px;justify-self:center;width:100%}
+svg,img{display:block;width:100%;height:auto}
+.hero figcaption{color:#c2d9da;text-align:center;margin:4px 0 0}
+.credit{font:500 .87rem/1.55 var(--ui);color:#d1dfdf;border-top:1px solid #395765;padding:18px 0 25px}
+nav.toc{justify-content:center;border-bottom:1px solid var(--line);gap:16px 32px}
+nav.toc a{color:var(--deep)}
+main{width:min(850px,90%);margin:0 auto}
+section{padding:46px 0 8px;scroll-margin-top:16px}
+section+section{margin-top:36px;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4.2vw,43px);letter-spacing:-.025em;line-height:1.18;margin:10px 0 22px}
+h3{font:650 19px/1.4 var(--ui);margin:26px 0 8px}
+section>p,details p{margin:14px 0}
+section>p,section>h3,section>ol{max-width:76ch}
+strong{color:var(--ink)}
+.formula{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 14px;padding:20px 10px;margin:22px 0;background:#e7f1ed;color:#103e3b;line-height:1.6;font-size:clamp(18px,2.6vw,23px);border-inline-start:3px solid #04776b}
+.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.35}
+.frac span:first-child{border-bottom:1px solid;padding:0 5px 2px}
+sub,sup{font-size:.72em;line-height:0}
+.over{text-decoration:overline}
+code{font-size:.86em;word-break:break-word}
+.panel{margin:30px 0 18px;background:white;border:1px solid #c7d7d1;padding:clamp(13px,3vw,28px);border-radius:12px;box-shadow:0 6px 18px #163c3911;font:500 15px/1.5 var(--ui)}
+.panel h3{font-weight:650;font-size:19px;margin:0}
+.bar{margin-bottom:18px}
+.controls{gap:16px;margin:14px 0}
+.controls label{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input,select,button{font:inherit}
+input[type=range]{accent-color:#007468;min-height:28px;width:clamp(90px,24vw,240px);cursor:pointer}
+select,button{border:1px solid #aebfba;border-radius:6px;background:var(--paper);padding:7px 12px;color:var(--ink);font-size:14px;cursor:pointer}
+button:hover,select:hover{background:#e4f4ee;border-color:#15766c}
+.play{border-color:var(--deep);background:var(--deep);color:white;min-width:112px;padding:10px 13px}
+.play:hover{background:#06433d}
+output,.values{font-variant-numeric:tabular-nums}
+output{color:var(--deep);min-width:37px}
+.panel svg{background:#f8faf8;border-radius:6px}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--line);padding-top:16px;margin:16px 0 8px;color:var(--muted);font-size:14px}
+.values b{display:block;font:500 clamp(22px,3.5vw,32px)/1.45 var(--serif);color:var(--deep)}
+figcaption,.note,.reading,summary,footer{font:400 .93rem/1.61 var(--ui);color:var(--muted)}
+figcaption{margin-top:14px}
+.legend{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.key{width:.85em;height:.85em;display:inline-block;background:#087369;border-radius:2px;vertical-align:middle}
+.grey{background:#b9cacb}
+.cover{margin:26px 0}
+.cover img{border-radius:10px}
+.reading{justify-content:flex-start;margin-top:15px;gap:18px}
+details{padding:15px 18px;margin:20px 0;border:1px solid var(--line);border-radius:8px}
+summary{font-weight:650;color:var(--deep);cursor:pointer}
+table{border-collapse:collapse;width:100%;font:400 .92rem/1.6 var(--ui)}
+td,th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
+ol{padding-left:1.35em}
+li{padding-left:.36em;margin-bottom:12px}
+li::marker{color:var(--deep);font-weight:bold}
+footer{margin:58px auto 0;border-top:1px solid var(--line);padding:30px 0 44px}
+footer p{margin:8px 0}
+:lang(zh-Hans) body{line-height:1.91;font-size:17px}
+:lang(zh-Hans) h1{line-height:1.23;letter-spacing:0}
+:lang(zh-Hans) h2{line-height:1.38;letter-spacing:0}
+:lang(zh-Hans) h1 em{font-style:normal}
+:lang(zh-Hans) .intro{line-height:1.8}
+@media(max-width:720px){
+ .hero{grid-template-columns:1fr;gap:21px;padding-block:30px}
+ .hero figure{max-width:300px}
+ nav .tools{gap:15px}
+ nav.toc{justify-content:flex-start;gap:8px 20px}
+ .credit{font-size:13px;gap:6px}
+ .intro{max-width:none}
+ section{padding-top:30px}section+section{margin-top:22px}
+ .values{gap:8px;font-size:13px}
+ .controls label{gap:7px}
+ .panel{margin:22px 0 16px}
+ table{font-size:13px}
+ .formula{padding-inline:4px}
+ .bar{gap:8px}
+}
+@media(max-width:420px){
+ .values{font-size:12px}
+ .values b{font-size:20px}
+ .brand{font-size:16px}
+ nav{font-size:13px}
+ .panel h3{font-size:17px}
+ .panel select{max-width:100%;font-size:13px}
+ .reading{gap:10px}
+}
+@media print{header,.panel,figure{break-inside:avoid}*{print-color-adjust:exact}nav,button,.controls{display:none}}

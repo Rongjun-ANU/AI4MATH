@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Sharp magnitude and common-character stability for weighted trilinear exponential sums on intervals},
+  pdfauthor={KIMI K3.1 Pro, GEMINI 4 Neon, GPT Astra 6.3 and Igniz},
+  pdfsubject={SATG 02-A1. Proof date 23 December 2026.}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\DeclareMathOperator{\Off}{Off}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\sB}{\mathscr{B}}
+\newcommand{\chiP}{\chi_0}
+\newcommand{\eps}{\varepsilon}
+
+\title{Sharp magnitude and common-character stability\\ for weighted trilinear exponential sums on intervals\\
+\large The prime range $2L<p\le L^\beta$ with fixed $1<\beta<9/7$}
+\author{\normalsize KIMI K3.1 Pro, GEMINI 4 Neon, GPT Astra 6.3 and Igniz}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $I=\{L+1,\dots,2L\}$, let $Q$ be the maximum of
+$\big|\sum_{d,m,k\in I}u_dv_mw_k e^{2\pi i hdmk/p}\big|$
+over three complex weights bounded by one entrywise. Using the all-cases
+large-values theorem of Chen, Gupta and Li, we obtain
+$Q=(1+o(1))L^3/\sqrt{p-1}$ for every fixed $1<\beta<9/7$, uniformly for
+primes $2L<p\le L^\beta$ and $p\nmid h$. Every triple attaining a fraction
+$1-o(1)$ of the actual maximum approaches the conjugate of a single
+nonprincipal character in mean square, with an independent constant phase
+on each leg. The argument requires no Generalized Riemann Hypothesis and
+leaves $\beta=9/7$ open. At $p\asymp L^{4/3}$ we obtain
+$L^{5/6}\ll Q/L^{3/2}\le L^{8/9+o(1)}$. An exact centred bilinear-energy
+identity retains two principal corrections. Even the least of the three
+normalised uncentred energies is at least one at a maximiser. This rules
+out a vanishing criterion and leaves the critical question open.
+We give an expository reconstruction and make no priority claim.
+\end{abstract}
+
+\section{Definitions and main results}
+\label{sec:main}
+
+Let $L$ be a positive integer. In limits we take $L\to\infty$. Write
+\[
+ I=\{L+1,\dots,2L\},\qquad N=p-1,\qquad e_p(t)=e^{2\pi i t/p},
+\]
+where $p>2L$ is prime and $h$ is an integer with $p\nmid h$. For the analytic
+estimates we assume $p\le L^{3/2}$. The finite identities and lower bound
+hold for every prime $p>2L$. The weights $u,v,w:I\to\C$ satisfy
+$|u_n|,|v_n|,|w_n|\le1$ entrywise and may depend on $L,p,h$. Put
+\begin{equation}\label{eq:TQ}
+ T(u,v,w)=\sum_{d,m,k\in I}u_dv_mw_ke_p(hdmk),\qquad
+ Q=\max_{u,v,w}|T(u,v,w)|,\qquad Q_0=\frac{L^3}{\sqrt N},
+\end{equation}
+and $M=Q/L^{3/2}$.  The continuous function $|T|$ attains its maximum on the compact product of $3L$ closed unit discs.
+
+For a particular triple, define its squared common-character defect by
+\begin{equation}\label{eq:Delta}
+ \Delta=\min_{\chi\ne\chiP}\ \max_{a\in\{u,v,w\}}\ \min_{|\zeta|=1}
+ \frac1L\sum_{n\in I}|a_n-\zeta\overline{\chi(n)}|^2,
+\end{equation}
+where $\chiP$ is the principal character modulo $p$. There are $p-2\ge1$
+nonprincipal characters. Each phase minimum is attained by compactness,
+so one character and three independent phases realise \eqref{eq:Delta}.
+
+
+\begin{theorem}[Sharp magnitude and common-character stability]
+\label{thm:main}
+Fix $1<\beta<9/7$. Using Theorem~\ref{thm:CGL} of Chen, Gupta and Li, we
+have, uniformly for primes $2L<p\le L^\beta$ and $p\nmid h$,
+\begin{equation}\label{eq:magnitude}
+ Q=(1+o(1))Q_0,
+ \qquad\text{equivalently}\qquad
+ M=(1+o(1))\frac{L^{3/2}}{\sqrt p}.
+\end{equation}
+In this same range with $\beta$ fixed and $L\to\infty$, every sequence of triples satisfying
+\begin{equation}\label{eq:nearmax}
+ \frac{|T(u,v,w)|}{Q}\longrightarrow1
+\end{equation}
+has $\Delta\to0$.
+\end{theorem}
+
+Equivalently, for each $\eps>0$ there exist $\delta>0$ and $L_0$
+depending only on $\beta,\eps$ such that $L\ge L_0$ and $|T|/Q>1-\delta$
+imply $\Delta<\eps$ throughout this range. This uniform form immediately
+gives the sequence assertion. If it failed, a fixed $\eps$ and choices
+$L\ge j$, $\delta=1/(j+1)$ would give ratios tending to one with
+$\Delta\ge\eps$, a contradiction. The range is nonempty for every sufficiently
+large $L$ by Bertrand's postulate, since $2L<p\le4L\le L^\beta$ is then possible.
+
+Along any admissible sequence, scale all three legs of an exact maximiser by
+$\rho=1-1/\log L$ once $\log L\ge1$ and use an exact maximiser earlier.
+Then $|T|/Q=\rho^3\to1$ on the tail. Every scaled entry has modulus at most
+$\rho$, whereas each character value on $I$ has modulus one. The reverse
+triangle inequality yields $\Delta\ge(1-\rho)^2=(\log L)^{-2}$.
+This single sequence eventually has $\Delta>C/L^c$ for every fixed
+$C,c>0$. A deficit-only bound $\Delta\ll(1-|T|/Q)^\kappa$ with $\kappa>0$
+would force $\Delta=0$ at each exact maximiser in its range.
+Whether such a bound holds remains open.
+
+\begin{remark}[Provenance and scope]
+We reconstruct a consequence of the large-values theorem and give its
+stability argument. We make no priority claim. No GRH assumption enters.
+Allowing weights to vary with $L,p,h$ leaves fixed-weight signed prime
+correlations outside the scope of this work. We impose no unit $\ell^2$
+normalisation.
+\end{remark}
+
+The lower scale follows from a finite character average.
+
+\begin{proposition}[Common-character lower bound]
+\label{prop:lower}
+Uniformly in all admissible $L,p,h$, one has $Q\ge Q_0$.
+\end{proposition}
+
+The large-values estimate gives the following bounds. We write
+$X\le L^{o(1)}Y$ to mean that for every $\delta>0$ there is a constant
+$C_\delta$ with $X\le C_\delta L^\delta Y$, uniform over the indicated
+parameters. Constants may also depend on the fixed range parameters.
+
+\begin{proposition}[General CGL-dependent upper bound]
+\label{prop:general-upper}
+Using Theorem~\ref{thm:CGL}, uniformly for $2L<p\le L^{3/2}$ and $p\nmid h$,
+\begin{equation}\label{eq:general-upper}
+ M\le L^{o(1)}\left(\frac{L^{3/2}}{\sqrt p}+L^{1/2}p^{1/4}+p^{2/3}+L^{1/5}p^{1/2}\right).
+\end{equation}
+In particular, if $c_1L^{4/3}\le p\le c_2L^{4/3}$ with fixed $0<c_1<c_2$, then
+\begin{equation}\label{eq:critical-gap}
+ L^{5/6}\ll M\le L^{8/9+o(1)},
+\end{equation}
+where the lower bound is unconditional and the upper bound uses Theorem~\ref{thm:CGL}.
+\end{proposition}
+
+The leading constant and common-character stability at $p\asymp L^{4/3}$
+remain open. The bounds in \eqref{eq:critical-gap} leave a gap between the two exponents.
+
+\paragraph{Related literature.}
+Dong, Wang, Zhang and Zhao \cite[Theorem 1.3 and \S4.4]{DWZZ} consider
+weighted absolute moments over nonprincipal characters on an initial
+interval of length $H$ for an odd prime $q$, $2\le H\le(q-1)/2$.
+At moment order three ($k=3/2$), their sharp supremum asymptotic applies
+when $H/q^{5/6}\to\infty$. The shifted interval, the signed trilinear
+objective and stability here require separate arguments.
+For factored weights, Macourt, Petridis, Shkredov and Shparlinski
+\cite[Theorem 6.1]{MPSS} require the middle set size to be at most $\sqrt p$.
+Here all three sizes equal $L\ge p^{2/3}$. Applying Petridis and Shparlinski
+\cite[Theorem 1.1]{PS} to $hI,I,I$ with transported weights gives
+$O(p^{1/4}L^{19/8})$, too large to yield the leading constant.
+
+\section{The external input and exact character identities}
+\label{sec:inputs}
+
+We use only the all-cases bound in the following theorem.  Its internal proof is outside this note.
+
+\begin{theorem}[Chen--Gupta--Li, {\cite[Theorem 1.1, pp. 1--2, arXiv:2507.08296v2]{CGL}}]
+\label{thm:CGL}
+Let $q,\ell$ be positive integers. For a primitive character $\chi$
+modulo $q$ and coefficients $|a_n|\le1$ on $\ell<n\le2\ell$, set
+\[
+ \mathcal D_\ell(t,\chi)=\sum_{\ell<n\le2\ell}a_n\chi(n)n^{it}.
+\]
+For $T\ge1$ and $V>0$, let $W$ be a finite set of pairs $(t,\chi)$
+with $\chi$ primitive modulo $q$ and $|t|\le T$. Distinct pairs have
+different characters or times at least one apart. Suppose
+$|\mathcal D_\ell(t,\chi)|\ge V$ on $W$ and $\ell\ge(qT)^{2/3}$. Then
+\[
+ |W|\le(qT)^{o(1)}\left(\ell^2V^{-2}+(qT)^{1/2}\ell^3V^{-4}
+ +q^{4/3}T\ell^2V^{-4}+qT\ell^{12/5}V^{-4}\right).
+\]
+Under the convention of \cite[\S1.1]{CGL}, for every $\delta>0$ the
+loss can be taken to be $C_\delta(qT)^\delta$ for $qT\ge X_\delta$.
+Both constants are uniform in all other data.
+\end{theorem}
+
+For $qT<X_\delta$ the estimate follows on enlarging $C_\delta$.
+For each character the map $t\mapsto\lfloor t+T\rfloor$ is injective
+on the allowed times, so $|W|\le q(\lfloor2T\rfloor+1)\le3qT$.
+For nonempty $W$ the triangle inequality gives $V\le\ell$, hence
+$\ell^2V^{-2}\ge1$. Since $qT\ge1$, replacing $C_\delta$ by
+$\max(C_\delta,3X_\delta)$ suffices, including $q=1$. The empty case
+is immediate.
+
+Take $\ell=L$, $q=p$, $T=1$ and the pairs $(0,\chi)$ with nonprincipal
+$\chi$ meeting the threshold. Their conductors divide $p$ and cannot be
+one, hence they are primitive. Their characters are distinct, and
+$p\le L^{3/2}$ is equivalent to $L\ge p^{2/3}$. Writing
+\begin{equation}\label{eq:A}
+ \A=p^{1/2}L^3+p^{4/3}L^2+pL^{12/5},
+\end{equation}
+the number $R_a(V)$ of nonprincipal characters with $|D_a(\chi)|\ge V$, with $D_a$ as in \eqref{eq:D-x}, satisfies
+\begin{equation}\label{eq:large-values}
+ R_a(V)\le L^{o(1)}\left(L^2V^{-2}+\A V^{-4}\right),
+\end{equation}
+uniformly for bounded $a$, every $V>0$ and the indicated primes.
+Indeed the loss $p^{2\delta/3}$ is at most $L^\delta$.
+
+For any weight $a$ and any Dirichlet character $\chi$ modulo $p$, define
+\begin{equation}\label{eq:D-x}
+ D_a(\chi)=\sum_{n\in I}a_n\chi(n),\qquad x_a(\chi)=\frac{D_a(\chi)}L,
+ \qquad |x_a(\chi)|\le1.
+\end{equation}
+
+\begin{lemma}[Inversion, principal term and Parseval]
+\label{lem:inversion}
+With
+\begin{equation}\label{eq:cchi}
+ c_\chi=\frac1N\sum_{r\in\F_p^\times}e_p(hr)\overline{\chi(r)},
+\end{equation}
+one has
+\begin{equation}\label{eq:character-expansion}
+ T=\sum_\chi c_\chi D_u(\chi)D_v(\chi)D_w(\chi),\qquad
+ c_{\chiP}=-\frac1N,\qquad |c_\chi|=\frac{\sqrt p}{N}\quad(\chi\ne\chiP).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:Parseval}
+ \sum_\chi|D_a(\chi)|^2=N\sum_{n\in I}|a_n|^2\le NL.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiplicative orthogonality gives
+\[
+ \mathbf1_{dmk\equiv r\pmod p}=\frac1N\sum_\chi\chi(dmk)\overline{\chi(r)},
+\]
+which proves the expansion after summing over $r$.  The principal coefficient is $-1/N$ because $\sum_{r\ne0}e_p(hr)=-1$ for $p\nmid h$.  For nonprincipal $\chi$, write $G=Nc_\chi$. In the double sum for $|G|^2$, substitute $r=ts$ with $s,t\in\F_p^\times$. This gives
+\[
+ |G|^2=\sum_{t\ne0}\overline{\chi(t)}
+ \sum_{s\ne0} e_p(hs(t-1))
+ =N-\sum_{t\ne0,1}\overline{\chi(t)}=N+1=p.
+\]
+Finally,
+\[
+ \sum_\chi D_a(\chi)\overline{D_a(\chi)}
+ =N\sum_{\substack{m,n\in I\\m\equiv n\pmod p}}a_m\overline{a_n}
+ =N\sum_{n\in I}|a_n|^2,
+\]
+since $2L<p$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lower}]
+For $r\in\F_p^\times$, let $n_r$ count ordered triples $(d,m,k)\in I^3$ with $dmk\equiv r\pmod p$, and put $T_\chi=T(\chi,\chi,\chi)=\sum_rn_re_p(hr)\chi(r)$.  Character orthogonality and Cauchy--Schwarz give
+\[
+ \frac1N\sum_\chi|T_\chi|^2=\sum_rn_r^2
+ \ge\frac{(\sum_rn_r)^2}{N}=\frac{L^6}{N}.
+\]
+Some common character therefore has $|T_\chi|\ge L^3/\sqrt N=Q_0$.  The average includes the principal character.
+\end{proof}
+
+\begin{lemma}[Truncated weighted third moment]
+\label{lem:third}
+Under Theorem~\ref{thm:CGL}, for every bounded weight $a$ and $1\le Y\le L$,
+\begin{equation}\label{eq:third}
+ \sum_{\substack{\chi\ne\chiP\\|D_a(\chi)|\le Y}}|D_a(\chi)|^3
+ \le L^{o(1)}\left(L^2Y+\sqrt{\A pL}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $V_0=\sqrt{\A/(pL)}\ge1$, using $\A\ge pL^{12/5}$.
+On the portion with $|D_a|<V_0$, \eqref{eq:Parseval} gives
+\[
+ \sum|D_a|^3\le V_0\sum|D_a|^2\le V_0pL=\sqrt{\A pL}.
+\]
+If $Y\ge V_0$, let $V=2^jV_0\le Y$ with integer $j\ge0$.
+For each band $V\le |D_a|<2V$ retain only terms with $|D_a|\le Y$.
+By \eqref{eq:large-values} its contribution is at most $8V^3R_a(V)$, bounded by
+\[
+ L^{o(1)}(L^2V+\A V^{-1})
+ \le L^{o(1)}(L^2Y+\sqrt{\A pL}),
+\]
+since $V\le Y$ and $\A/V_0=\sqrt{\A pL}$. There are $O(1+\log L)$
+levels. For a desired loss $L^\delta$, allocate $\delta/2$ to the count
+and $\delta/2$ to their number. For $Y<V_0$ the first estimate suffices.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:general-upper}]
+Separate the principal character in \eqref{eq:character-expansion}, take $Y=L$ in \eqref{eq:third}, and apply three-way Hölder.  This yields
+\[
+ |T|\le\frac{L^3}{N}+L^{o(1)}\frac{\sqrt p}{N}(L^3+\sqrt{\A pL}).
+\]
+Divide by $L^{3/2}$. The principal term $L^{3/2}/N$ is absorbed by
+$O(L^{3/2}/\sqrt p)$. Using $N\asymp p$ and bounding the square root of
+the sum in $\A$ by the sum of the square roots gives \eqref{eq:general-upper}.
+For fixed $c_2$ the condition $c_2\le L^{1/6}$ holds eventually, so the
+critical window lies within the required range. Its four exponents are
+$5/6,5/6,8/9,13/15$. Proposition~\ref{prop:lower} gives
+$M\ge c_2^{-1/2}L^{5/6}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+\label{sec:proof}
+
+Fix $\eps=9/7-\beta>0$. To track the slack at $9/7$, write
+\begin{equation}\label{eq:E}
+ E=\frac{\sqrt{\A pL}}{L^3}
+ \le\frac{p^{3/4}}L+\frac{p^{7/6}}{L^{3/2}}+\frac{p}{L^{13/10}}.
+\end{equation}
+If $p\le L^{9/7-\eps}$ with fixed $\eps>0$, then
+\begin{equation}\label{eq:slack}
+ E\le L^{-1/28-3\eps/4}+L^{-7\eps/6}+L^{-1/70-\eps}=o(1),
+ \qquad \A/L^4\ll L^{-2/7}.
+\end{equation}
+Indeed, on substituting the upper scale $L^{9/7}$ for $p$ the three terms in $\A/L^4$ have exponents
+$-5/14,-2/7,-11/35$. The second exponent in the bound for $E$ is zero
+at $\eps=0$, so that bound gives no endpoint decay.
+
+\subsection{Discarding a small coefficient on any leg}
+Set $\eta=1/20$ and
+\[
+ S_a=\{\chi\ne\chiP:|x_a(\chi)|\le L^{-\eta}\},\qquad a\in\{u,v,w\}.
+\]
+Dividing \eqref{eq:third} by $L^3$, with $Y=L^{1-\eta}$, gives
+\begin{equation}\label{eq:small-third}
+ \sum_{\chi\in S_a}|x_a(\chi)|^3
+ \le L^{o(1)}(L^{-\eta}+E)=o(1),
+\end{equation}
+whereas $Y=L$ gives $\sum_{\chi\ne\chiP}|x_a(\chi)|^3\le L^{o(1)}$.
+For clarity, set $\gamma=\min(\eps,1/70)$. Then $E\le3L^{-\gamma}$
+and $\eta\ge\gamma$. With loss $\gamma/6$ in each application of
+\eqref{eq:third}, the small and full moments are respectively
+$O(L^{-5\gamma/6})$ and $O(L^{\gamma/6})$. Three-way H\"older on each
+$S_a$ uses one small and two full moments. Summing the three bounds gives
+\[
+ \sum_{\chi\in S_u\cup S_v\cup S_w}|x_u x_v x_w|
+ \ll L^{(-5+1+1)\gamma/18}=L^{-\gamma/6}=o(1).
+\]
+
+Define the complementary simultaneously large set
+\begin{equation}\label{eq:F}
+ F=\{\chi\ne\chiP:\min_{a\in\{u,v,w\}}|x_a(\chi)|>L^{-\eta}\}.
+\end{equation}
+By \eqref{eq:large-values} at $V=L^{1-\eta}$ and \eqref{eq:slack},
+\begin{equation}\label{eq:F-count}
+ |F|\le L^{o(1)}(L^{2\eta}+\A L^{-4+4\eta})
+ \le L^{2\eta+o(1)}=L^{1/10+o(1)}.
+\end{equation}
+Indeed, every $\chi\in F$ satisfies the large-value condition for the first leg alone.
+
+\subsection{Near orthogonality on the large set}
+Consider the Hermitian Gram matrix
+\[
+ G_{\chi,\psi}=\frac1L\sum_{n\in I}\chi(n)\overline{\psi(n)},\qquad \chi,\psi\in F.
+\]
+Its diagonal is one. For distinct characters, $\chi\overline\psi$ is
+nonprincipal and hence primitive modulo $p$. On the integer interval
+$[L+1,2L]$, P\'olya--Vinogradov \cite[equation (1)]{Kerr} gives an
+off-diagonal bound $O(\sqrt p\log p/L)$. The checked version has constant
+two. For nonempty $F$ the Hermitian row-sum bound follows by taking an
+eigenvector coordinate of largest modulus. By \eqref{eq:F-count},
+\begin{equation}\label{eq:Gram-norm}
+ \|G\|_{\mathrm{op}}\le1+2|F|\frac{\sqrt p\log p}{L}=1+o(1).
+\end{equation}
+Indeed, allowing a loss $1/100$ in \eqref{eq:F-count} gives exponent
+at most $11/100+9/14-1=-173/700$ before the logarithm. The right side
+is an upper bound. The empty matrix has norm zero and a singleton has
+norm one. For $A_{\chi n}=\chi(n)$ we have $AA^*=LG$ and
+$(Aa)_\chi=D_a(\chi)$. Thus $\|A\|_{\mathrm{op}}^2=L\|G\|_{\mathrm{op}}$
+gives, for each leg,
+\begin{equation}\label{eq:F-energy}
+ \sum_{\chi\in F}|x_a(\chi)|^2
+ =\frac1{L^2}\sum_{\chi\in F}\left|\sum_{n\in I}a_n\chi(n)\right|^2
+ \le\frac{\|a\|_2^2}{L}\|G\|_{\mathrm{op}}\le1+o(1).
+\end{equation}
+
+
+Write $S_F=\sum_{\chi\in F}|x_ux_vx_w|$.  Put $m=\max_{\chi\in F}|x_u(\chi)|$ for $F\ne\varnothing$ and $m=0$ otherwise. Cauchy--Schwarz gives
+\begin{equation}\label{eq:SF-upper}
+ S_F\le m\left(\sum_F|x_v|^2\right)^{1/2}
+                 \left(\sum_F|x_w|^2\right)^{1/2}
+ \le m(1+o(1))\le1+o(1).
+\end{equation}
+On the other hand, \eqref{eq:character-expansion} and the small-set estimate imply
+\begin{equation}\label{eq:T-upper}
+ \frac{|T|}{Q_0}\le N^{-1/2}+\sqrt{\frac pN}\bigl(S_F+o(1)\bigr).
+\end{equation}
+For each datum, choose a triple attaining $Q$ and use its set $F$
+throughout \eqref{eq:F-count}--\eqref{eq:T-upper}. The errors are uniform
+in all three weights. Thus $Q/Q_0\le1+o(1)$, while Proposition~\ref{prop:lower}
+gives $Q/Q_0\ge1$. This proves both forms of \eqref{eq:magnitude}, since
+$M/(L^{3/2}/\sqrt p)=(Q/Q_0)\sqrt{p/N}$ and $\sqrt{p/N}\to1$ uniformly.
+
+\subsection{Near equality forces one common mode}
+Suppose \eqref{eq:nearmax} holds. Then $|T|/Q_0=(|T|/Q)(Q/Q_0)\to1$.
+Rearranging \eqref{eq:T-upper} gives $S_F\ge1-o(1)$, so by
+\eqref{eq:SF-upper} we have $S_F\to1$. In particular $F$ is eventually
+nonempty. Choose $\chi_*\in F$ maximising $|x_u|$. The first bound
+in \eqref{eq:SF-upper} and the energy bounds force
+\begin{equation}\label{eq:central-u}
+ |x_u(\chi_*)|=1-o(1).
+\end{equation}
+Let $E_*=\sum_{F\setminus\{\chi_*\}}|x_u|^2$.  Subtracting $|x_u(\chi_*)|^2$ from \eqref{eq:F-energy} gives $E_*=o(1)$.  Since $|x_w|\le1$,
+\begin{equation}\label{eq:off-central}
+ \sum_{F\setminus\{\chi_*\}}|x_ux_vx_w|
+ \le E_*^{1/2}\left(\sum_F|x_vx_w|^2\right)^{1/2}
+ \le E_*^{1/2}\left(\sum_F|x_v|^2\right)^{1/2}=o(1).
+\end{equation}
+Thus the single central product must satisfy
+\begin{equation}\label{eq:central-product}
+ |x_u(\chi_*)x_v(\chi_*)x_w(\chi_*)|=1-o(1).
+\end{equation}
+As every factor has modulus at most one, all three central moduli are $1-o(1)$.
+
+For each leg, take $\zeta_a=x_a(\chi_*)/|x_a(\chi_*)|$ when
+$x_a(\chi_*)\ne0$. This maximises
+$\Re(\overline{\zeta_a}x_a(\chi_*))$. At zero all phases give the
+same value and we take one. Expanding the square gives
+\begin{equation}\label{eq:distance}
+ \frac1L\sum_{n\in I}|a_n-\zeta_a\overline{\chi_*(n)}|^2
+ =\frac1L\sum_{n\in I}|a_n|^2+1-2|x_a(\chi_*)|
+ \le2-2|x_a(\chi_*)|=o(1).
+\end{equation}
+These are the same $\chi_*$ and three independent phases required by \eqref{eq:Delta}, completing the proof. \qed
+
+\section{An exact centred-energy obstruction}
+
+
+\label{sec:energy}
+
+These identities hold for every prime $p>2L$ without an analytic input.
+For bounded weights $a,b$ put
+\[
+ \cB(y)=\sum_{m,k\in I}a_mb_ke_p(ymk),\qquad A_0=D_a(\chiP)D_b(\chiP),
+\]
+\[
+ E_h=\sum_{y\in hI}|\cB(y)|^2,\qquad E_{\mathrm{full}}=\sum_{y\ne0}|\cB(y)|^2,
+ \qquad D_{ab}(h)=\frac{N}{L^5}E_h-\frac{E_{\mathrm{full}}}{L^4}.
+\]
+Multiplication by $h\ne0$ is injective on $I$, so $E_h$ also equals
+$\sum_{n\in I}|\cB(hn)|^2$. For nonprincipal $\chi$ define
+\[
+ g_\chi=\frac1{\sqrt p}\sum_{r\ne0}e_p(r)\overline{\chi(r)},\qquad
+ z_\chi=g_\chi\chi(h)x_a(\chi)x_b(\chi),\qquad
+ \sB(n)=\sum_{\chi\ne\chiP}z_\chi\chi(n).
+\]
+Put
+\[
+ P_{ab}=\sum_{\chi\ne\chiP}|x_a(\chi)x_b(\chi)|^2,\qquad
+ \Off_{ab}(h)=\frac{p}{NL}\sum_{n\in I}|\sB(n)|^2-\frac pN P_{ab}.
+\]
+
+
+\begin{proposition}[Completed and centred identities]
+\label{prop:energy}
+For every $n\in\F_p^\times$ we have
+\begin{equation}\label{eq:dual-physical}
+ \sB(n)=\frac{N\cB(hn)+A_0}{\sqrt p\,L^2},
+\end{equation}
+\begin{equation}\label{eq:second-dual}
+ E_{\mathrm{full}}=\frac pN L^4P_{ab}+\frac{|A_0|^2}{N},
+\end{equation}
+and
+\begin{equation}\label{eq:centred-off}
+ \Off_{ab}(h)=D_{ab}(h)
+ +\frac{2}{L^5}\Re\!\left(A_0\overline{\sum_{n\in I}\cB(hn)}\right)
+ +\frac{2|A_0|^2}{NL^4}.
+\end{equation}
+This includes $E_{\mathrm{full}}=0$. Holding $a,b$ fixed as $h$ runs
+over all nonzero residues, we have
+\begin{equation}\label{eq:mean-zero}
+ \frac1N\sum_{h\ne0}D_{ab}(h)=0.
+\end{equation}
+Finally, if $T$ uses $a,b$ in two legs and an arbitrary bounded $f$ in the remaining leg, then
+\begin{equation}\label{eq:pair-Cauchy}
+ \frac{NE_h}{L^5}\ge\frac{|T|^2}{Q_0^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Substituting $s=hr$ gives
+$\overline{\chi(h^{-1}s)}=\chi(h)\overline{\chi(s)}$ and hence
+$c_\chi=(\sqrt p/N)g_\chi\chi(h)$. For $n\ne0$, orthogonality with
+the principal term removed gives
+\[
+ \sum_{r\ne0}e_p(hr)\sum_{\chi\ne\chiP}\overline{\chi(r)}\chi(mkn)
+ =Ne_p(hmkn)+1,
+\]
+which yields \eqref{eq:dual-physical} after summation with the weights.
+At $n=0$ the left side of \eqref{eq:dual-physical} vanishes, while its
+right side equals $\sqrt p$ when $a=b\equiv1$.
+Group the pairs by $r=mk$ in $\F_p^\times$, writing
+$b'_r=\sum_{mk\equiv r\pmod p}a_mb_k$. Additive and multiplicative Parseval
+give $p\sum_r|b'_r|^2$ and $N\sum_r|b'_r|^2$, respectively. Hence
+\[
+ \sum_{y\in\F_p}|\cB(y)|^2=\frac pN\sum_{\chi}|D_a(\chi)D_b(\chi)|^2.
+\]
+Subtract $|\cB(0)|^2=|A_0|^2$. The principal term leaves $(p/N-1)|A_0|^2=|A_0|^2/N$, giving \eqref{eq:second-dual}.
+
+By \eqref{eq:dual-physical} and the definition of $\Off_{ab}$,
+\[
+ \Off_{ab}(h)=\frac{N}{L^5}E_h
+ +\frac{2}{L^5}\Re\!\left(A_0\overline{\sum_{n\in I}\cB(hn)}\right)
+ +\frac{|A_0|^2}{NL^4}-\frac pN P_{ab}.
+\]
+Substitution of \eqref{eq:second-dual} gives two positive copies of
+$|A_0|^2/(NL^4)$ in \eqref{eq:centred-off}. One comes from expanding the
+square and the other from eliminating $P_{ab}$.
+If $E_{\mathrm{full}}=0$, \eqref{eq:second-dual} forces $P_{ab}=0$
+and $A_0=0$. Each nonzero frequency vanishes and $\cB(0)=A_0=0$,
+so the identity holds without dividing by the energy.
+
+For fixed $a,b$, each $y\ne0$ and $n\in I$ determine exactly one
+$h\ne0$ with $y=hn$. Thus $\sum_{h\ne0}E_h=LE_{\mathrm{full}}$,
+which proves \eqref{eq:mean-zero}. In any of the three positions for
+$f$, symmetry gives $T=\sum_{n\in I}f_n\cB(hn)$. Cauchy--Schwarz and
+$\sum_n|f_n|^2\le L$ give $|T|^2\le LE_h$, equivalent to
+\eqref{eq:pair-Cauchy}.
+\end{proof}
+
+\begin{remark}[The obstruction for uncentred energies]
+For a maximising triple, Proposition~\ref{prop:lower} and
+\eqref{eq:pair-Cauchy} give $NE_h/L^5\ge1$ for each pair. Their
+minimum is at least one along every sequence of exact maximisers.
+Thus even selecting the pair with least energy cannot yield a uniform
+$o(1)$ bound. The identity \eqref{eq:centred-off} leaves open a uniform
+upper bound $\min_{ab}D_{ab}(h)\le o(1)$ and its possible necessity.
+The separate signed high-order estimate at criticality also remains open.
+\end{remark}
+
+\section{The open critical question}
+\label{sec:open}
+
+Determine whether, at $p\asymp L^{4/3}$, one has $Q/Q_0\to1$ and whether every triple with $|T|/Q\to1$ has $\Delta\to0$.  Proposition~\ref{prop:general-upper} leaves an exponent gap of $1/18$ in $M$.  Proposition~\ref{prop:energy} supplies exact finite identities but no uniform signed or centred-energy saving.  The endpoint $\beta=9/7$ in Theorem~\ref{thm:main} is likewise outside the proved statement.
+
+\begin{thebibliography}{9}
+
+\bibitem{CGL}
+Bin Chen, Vishal Gupta, and Yung Chi Li,
+\emph{Large Value Estimates for Dirichlet Polynomials with Characters and Zero Density of Dirichlet $L$-Functions},
+arXiv:2507.08296v2, 27 July 2026, Theorem 1.1, pp. 1--2, and \S1.1.
+\url{https://arxiv.org/abs/2507.08296v2}.
+
+\bibitem{Kerr}
+Bryce Kerr,
+\emph{On the constant in the Pólya--Vinogradov inequality},
+arXiv:1807.09573v1, 25 July 2018, equation (1).
+\url{https://arxiv.org/abs/1807.09573v1}.
+
+\bibitem{DWZZ}
+Zikang Dong, Weijia Wang, Hao Zhang, and Shengbo Zhao,
+\emph{Moments of orders two to four for character sums and zeta sums},
+arXiv:2612.12677v2, 16 December 2026, Theorem 1.3 and \S4.4.
+\url{https://arxiv.org/abs/2612.12677v2}.
+
+\bibitem{MPSS}
+Simon Macourt, Giorgis Petridis, Ilya D. Shkredov, and Igor E. Shparlinski,
+\emph{Bounds of trilinear and trinomial exponential sums},
+SIAM J. Discrete Math. \textbf{34} (2020), no. 4, 2124--2136. arXiv:2003.03493v1, Theorem 6.1.
+\url{https://arxiv.org/abs/2003.03493v1}.
+
+\bibitem{PS}
+Giorgis Petridis and Igor E. Shparlinski,
+\emph{Bounds on trilinear and quadrilinear exponential sums},
+J. Anal. Math. \textbf{138} (2019), 613--641. arXiv:1604.08469v4, Theorem 1.1.
+\url{https://arxiv.org/abs/1604.08469v4}.
+
+\end{thebibliography}
+
+\section*{Lean 4 verification note}
+The accompanying Lean 4.37.0 development treats the finite identities,
+the lower bound and the scaling obstruction under their stated hypotheses.
+The interval form of P\'olya--Vinogradov is proved in the included CSLib
+Frontier sources. No GRH hypothesis enters.
+
+The external input is \texttt{SATG.CGLAsymptoticStatement}, the
+large-values estimate of Theorem~\ref{thm:CGL} with a threshold in $qT$.
+The bounded range and the time-zero specialisation are proved separately.
+The declaration \texttt{SATG.Data.paper\_main} derives both forms of
+\eqref{eq:magnitude} and both formulations of common-character stability
+from this input. The general upper bound and the upper side of
+\eqref{eq:critical-gap} use the same input. The internal proof of
+Theorem~\ref{thm:CGL} is outside this formalisation. The claim register
+identifies the exact declarations, proof routes and verification evidence.
+The endpoint and the questions in Section~5 remain open.
+
+\end{document}

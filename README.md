@@ -3,7 +3,14 @@
 At **AI4MATH**, we work with AI to explore mathematical questions, test conjectures and develop proofs.<br>
 **AI4MATH** 记录我们与 AI 一起探索数学问题、检验猜想和推导证明的过程。
 
+AI4MATH joined [Open Math OS](https://www.openmathmodel.org/) on 21 December 2026. We thank the Open Math Model team for providing access to open-source models with open weights. We used these tools to explore the mathematics behind [SATG 02-A1](#trilinear-resonances). Each paper credits its own contributors.<br>
+AI4MATH 于 2026 年 12 月 21 日加入 [Open Math OS](https://www.openmathmodel.org/)。感谢 Open Math Model 团队提供开放权重的开源模型，帮助我们探索 [SATG 02-A1](#trilinear-resonances) 中的数学问题。每篇论文分别列出参与者及署名。
+
 <a name="catalogue"></a>
+
+[Series 01 · Cubic graphs · 立方图](#series-01)　[Series 02 · Arithmetic tensors · 算术张量](#series-02)
+
+<a name="series-01"></a>
 
 ## Series 01 · Colorings, reconfiguration and homology of cubic graphs<br><span lang="zh-Hans">立方图的着色、重构与同调</span>
 
@@ -460,6 +467,53 @@ The Lean formalization is partial. It proves the dimension arguments under expli
 <td valign="top"><a href="preprint/AI4MATH-01-C3.pdf"><strong>PDF</strong></a></td>
 <td valign="top"><a href="series/01-cubic-graphs/jflat_foam_fullerenes/jflat_foam_fullerenes.zip">ZIP</a></td>
 <td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-01-C3" title="Cite C3 · 引用 C3">Cite</a></td>
+</tr>
+</table>
+
+<a name="series-02"></a>
+
+## Series 02 · Supercritical Arithmetic Tensor Geometry (SATG)<br><span lang="zh-Hans">超临界算术张量几何</span>
+
+[Series index · 系列目录](series/02-satg/) · [ZIP checksums · 压缩包校验和](Series02-ZIP-SHA256SUMS)
+
+### A　Trilinear exponential sums · 三线性指数和
+
+<table>
+<tr>
+<td width="100%" valign="top">
+<a name="trilinear-resonances"></a>
+<details>
+<summary><strong>02-A1 · Common characters in trilinear sums</strong>　三线性和中的共同特征标</summary>
+
+**Sharp magnitude and common-character stability for weighted trilinear exponential sums on intervals**<br>
+**区间上加权三线性指数和的精确渐近式与共同特征标稳定性**<br>
+<sub>KIMI K3.1 Pro, GEMINI 4 Neon, GPT Astra 6.3 and Igniz　·　Proof completed December 23, 2026.</sub>
+
+[English paper](series/02-satg/trilinear_resonances/trilinear_resonances.md) · [中文论文](series/02-satg/trilinear_resonances/trilinear_resonances_CN.md)
+
+Guide · [One character, three phases](series/02-satg/trilinear_resonances/interactive_guide_trilinear_resonances.html)<br>
+中文交互导读 · [一个特征标，三个相位](series/02-satg/trilinear_resonances/interactive_guide_trilinear_resonances_CN.html)
+
+How large can a trilinear exponential sum be if each of its three weights has modulus at most one at every entry? For the interval $(L,2L]$, fixed $1<\beta<9/7$, primes $2L<p\le L^\beta$ and $p\nmid h$, the maximum is asymptotic to $L^3/\sqrt{p-1}$. When $\lvert T\rvert/Q$ tends to one, with $Q$ the actual maximum, the three weights approach the conjugate of a single nonprincipal character in mean square. Each weight may have its own constant phase. The endpoint $\beta=9/7$ and the sharp result at $p\asymp L^{4/3}$ remain open.
+
+三组复权的每一项模长都不超过 1 时，三线性指数和的模最大能有多大？在区间 $(L,2L]$ 上，固定 $1<\beta<9/7$，若素数满足 $2L<p\le L^\beta$ 且 $p\nmid h$，则最大值渐近等于 $L^3/\sqrt{p-1}$。当和的模与实际最大值之比趋于 1 时，三组权都在均方意义下逼近同一个非主特征标的共轭，各自可带一个独立的常相位因子。端点 $\beta=9/7$ 和 $p\asymp L^{4/3}$ 时的精确结论仍未解决。
+
+**Lean 4 verification and external input · Lean 4 验证与外部输入**
+
+Lean proves the finite identities, the lower bound and the interval Pólya–Vinogradov estimate. The main theorem and the general upper bound take the [Chen–Gupta–Li large-values estimate](https://arxiv.org/pdf/2507.08296v2) as an explicit hypothesis. The proof map identifies each use.
+
+Lean 已验证有限恒等式、下界以及区间形式的波利亚–维诺格拉多夫不等式。主定理和一般上界将 Chen–Gupta–Li 的大值估计作为显式假设。定理对照表列出了各处依赖。
+
+- [Lean sources](series/02-satg/trilinear_resonances/lean/SATG/Main.lean) · [Proof map · 定理对照表](series/02-satg/trilinear_resonances/lean/README.md) · [Axiom audit](series/02-satg/trilinear_resonances/lean/AllDeclarations.lean) · [Kernel replay](series/02-satg/trilinear_resonances/lean/replay.sh)
+- [C++17](series/02-satg/trilinear_resonances/trilinear_resonances.cpp) · [Python verifier](series/02-satg/trilinear_resonances/checks/exact_check.py) · [Reproduction instructions](series/02-satg/trilinear_resonances/checks/README.md)
+- [Ten frequency windows · 十个频率窗口的动画](series/02-satg/trilinear_resonances/assets/windows.gif)
+- [LaTeX](series/02-satg/trilinear_resonances/trilinear_resonances.tex) · [Project notes · 项目说明](series/02-satg/trilinear_resonances/README.md) · [ZIP checksum · 压缩包校验和](series/02-satg/trilinear_resonances/trilinear_resonances.zip.sha256) · [File checksums · 文件校验和](series/02-satg/trilinear_resonances/SHA256SUMS)
+
+</details>
+</td>
+<td valign="top"><a href="preprint/AI4MATH-02-A1.pdf"><strong>PDF</strong></a></td>
+<td valign="top"><a href="series/02-satg/trilinear_resonances/trilinear_resonances.zip">ZIP</a></td>
+<td valign="top"><a href="https://rongjun-anu.github.io/AI4MATH/#cite-02-A1" title="Cite 02-A1 · 引用 02-A1">Cite</a></td>
 </tr>
 </table>
 

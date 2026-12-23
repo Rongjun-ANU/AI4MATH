@@ -35,7 +35,10 @@ corresponding parts of the file.
 
 Third-party materials retain their own licenses and notices. This includes
 the Apache 2.0 materials in the hatcher-at/ and openai-math/ directories
-under series/01-cubic-graphs/homological_snark/lean/vendor/.
+under series/01-cubic-graphs/homological_snark/lean/vendor/. It also
+includes Cslib and CslibFrontier in the Series 02 A1 Lean sources.
+Their Apache 2.0 licence files, upstream notices and compatibility
+patch accompany the sources.
 
 The AI4MATH name and logo (assets/ai4math.svg) are excluded from these
 license grants. No trademark rights are granted.
@@ -53,5 +56,7 @@ license grants. No trademark rights are granted.
 分享论文或教学材料时，请按原作署名注明贡献者，标明来源为 AI4MATH，
 附上原作与许可协议的链接，并说明所作的修改。具体署名要求以许可协议为准。
 
-第三方材料保留各自的许可及声明。上述许可不涵盖 AI4MATH 名称与标志，
+第三方材料保留各自的许可及声明。系列 02 的 A1 论文所附 Cslib 和
+CslibFrontier 源码保留 Apache 2.0 许可、相关声明及兼容性补丁。
+上述许可不涵盖 AI4MATH 名称与标志，
 也不授予任何商标权。

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="KIMI K3.1 Pro, GEMINI 4 Neon, GPT Astra 6.3 and Igniz">
+<title>一个特征标，三个相位 · AI4MATH 02-A1</title>
+<link rel="stylesheet" href="assets/guide.css">
+<script defer src="assets/guide.js"></script>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<nav aria-label="论文链接">
+<a class="brand" href="README.md">AI<i>4</i>MATH</a>
+<div class="tools"><a href="trilinear_resonances.pdf">PDF ↗</a><a href="trilinear_resonances_CN.md">论文</a><a href="interactive_guide_trilinear_resonances.html" lang="en">English</a></div>
+</nav>
+<div class="hero">
+<div><div class="overline">SATG &nbsp; / &nbsp; 02–A1 &nbsp; · &nbsp; 交互导读</div>
+<h1>一个特征标，<br><em>三个相位</em></h1>
+<p class="intro">125 个方向各异的向量相加，可能几乎完全抵消。如果三组权能使和的模接近最大值，它们之间必须有什么共同点？</p></div>
+<figure><svg viewBox="0 0 390 340" id="wheel" role="img" aria-label="按特征标辐角排列的 2 的幂模 11 的余数，绿色表示区间中的五个数。"></svg>
+<figcaption>从 1 出发，每逆时针走一步，就把余数乘 2 再模 11。绿色点属于所选区间。</figcaption>
+</figure></div>
+<div class="credit"><span>KIMI K3.1 Pro, GEMINI 4 Neon, GPT Astra 6.3 and Igniz</span><span>证明于 2026 年 12 月 23 日完成</span></div>
+</div></header>
+<nav class="toc wrap" aria-label="本页目录"><a href="#sum">01　指数和</a><a href="#pattern">02　共同结构</a><a href="#windows">03　能量窗口</a><a href="#proof">04　证明与边界</a></nav>
+<main>
+<noscript>启用 JavaScript 即可操作图形。下文也提供 GIF 动画链接。</noscript>
+<section id="sum"><div class="num">01 &nbsp; / &nbsp; 问题</div>
+<h2>这个和的模最大能有多大？</h2>
+<p>取区间 <em>I</em> = {6, 7, 8, 9, 10}。从中依次取出 <em>d</em>、<em>m</em> 和 <em>k</em>，允许重复。把三数的乘积模 11，根据所得的余数在单位圆上画出相应的向量。</p>
+<p>例如，6 × 7 × 8 = 336，除以 11 余 6。当频率 <em>h</em> = 1 时，向量指向一圈的 6/11 处。对全部 5³ = 125 个三元组重复这个过程。每个权都可以缩短或旋转向量，但改变 <em>u</em><sub>6</sub> 会同时改变 <em>d</em> = 6 的全部 25 个向量。</p>
+<div class="formula"><span><i>T</i>(<i>u,v,w</i>) = ∑<sub><i>d,m,k</i> ∈ <i>I</i></sub></span><span><i>u</i><sub>d</sub> <i>v</i><sub>m</sub> <i>w</i><sub>k</sub> exp(2πi<i>hdmk</i> / <i>p</i>)</span></div>
+<p>一般地，<em>I</em> 从 <em>L</em> + 1 延伸到 2<em>L</em>，素数 <em>p</em> 大于 2<em>L</em>，且 <em>h</em> 模 <em>p</em> 非零。每个权的模至多为 1。用 <em>Q</em> 表示 |<em>T</em>| 的最大值。对一类称为乘法特征标的特殊权取平均，就能找到一个有用的比较尺度。</p>
+<div class="formula"><span><i>Q</i> ≥ <i>Q</i><sub>0</sub> = </span><span class="frac"><span><i>L</i>³</span><span>√(<i>p</i> − 1)</span></span><span> &nbsp;·&nbsp; </span><span>125 / √10 ≈ 39.53 &nbsp; (L = 5, p = 11)</span></div>
+<p>这个下界对每个符合条件的素数都成立。论文证明，对每个固定的 1 &lt; β &lt; 9/7，当 2<em>L</em> &lt; <em>p</em> ≤ <em>L</em><sup>β</sup> 时，随着 <em>L</em> 增大，比值 <em>Q</em>/<em>Q</em><sub>0</sub> 一致趋于 1。例子 (5, 11) 位于这一渐近范围之外，我们用它来说明有限恒等式。</p>
+</section>
+
+<section id="pattern"><div class="num">02 &nbsp; / &nbsp; 稳定性</div>
+<h2>三组权可以共享同一种结构</h2>
+<p>特征标 χ 给每个非零余数赋一个模为 1 的复数，并满足 χ(<em>mk</em>) = χ(<em>m</em>)χ(<em>k</em>)。在页首的圆周图中，每走一步就将余数乘 2，十个非零余数恰好各出现一次。对 χ<sub>1</sub>，每步将向量转过 1/10 圈。对 χ<sub>3</sub>，每步转过 3/10 圈。主特征标 χ<sub>0</sub> 则恒为 1。</p>
+<p>起初，三行都是 χ<sub>1</sub> 的共轭，各自再转过一个固定角度。取共轭会把辐角变为相反数。拖动滑块，整体旋转第一行。然后把第三行换成 χ<sub>3</sub> 的共轭，观察共同偏差 Δ 的变化。</p>
+<figure class="panel">
+<div class="bar"><h3>每行五个分量</h3><button id="reset">重置</button></div>
+<svg id="vectors" viewBox="0 0 510 298" role="img" aria-label="三行单位向量，分别对应 u、v 和 w，每行五个"></svg>
+<div class="controls">
+<label>旋转 u <input type="range" id="phase" min="0" max="360" step="5" value="0"><output id="angle" for="phase">0°</output></label>
+<label>第三行 w<select id="third"><option value="1">相同特征标 · χ₁</option><option value="3">不同特征标 · χ₃</option></select></label>
+</div>
+<div class="values" aria-live="polite"><span>|x<sub>u</sub>(χ₁)|<b id="uMatch"></b></span><span>|x<sub>w</sub>(χ₁)|<b id="wMatch"></b></span><span>共同偏差 Δ<b id="defect"></b></span></div>
+<figcaption>各列依次对应整数 6 至 10。当三行都来自 χ₁ 时，逐项乘以 χ₁ 后，每行内的向量都指向同一方向。整体旋转任意一行，Δ 仍为零。</figcaption>
+</figure>
+<h3>如何衡量偏差</h3>
+<p>对一行权 <em>a</em>，将 <em>a</em><sub>n</sub>χ(<em>n</em>) 取平均，得到 <em>x</em><sub>a</sub>(χ)。若其模接近 1，则这些乘积的方向大致一致，平均长度也接近 1。固定 χ 后，可以为每一行单独选择模为 1 的相位因子 ζ。该行到 ζ<span class="over">χ(<em>n</em>)</span> 的最小均方距离为</p>
+<div class="formula"><span>(1/<i>L</i>) ∑<sub><i>n</i> ∈ <i>I</i></sub> |<i>a</i><sub>n</sub>|²</span><span>+ 1 − 2 |<i>x</i><sub>a</sub>(χ)|.</span></div>
+<p>先取三行距离中的最大值，再对所有非主特征标 χ 取最小值，就得到 Δ。定理指出，在上述范围内，若 |<em>T</em>|/<em>Q</em> 趋于 1，则 Δ 趋于 0。共同特征标可以随参数变化。图中展示的是特征标结构，仅凭这一点无法断定这些权在此小素数下达到最大值。</p>
+</section>
+
+<section id="windows"><div class="num">03 &nbsp; / &nbsp; 精确恒等式</div>
+<h2>哪五个频率起作用？</h2>
+<p>固定两行权 <em>a,b</em>。在频率 <em>y</em> 下，将 25 个加权向量相加得到 <em>B</em>(<em>y</em>)。每根柱子的高度是这个和的模长平方。剩下的一行在 <em>hI</em> 所包含的五个余数处取样。这五根柱子的高度之和就是能量 <em>E</em><sub>h</sub>。</p>
+<div class="formula"><span><i>B</i>(<i>y</i>) = ∑<sub><i>m,k</i> ∈ <i>I</i></sub></span><span><i>a</i><sub>m</sub> <i>b</i><sub>k</sub> exp(2πi<i>ymk</i> / <i>p</i>)</span></div>
+<p>先令 <em>h</em> = 1，两行权都取 χ<sub>1</sub> 的共轭。6、7、8、9、10 处的五根柱子总高约为 217.99。把频率加倍。将 12、14、16、18、20 模 11，得到 1、3、5、7、9，对应柱子的总高约为 492.82。</p>
+<figure class="panel">
+<div class="bar"><h3>模长平方 |B(y)|²</h3>
+<select id="weights" aria-label="两行权"><option value="1">两行都取 χ₁ 的共轭</option><option value="0">两行都取常数 1</option></select></div>
+<svg id="bars" viewBox="0 0 660 300" role="img" aria-label="十个频率的能量，圆点表示选中的频率。数值见下表。"></svg>
+<div class="legend"><span><i class="key"></i> 已选</span><span><i class="key grey"></i> 其余</span><span><i>hI</i> = <b id="residues"></b></span></div>
+<div class="controls"><label>频率 h <input type="range" id="h" min="1" max="10" value="1"><output id="hValue" for="h">1</output></label>
+<button id="next">下一个窗口 →</button></div>
+<div class="values" aria-live="polite"><span>能量 E<sub>h</sub><b id="local"></b></span><span>平均能量<b id="average"></b></span><span>中心化 D<sub>ab</sub>(h)<b id="centred"></b></span></div>
+<figcaption>移动 h 会改变取样位置。切换权后，每个频率下的 25 项都会重新计算，纵坐标刻度也随之调整。显示值在求和后取近似值。</figcaption>
+<details><summary>查看十根柱子的数值</summary><table><thead><tr><th>y</th><th>|B(y)|²</th><th>y ∈ hI</th></tr></thead><tbody id="raw"></tbody></table></details>
+</figure>
+<p>在 <em>h</em> 的十种取值中，每个非零余数恰好被选中五次。因为对每个固定的 <em>n</em>，同余式 <em>hn</em> ≡ <em>y</em> (mod 11) 恰好有一个解。于是窗口能量的平均值是十根柱子总高的一半。使用复权时，总能量为 831，均值为 415.5。</p>
+<figure class="cover"><img id="movie" src="assets/windows.png" width="1080" height="414" alt="左边是选中的余数，右边是十个窗口的能量。平均值为 415.5。">
+<div class="reading"><button class="play" id="play" aria-pressed="false" data-start="▶ 播放" data-stop="■ 停止">▶ 播放</button><a href="assets/windows.gif">打开 GIF</a><span>10 个窗口 · 12 秒</span></div>
+<figcaption>动画中两行权始终取 χ₁ 的共轭。圆环按数值顺序列出余数。右图每根高亮柱子对应上图五根柱子的总高。虚线表示均值。</figcaption></figure>
+<p>试试常数权。此时总能量为 222。由于复共轭对称性，<em>y</em> 和 11 − <em>y</em> 处的柱子等高。每个窗口从每对中恰好选取一个，因此能量恒为 111。论文采用如下归一化方式，衡量窗口能量相对均值的偏离。</p>
+<div class="formula"><span><i>D</i><sub>ab</sub>(<i>h</i>) = </span><span class="frac"><span><i>p</i> − 1</span><span><i>L</i>⁵</span></span><span>( <i>E</i><sub>h</sub> − <span class="frac"><span><i>L E</i><sub>full</sub></span><span><i>p</i> − 1</span></span> )</span></div>
+<p>固定任意一对权，<em>D</em><sub>ab</sub>(<em>h</em>) 的平均值都为零。在精确达到最大值的三元组中，由柯西–施瓦茨不等式及前述下界，三对权的未中心化量 (<em>p</em> − 1)<em>E</em><sub>h</sub>/<em>L</em>⁵ 都至少为 1。若权随 <em>h</em> 改变，仅靠固定权时的平均值还无法判断其行为。</p>
+<details><summary>式 (4.3) 中为什么有两份平方项？</summary>
+<p>记 <em>A</em><sub>0</sub> = (∑ <em>a</em><sub>m</sub>)(∑ <em>b</em><sub>k</sub>)。从对偶和中剔除主特征标后，(<em>p</em> − 1)<em>B</em>(<em>hn</em>) 要加上 <em>A</em><sub>0</sub>。展开模长平方后，除带符号的交叉项外，按最终归一化还得到一份正项 |<em>A</em><sub>0</sub>|² / ((<em>p</em> − 1)<em>L</em>⁴)。再用总能量表示频谱能量时，又出现同样的一份。取常数权时，<em>A</em><sub>0</sub> = 25，每份都是 1/10，漏掉一份就会使等式两边相差 1/10。</p></details>
+</section>
+
+<section id="proof"><div class="num">04 &nbsp; / &nbsp; 阅读证明</div>
+<h2>为什么同一个特征标占主导？</h2>
+<ol>
+<li><strong>展开相位。</strong>利用特征标的乘法性，<em>T</em> 的展开式中，每一项都包含三行权在同一个 χ 处的系数之积。各非主特征标对应的高斯因子模长相同，主特征标对应的因子更小。见引理 2.2。</li>
+<li><strong>控制小系数。</strong>Chen、Gupta 和 Li 的大值估计控制超过给定阈值的系数个数。按大小分组后，即可估计三阶矩。当固定的 β 小于 9/7 时，去掉任一行系数过小的项，所造成的误差与 <em>Q</em><sub>0</sub> 之比趋于零。</li>
+<li><strong>比较留下的特征标。</strong>利用波利亚–维诺格拉多夫不等式，可控制区间内不同特征标之间的内积，使每一行所保留系数的模长平方和至多为 1 + <em>o</em>(1)。当乘积估计接近取等时，必有同一个特征标使三行的系数模长都接近 1。式 (3.13) 再将这一结论转化为前述的均方距离。</li>
+</ol>
+<h3>结论的适用范围</h3>
+<p>当 <em>p</em> 与 <em>L</em><sup>4/3</sup> 同阶时，命题 1.4 给出 <em>M</em> = <em>Q</em>/<em>L</em><sup>3/2</sup> 的下界为正常数乘以 <em>L</em><sup>5/6</sup>，上界为 <em>L</em><sup>8/9 + o(1)</sup>。两个指数相差 1/18。此时的精确渐近式和稳定性，以及端点 β = 9/7 的情形，都仍是开放问题。</p>
+<h3>Lean 验证了哪些步骤？</h3>
+<p>Lean 验证了有限恒等式和下界。对主定理，<code>SATG.Data.paper_main</code> 将 <a href="https://arxiv.org/pdf/2507.08296v2">Chen–Gupta–Li 的大值估计</a> 作为显式输入。Lean 证明了向有界参数范围的延拓及时间参数为零时的应用。所需的波利亚–维诺格拉多夫估计已在随附源码中证明。</p>
+<div class="reading"><a href="trilinear_resonances.pdf#page=2">定理 1.1 ↗</a><a href="lean/README.md">定理对照表</a><a href="checks/README.md">复现数值</a><a href="trilinear_resonances.cpp">C++17</a><a href="checks/exact_check.py">Python</a></div>
+</section>
+<footer><p><strong>区间上加权三线性指数和的精确渐近式与共同特征标稳定性</strong></p>
+<p>AI4MATH · Series 02 · Supercritical Arithmetic Tensor Geometry</p>
+<div class="reading"><a href="#top">↑ 返回页首</a><a href="LICENSE">许可说明</a><a href="interactive_guide_trilinear_resonances.html">English</a></div></footer>
+</main></body></html>

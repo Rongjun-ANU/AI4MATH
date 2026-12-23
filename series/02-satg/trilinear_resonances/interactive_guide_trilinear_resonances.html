@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="KIMI K3.1 Pro, GEMINI 4 Neon, GPT Astra 6.3 and Igniz">
+<title>One character, three phases · AI4MATH 02-A1</title>
+<link rel="stylesheet" href="assets/guide.css">
+<script defer src="assets/guide.js"></script>
+</head>
+<body>
+<header id="top"><div class="wrap">
+<nav aria-label="Paper links">
+<a class="brand" href="README.md">AI<i>4</i>MATH</a>
+<div class="tools"><a href="trilinear_resonances.pdf">PDF ↗</a><a href="trilinear_resonances.md">Paper</a><a href="interactive_guide_trilinear_resonances_CN.html" lang="zh-Hans">简体中文</a></div>
+</nav>
+<div class="hero">
+<div><div class="overline">SATG &nbsp; / &nbsp; 02–A1 &nbsp; · &nbsp; Interactive guide</div>
+<h1>One character,<br><em>three phases</em></h1>
+<p class="intro">A sum of 125 rotating arrows can nearly cancel. When three sets of weights make the sum nearly as large as possible, what must those weights have in common?</p></div>
+<figure><svg viewBox="0 0 390 340" id="wheel" role="img" aria-label="Powers of two modulo eleven arranged by character angle. The five interval elements are green."></svg>
+<figcaption>Start at 1. Each step anticlockwise doubles the residue modulo 11. Green points belong to the interval.</figcaption>
+</figure></div>
+<div class="credit"><span>KIMI K3.1 Pro, GEMINI 4 Neon, GPT Astra 6.3 and Igniz</span><span>Proof completed 23 December 2026</span></div>
+</div></header>
+<nav class="toc wrap" aria-label="On this page"><a href="#sum">01　The sum</a><a href="#pattern">02　The common pattern</a><a href="#windows">03　Energy windows</a><a href="#proof">04　Proof and limits</a></nav>
+<main>
+<noscript>Enable JavaScript for the controls. The animation is also available as a GIF below.</noscript>
+<section id="sum"><div class="num">01 &nbsp; / &nbsp; The question</div>
+<h2>How large can the sum be?</h2>
+<p>Take the five integers in <em>I</em> = {6, 7, 8, 9, 10}. Choose one for each of <em>d</em>, <em>m</em> and <em>k</em>, allowing repetitions. Multiply the three numbers, reduce the product modulo 11 and put a unit arrow at the corresponding angle on a circle.</p>
+<p>For example, 6 × 7 × 8 = 336 leaves remainder 6. With frequency <em>h</em> = 1 the arrow points at 6/11 of a full turn. Repeat this for all 5³ = 125 triples. Each weight can shorten or rotate an arrow. The catch is that changing <em>u</em><sub>6</sub> changes all 25 arrows with <em>d</em> = 6 at once.</p>
+<div class="formula"><span><i>T</i>(<i>u,v,w</i>) = ∑<sub><i>d,m,k</i> ∈ <i>I</i></sub></span><span><i>u</i><sub>d</sub> <i>v</i><sub>m</sub> <i>w</i><sub>k</sub> exp(2πi<i>hdmk</i> / <i>p</i>)</span></div>
+<p>In general <em>I</em> runs from <em>L</em> + 1 to 2<em>L</em>, <em>p</em> is prime and exceeds 2<em>L</em>, and <em>h</em> is nonzero modulo <em>p</em>. Each entry has modulus at most one. The largest possible length |<em>T</em>| is <em>Q</em>. A useful scale comes from averaging over special weights called multiplicative characters.</p>
+<div class="formula"><span><i>Q</i> ≥ <i>Q</i><sub>0</sub> = </span><span class="frac"><span><i>L</i>³</span><span>√(<i>p</i> − 1)</span></span><span> &nbsp;·&nbsp; </span><span>125 / √10 ≈ 39.53 &nbsp; (L = 5, p = 11)</span></div>
+<p>The lower bound holds for every allowed prime. The paper shows that for each fixed 1 &lt; β &lt; 9/7, the ratio <em>Q</em>/<em>Q</em><sub>0</sub> tends uniformly to one as <em>L</em> grows with 2<em>L</em> &lt; <em>p</em> ≤ <em>L</em><sup>β</sup>. The example (5, 11) sits outside this last range. It illustrates the finite formulas.</p>
+</section>
+
+<section id="pattern"><div class="num">02 &nbsp; / &nbsp; Stability</div>
+<h2>Three rows can share one pattern</h2>
+<p>A character χ assigns a unit complex number to each nonzero residue and obeys χ(<em>mk</em>) = χ(<em>m</em>)χ(<em>k</em>). In the opening diagram, moving one step around the circle multiplies the residue by 2. All ten residues occur. For χ<sub>1</sub>, the same step rotates the arrow through one tenth of a turn. For χ<sub>3</sub> it rotates through three tenths. The principal character χ<sub>0</sub> always equals one.</p>
+<p>The rows start as conjugates of χ<sub>1</sub>, with different fixed rotations. Conjugation reverses the angle. Move the slider to rotate the entire first row. Then switch the third row to χ<sub>3</sub> and watch the common defect Δ.</p>
+<figure class="panel">
+<div class="bar"><h3>Five entries per row</h3><button id="reset">Reset</button></div>
+<svg id="vectors" viewBox="0 0 510 298" role="img" aria-label="Three rows of five unit vectors for u, v and w"></svg>
+<div class="controls">
+<label>Rotate u <input type="range" id="phase" min="0" max="360" step="5" value="0"><output id="angle" for="phase">0°</output></label>
+<label>Row w<select id="third"><option value="1">Same character · χ₁</option><option value="3">Different character · χ₃</option></select></label>
+</div>
+<div class="values" aria-live="polite"><span>|x<sub>u</sub>(χ₁)|<b id="uMatch"></b></span><span>|x<sub>w</sub>(χ₁)|<b id="wMatch"></b></span><span>Defect Δ<b id="defect"></b></span></div>
+<figcaption>The columns follow the integers 6 through 10. With χ₁ on every row, multiplying by χ₁ cancels all variation within each row. Rotating a whole row keeps Δ at zero.</figcaption>
+</figure>
+<h3>How the defect is measured</h3>
+<p>For one row <em>a</em>, take the mean <em>x</em><sub>a</sub>(χ) of <em>a</em><sub>n</sub>χ(<em>n</em>). A modulus close to one means the products nearly agree in direction and have nearly full length on average. For a proposed χ, choose a separate phase ζ of modulus one for each row. Its smallest mean squared distance to ζ<span class="over">χ(<em>n</em>)</span> is</p>
+<div class="formula"><span>(1/<i>L</i>) ∑<sub><i>n</i> ∈ <i>I</i></sub> |<i>a</i><sub>n</sub>|²</span><span>+ 1 − 2 |<i>x</i><sub>a</sub>(χ)|.</span></div>
+<p>Take the largest of the three distances, then minimise over a single nonprincipal χ. This gives Δ. The theorem says that if |<em>T</em>|/<em>Q</em> tends to one in the stated range, Δ tends to zero. The common character can change with the data. The colours above display a character pattern, which alone makes no claim of optimality at this small prime.</p>
+</section>
+
+<section id="windows"><div class="num">03 &nbsp; / &nbsp; An exact identity</div>
+<h2>Which five frequencies matter?</h2>
+<p>Hold two rows <em>a,b</em> fixed. For a frequency <em>y</em>, add their 25 weighted arrows to get <em>B</em>(<em>y</em>). The bar above <em>y</em> shows the squared length of that sum. The remaining row samples five bars at the residues in <em>hI</em>. Their total is the energy <em>E</em><sub>h</sub>.</p>
+<div class="formula"><span><i>B</i>(<i>y</i>) = ∑<sub><i>m,k</i> ∈ <i>I</i></sub></span><span><i>a</i><sub>m</sub> <i>b</i><sub>k</sub> exp(2πi<i>ymk</i> / <i>p</i>)</span></div>
+<p>Start with <em>h</em> = 1 and both rows equal to the conjugate of χ<sub>1</sub>. The five bars at 6, 7, 8, 9, 10 sum to about 217.99. Double the frequency. Reducing 12, 14, 16, 18, 20 modulo 11 gives 1, 3, 5, 7, 9, whose bars sum to about 492.82.</p>
+<figure class="panel">
+<div class="bar"><h3>Squared length |B(y)|²</h3>
+<select id="weights" aria-label="Pair of weights"><option value="1">Both rows · conjugate of χ₁</option><option value="0">Both rows · constant 1</option></select></div>
+<svg id="bars" viewBox="0 0 660 300" role="img" aria-label="Ten frequency energies. A dot marks each selected frequency. Values are in the table below."></svg>
+<div class="legend"><span><i class="key"></i> Selected</span><span><i class="key grey"></i> Other</span><span><i>hI</i> = <b id="residues"></b></span></div>
+<div class="controls"><label>Frequency h <input type="range" id="h" min="1" max="10" value="1"><output id="hValue" for="h">1</output></label>
+<button id="next">Next window →</button></div>
+<div class="values" aria-live="polite"><span>Energy E<sub>h</sub><b id="local"></b></span><span>Mean energy<b id="average"></b></span><span>Centred D<sub>ab</sub>(h)<b id="centred"></b></span></div>
+<figcaption>Moving h changes the sample. Changing the weights recomputes all 25 terms at every frequency and rescales the vertical axis. Values are rounded after summation.</figcaption>
+<details><summary>Read the ten bar heights</summary><table><thead><tr><th>y</th><th>|B(y)|²</th><th>y ∈ hI</th></tr></thead><tbody id="raw"></tbody></table></details>
+</figure>
+<p>Across the ten choices of <em>h</em>, each nonzero residue is selected exactly five times. Indeed for each fixed <em>n</em> there is exactly one solution of <em>hn</em> = <em>y</em> modulo 11. The mean is half the total energy over the ten bars. With the complex weights the total is 831, so the mean is 415.5.</p>
+<figure class="cover"><img id="movie" src="assets/windows.png" width="1080" height="414" alt="Selected residues on the left and all ten window energies on the right. The mean is 415.5.">
+<div class="reading"><button class="play" id="play" aria-pressed="false" data-start="▶ Play" data-stop="■ Stop">▶ Play</button><a href="assets/windows.gif">Open GIF</a><span>10 windows · 12 seconds</span></div>
+<figcaption>The animation always uses the conjugate of χ₁ on both rows. The ring lists residues in numerical order. Each highlighted bar on the right is a sum of five bars from the preceding plot. The dashed line marks the mean.</figcaption></figure>
+<p>Try the constant weights. The total is now 222. The bars at <em>y</em> and 11 − <em>y</em> are equal by complex conjugation. Each window takes one member of every pair, so every window has energy 111. The centred expression measures the departure from the mean in the paper’s normalisation.</p>
+<div class="formula"><span><i>D</i><sub>ab</sub>(<i>h</i>) = </span><span class="frac"><span><i>p</i> − 1</span><span><i>L</i>⁵</span></span><span>( <i>E</i><sub>h</sub> − <span class="frac"><span><i>L E</i><sub>full</sub></span><span><i>p</i> − 1</span></span> )</span></div>
+<p>The mean of <em>D</em><sub>ab</sub>(<em>h</em>) is zero for every fixed pair. At an exact maximiser each of the three uncentred quantities (<em>p</em> − 1)<em>E</em><sub>h</sub>/<em>L</em>⁵ is at least one, by Cauchy–Schwarz and the lower bound. Averaging with fixed weights cannot settle what happens when the weights depend on <em>h</em>.</p>
+<details><summary>Why equation (4.3) has two square terms</summary>
+<p>Write <em>A</em><sub>0</sub> = (∑ <em>a</em><sub>m</sub>)(∑ <em>b</em><sub>k</sub>). Removing the principal character in the dual sum adds <em>A</em><sub>0</sub> to (<em>p</em> − 1)<em>B</em>(<em>hn</em>). Squaring gives one positive copy of |<em>A</em><sub>0</sub>|² / ((<em>p</em> − 1)<em>L</em>⁴) in the final normalisation, as well as a signed cross term. Expressing the spectral energy in terms of the full physical energy gives a second copy. For constant weights <em>A</em><sub>0</sub> = 25. Each copy is 1/10, so dropping one changes the equality by 1/10.</p></details>
+</section>
+
+<section id="proof"><div class="num">04 &nbsp; / &nbsp; Reading the proof</div>
+<h2>Why one character survives</h2>
+<ol>
+<li><strong>Expand the phase.</strong> Multiplication splits across characters. Each mode in the expansion of <em>T</em> contains the product of the three coefficients at the same χ. Nonprincipal modes have Gauss factors of equal modulus. The principal mode has a smaller factor. See Lemma 2.2.</li>
+<li><strong>Control the small coefficients.</strong> The large-values estimate of Chen, Gupta and Li bounds the number of coefficients above a threshold. Grouping them by size bounds the third moments. Below the fixed exponent 9/7, the proof discards modes with a small coefficient on any row at a cost that tends to zero relative to <em>Q</em><sub>0</sub>.</li>
+<li><strong>Compare the remaining characters.</strong> The Pólya–Vinogradov inequality makes distinct characters nearly orthogonal on the interval in the required aggregate bound. The sum of squared coefficient moduli on each retained row is at most 1 + <em>o</em>(1). Near equality in the product estimate forces one common mode to have modulus close to one on every row. Equation (3.13) converts that statement into the distance above.</li>
+</ol>
+<h3>Where the result stops</h3>
+<p>At <em>p</em> comparable to <em>L</em><sup>4/3</sup>, Proposition 1.4 places <em>M</em> = <em>Q</em>/<em>L</em><sup>3/2</sup> between a constant times <em>L</em><sup>5/6</sup> and <em>L</em><sup>8/9 + o(1)</sup>. The exponents differ by 1/18. The sharp asymptotic and stability there remain open, as does the endpoint β = 9/7.</p>
+<h3>What Lean checks</h3>
+<p>The finite identities and the lower bound are checked in Lean. For the main theorem, <code>SATG.Data.paper_main</code> takes the <a href="https://arxiv.org/pdf/2507.08296v2">Chen–Gupta–Li estimate</a> as an explicit input. Lean proves the bounded extension and the time-zero application. The included sources prove the required Pólya–Vinogradov estimate.</p>
+<div class="reading"><a href="trilinear_resonances.pdf#page=2">Theorem 1.1 ↗</a><a href="lean/README.md">Proof map</a><a href="checks/README.md">Reproduce the numbers</a><a href="trilinear_resonances.cpp">C++17</a><a href="checks/exact_check.py">Python</a></div>
+</section>
+<footer><p><strong>Sharp magnitude and common-character stability for weighted trilinear exponential sums on intervals</strong></p>
+<p>AI4MATH · Series 02 · Supercritical Arithmetic Tensor Geometry</p>
+<div class="reading"><a href="#top">↑ Back to top</a><a href="LICENSE">Licences</a><a href="interactive_guide_trilinear_resonances_CN.html">简体中文</a></div></footer>
+</main></body></html>

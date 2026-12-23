@@ -1,0 +1,601 @@
+name	modules	direct_named_dependencies_through_auxiliaries	other_references	reachable_named_count	all_cases_reachable	threshold_CGL_reachable	PV_reachable
+SATG.CGLAsymptoticStatement	SATG.CGLBridge	SATG.cglPolynomial	69	1	0	1	0
+SATG.cglPolynomial_norm_le	SATG.CGLBridge	SATG.cglPolynomial	207	1	0	0	0
+SATG.cgl_packing	SATG.CGLBridge	SATG.characterDecidableEq	262	1	0	0	0
+SATG.CGLAsymptoticStatement.toAll	SATG.CGLBridge	SATG.CGLAllCasesStatement SATG.CGLAsymptoticStatement SATG.cglPolynomial SATG.cglPolynomial_norm_le SATG.cgl_packing	255	6	1	1	0
+SATG.Data.simultaneousLarge_eq_map_simultaneousLargeSet	SATG.CardBridge	SATG.Data SATG.Data.LargeSet SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.simultaneousLarge SATG.Data.simultaneousLargeSet SATG.Data.x SATG.Weight SATG.characterDecidableEq	90	14	0	0	0
+SATG.Data.simultaneousLarge_card_eq	SATG.CardBridge	SATG.Data SATG.Data.LargeSet SATG.Data.simultaneousLarge SATG.Data.simultaneousLargeSet SATG.Data.simultaneousLarge_eq_map_simultaneousLargeSet SATG.Weight	26	15	0	0	0
+SATG.Data.simultaneousLarge_card_subcritical_of_largeValues	SATG.CardBridge	SATG.Data SATG.Data.A SATG.Data.FrozenRange SATG.Data.InRange SATG.Data.SubcriticalRange SATG.Data.UniformLargeValuesStatement SATG.Data.frozenRange_of_inRange_of_beta_le SATG.Data.largeValueSet SATG.Data.simultaneousLarge SATG.Data.simultaneousLargeSet SATG.Data.simultaneousLargeSet_card_subcritical SATG.Data.simultaneousLarge_card_eq SATG.Weight	247	33	0	0	0
+SATG.Data.continuous_trilinearSum	SATG.Compactness	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.trilinearSum SATG.UnitDisc SATG.Weight	67	9	0	0	0
+SATG.Data.continuous_admissibleNorm	SATG.Compactness	SATG.Data SATG.Data.continuous_trilinearSum SATG.Data.trilinearSum SATG.UnitDisc SATG.Weight	30	10	0	0	0
+SATG.Data.isCompact_admissibleNorms	SATG.Compactness	SATG.Data SATG.Data.admissibleNorms SATG.Data.continuous_admissibleNorm SATG.Data.trilinearSum SATG.UnitDisc SATG.Weight	46	12	0	0	0
+SATG.Data.admissibleNorms_nonempty	SATG.Compactness	SATG.Data SATG.Data.admissibleNorms SATG.Data.trilinearSum SATG.UnitDisc SATG.Weight	22	10	0	0	0
+SATG.Data.Q_mem_admissibleNorms	SATG.Compactness	SATG.Data SATG.Data.Q SATG.Data.admissibleNorms SATG.Data.admissibleNorms_nonempty SATG.Data.isCompact_admissibleNorms	20	15	0	0	0
+SATG.Data.Q_attained	SATG.Compactness	SATG.Data SATG.Data.Q SATG.Data.Q_mem_admissibleNorms SATG.Data.admissibleNorms SATG.Data.trilinearSum SATG.Weight	16	16	0	0	0
+SATG.Data.norm_trilinearSum_le_Q	SATG.Compactness	SATG.Data SATG.Data.Q SATG.Data.admissibleNorms SATG.Data.isCompact_admissibleNorms SATG.Data.trilinearSum SATG.Weight	35	14	0	0	0
+SATG.Data.Q_nonneg	SATG.Compactness	SATG.Data SATG.Data.Q SATG.Data.Q_attained SATG.Data.trilinearSum SATG.Weight	24	17	0	0	0
+SATG.Data.Q_eq_of_attained	SATG.Compactness	SATG.Data SATG.Data.Q SATG.Data.norm_trilinearSum_le_Q SATG.Data.trilinearSum SATG.Weight	12	15	0	0	0
+SATG.Data.phaseMin_le_phaseDistance	SATG.Defect	SATG.Data SATG.Data.phaseDistance SATG.Data.phaseDistance_nonneg SATG.Data.phaseMin SATG.Weight	32	9	0	0	0
+SATG.Data.defect_le_phaseMax	SATG.Defect	SATG.Data SATG.Data.defect SATG.Data.phaseMin SATG.Data.phaseMin_nonneg SATG.Weight	46	11	0	0	0
+SATG.Data.defect_le_distanceMax	SATG.Defect	SATG.Data SATG.Data.defect SATG.Data.defect_le_phaseMax SATG.Data.phaseDistance SATG.Data.phaseMin SATG.Data.phaseMin_le_phaseDistance SATG.Weight	30	13	0	0	0
+SATG.Data.defect_attained	SATG.Defect	SATG.Data SATG.Data.defect SATG.Data.exists_nonprincipal_character SATG.Data.phaseMin SATG.Data.phaseMin_nonneg SATG.Weight	64	15	0	0	0
+SATG.characterDecidableEq	SATG.Defs		9	0	0	0	0
+SATG.UnitDisc	SATG.Defs		14	0	0	0	0
+SATG.Weight	SATG.Defs	SATG.UnitDisc	4	1	0	0	0
+SATG.Data	SATG.Defs		17	0	0	0	0
+SATG.Data.N	SATG.Defs	SATG.Data	6	1	0	0	0
+SATG.Data.neZeroP	SATG.Defs	SATG.Data	7	1	0	0	0
+SATG.Data.factPrime	SATG.Defs	SATG.Data	4	1	0	0	0
+SATG.Data.intervalIndex	SATG.Defs	SATG.Data	8	1	0	0	0
+SATG.Data.intervalResidue	SATG.Defs	SATG.Data SATG.Data.factPrime SATG.Data.intervalIndex	10	3	0	0	0
+SATG.Data.expP	SATG.Defs	SATG.Data SATG.Data.neZeroP	14	2	0	0	0
+SATG.Data.trilinearSum	SATG.Defs	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	21	8	0	0	0
+SATG.Data.admissibleNorms	SATG.Defs	SATG.Data SATG.Data.trilinearSum SATG.Weight	10	9	0	0	0
+SATG.Data.Q	SATG.Defs	SATG.Data SATG.Data.admissibleNorms	3	10	0	0	0
+SATG.Data.Q0	SATG.Defs	SATG.Data SATG.Data.N	16	2	0	0	0
+SATG.Data.M	SATG.Defs	SATG.Data SATG.Data.Q	20	11	0	0	0
+SATG.Data.D	SATG.Defs	SATG.Data SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	24	6	0	0	0
+SATG.Data.x	SATG.Defs	SATG.Data SATG.Data.D SATG.Weight	13	7	0	0	0
+SATG.Data.charCoefficient	SATG.Defs	SATG.Data SATG.Data.N SATG.Data.expP SATG.Data.factPrime SATG.Data.neZeroP	39	5	0	0	0
+SATG.Data.phaseDistance	SATG.Defs	SATG.Data SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	64	6	0	0	0
+SATG.Data.phaseMin	SATG.Defs	SATG.Data SATG.Data.phaseDistance SATG.Weight	12	7	0	0	0
+SATG.Data.defect	SATG.Defs	SATG.Data SATG.Data.phaseMin SATG.Weight	22	8	0	0	0
+SATG.Data.bilinear	SATG.Defs	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	21	8	0	0	0
+SATG.Data.A0	SATG.Defs	SATG.Data SATG.Data.D SATG.Weight	16	7	0	0	0
+SATG.Data.energyAt	SATG.Defs	SATG.Data SATG.Data.bilinear SATG.Data.factPrime SATG.Data.intervalResidue SATG.Weight	26	9	0	0	0
+SATG.Data.energyFull	SATG.Defs	SATG.Data SATG.Data.bilinear SATG.Data.factPrime SATG.Data.neZeroP SATG.Weight	28	9	0	0	0
+SATG.Data.centredDefect	SATG.Defs	SATG.Data SATG.Data.N SATG.Data.energyAt SATG.Data.energyFull SATG.Weight	21	12	0	0	0
+SATG.Data.gaussNormalised	SATG.Defs	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.neZeroP	40	4	0	0	0
+SATG.Data.spectralPair	SATG.Defs	SATG.Data SATG.Data.gaussNormalised SATG.Data.x SATG.Weight	15	11	0	0	0
+SATG.Data.dualB	SATG.Defs	SATG.Data SATG.Data.spectralPair SATG.Weight SATG.characterDecidableEq	33	13	0	0	0
+SATG.Data.P	SATG.Defs	SATG.Data SATG.Data.x SATG.Weight SATG.characterDecidableEq	40	9	0	0	0
+SATG.Data.offDiagonal	SATG.Defs	SATG.Data SATG.Data.N SATG.Data.P SATG.Data.dualB SATG.Data.intervalResidue SATG.Weight	29	16	0	0	0
+SATG.intervalIndex_bounds	SATG.Defs	SATG.Data SATG.Data.intervalIndex	119	2	0	0	0
+SATG.Data.polyaVinogradovIntervalBound_checked	SATG.GramPV	Cslib.ForMathlib.NumberTheory.PolyaVinogradov.norm_sum_Icc_le SATG.Data.PolyaVinogradovIntervalBound	18	2	0	0	1
+SATG.Data.gram_operator_norm_le_checked	SATG.GramPV	SATG.Data SATG.Data.LargeSet SATG.Data.gram SATG.Data.gram_operator_norm_le SATG.Data.polyaVinogradovIntervalBound_checked SATG.characterDecidableEq	46	23	0	0	1
+SATG.Data.largeSet_transform_energy_le_checked	SATG.GramPV	SATG.Data SATG.Data.D SATG.Data.LargeSet SATG.Data.largeSet_transform_energy_le SATG.Data.polyaVinogradovIntervalBound_checked SATG.UnitDisc SATG.Weight	55	32	0	0	1
+SATG.Data.largeSet_energy_le_checked	SATG.GramPV	SATG.Data SATG.Data.LargeSet SATG.Data.largeSet_energy_le SATG.Data.polyaVinogradovIntervalBound_checked SATG.Data.x SATG.Weight	51	37	0	0	1
+SATG.Data.Character.N_pos	SATG.L1Character	SATG.Data SATG.Data.N	75	2	0	0	0
+SATG.Data.Character.N_ne_zero	SATG.L1Character	SATG.Data SATG.Data.Character.N_pos SATG.Data.N	6	3	0	0	0
+SATG.Data.Character.N_cast_ne_zero	SATG.L1Character	SATG.Data SATG.Data.Character.N_ne_zero SATG.Data.N	25	4	0	0	0
+SATG.Data.Character.N_real_ne_zero	SATG.L1Character	SATG.Data SATG.Data.Character.N_ne_zero SATG.Data.N	31	4	0	0	0
+SATG.Data.Character.N_eq_totient	SATG.L1Character	SATG.Data SATG.Data.N	11	2	0	0	0
+SATG.Data.Character.intervalIndex_pos	SATG.L1Character	SATG.Data SATG.Data.intervalIndex	65	2	0	0	0
+SATG.Data.Character.intervalIndex_lt_p	SATG.L1Character	SATG.Data SATG.Data.intervalIndex SATG.intervalIndex_bounds	17	3	0	0	0
+SATG.Data.Character.intervalResidue_ne_zero	SATG.L1Character	SATG.Data SATG.Data.Character.intervalIndex_lt_p SATG.Data.Character.intervalIndex_pos SATG.Data.factPrime SATG.Data.intervalIndex SATG.Data.intervalResidue	35	7	0	0	0
+SATG.Data.Character.intervalResidue_isUnit	SATG.L1Character	SATG.Data SATG.Data.Character.intervalResidue_ne_zero SATG.Data.factPrime SATG.Data.intervalResidue	12	8	0	0	0
+SATG.Data.Character.intervalResidue_injective	SATG.L1Character	SATG.Data SATG.Data.Character.intervalIndex_lt_p SATG.Data.intervalIndex SATG.Data.intervalResidue	86	6	0	0	0
+SATG.Data.Character.character_interval_norm	SATG.L1Character	SATG.Data SATG.Data.Character.intervalResidue_isUnit SATG.Data.factPrime SATG.Data.intervalResidue	34	9	0	0	0
+SATG.Data.Character.characterWeight	SATG.L1Character	SATG.Data SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	48	6	0	0	0
+SATG.Data.Character.characterWeight_apply	SATG.L1Character	SATG.Data SATG.Data.Character.characterWeight SATG.Data.intervalResidue SATG.UnitDisc	19	7	0	0	0
+SATG.Data.Character.expP_apply	SATG.L1Character	SATG.Data SATG.Data.expP SATG.Data.neZeroP	16	3	0	0	0
+SATG.Data.Character.expP_mulShift	SATG.L1Character	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.neZeroP	26	4	0	0	0
+SATG.Data.Character.sum_units_eq_gaussSum	SATG.L1Character	SATG.Data SATG.Data.factPrime SATG.Data.neZeroP	149	3	0	0	0
+SATG.Data.Character.character_norm_of_ne_zero	SATG.L1Character	SATG.Data SATG.Data.factPrime	42	2	0	0	0
+SATG.Data.Character.charCoefficient_eq_gaussSum	SATG.L1Character	SATG.Data SATG.Data.Character.sum_units_eq_gaussSum SATG.Data.N SATG.Data.charCoefficient SATG.Data.expP SATG.Data.factPrime SATG.Data.neZeroP	123	7	0	0	0
+SATG.Data.Character.stdAddChar_ne_one	SATG.L1Character	SATG.Data SATG.Data.factPrime SATG.Data.neZeroP	47	3	0	0	0
+SATG.Data.Character.norm_gaussSum	SATG.L1Character	SATG.Data SATG.Data.factPrime SATG.Data.neZeroP	112	3	0	0	0
+SATG.Data.Character.charCoefficient_principal	SATG.L1Character	SATG.Data SATG.Data.Character.charCoefficient_eq_gaussSum SATG.Data.Character.stdAddChar_ne_one SATG.Data.N SATG.Data.charCoefficient SATG.Data.factPrime SATG.Data.neZeroP	143	9	0	0	0
+SATG.Data.Character.norm_charCoefficient_of_ne_one	SATG.L1Character	SATG.Data SATG.Data.Character.charCoefficient_eq_gaussSum SATG.Data.Character.character_norm_of_ne_zero SATG.Data.Character.norm_gaussSum SATG.Data.N SATG.Data.charCoefficient SATG.Data.neZeroP	131	10	0	0	0
+SATG.Data.Character.sum_characters_mul_conj	SATG.L1Character	SATG.Data SATG.Data.Character.N_eq_totient SATG.Data.N SATG.Data.factPrime SATG.Data.neZeroP	134	5	0	0	0
+SATG.Data.Character.parseval_complex	SATG.L1Character	SATG.Data SATG.Data.Character.intervalResidue_injective SATG.Data.Character.intervalResidue_isUnit SATG.Data.Character.sum_characters_mul_conj SATG.Data.D SATG.Data.N SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	138	17	0	0	0
+SATG.Data.Character.weight_norm_le_one	SATG.L1Character	SATG.Data SATG.UnitDisc SATG.Weight	34	3	0	0	0
+SATG.Data.Character.parseval	SATG.L1Character	SATG.Data SATG.Data.Character.parseval_complex SATG.Data.D SATG.Data.N SATG.UnitDisc SATG.Weight	87	18	0	0	0
+SATG.Data.Character.parseval_le	SATG.L1Character	SATG.Data SATG.Data.Character.parseval SATG.Data.Character.weight_norm_le_one SATG.Data.D SATG.Data.N SATG.UnitDisc SATG.Weight	214	20	0	0	0
+SATG.Data.Character.D_norm_le	SATG.L1Character	SATG.Data SATG.Data.Character.character_interval_norm SATG.Data.Character.weight_norm_le_one SATG.Data.D SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	93	14	0	0	0
+SATG.Data.Character.x_norm_le_one	SATG.L1Character	SATG.Data SATG.Data.Character.D_norm_le SATG.Data.D SATG.Data.x SATG.Weight	88	16	0	0	0
+SATG.Data.Character.character_reconstruction	SATG.L1Character	SATG.Data SATG.Data.Character.N_cast_ne_zero SATG.Data.Character.sum_characters_mul_conj SATG.Data.N SATG.Data.charCoefficient SATG.Data.expP SATG.Data.factPrime SATG.Data.neZeroP	207	11	0	0	0
+SATG.Data.Character.character_inversion	SATG.L1Character	SATG.Data SATG.Data.Character.character_reconstruction SATG.Data.charCoefficient SATG.Data.expP SATG.Data.factPrime	84	12	0	0	0
+SATG.Data.Character.Triple	SATG.L1Character	SATG.Data	3	1	0	0	0
+SATG.Data.Character.intervalUnit	SATG.L1Character	SATG.Data SATG.Data.Character.intervalResidue_isUnit SATG.Data.factPrime SATG.Data.intervalResidue	10	9	0	0	0
+SATG.Data.Character.intervalUnit_coe	SATG.L1Character	SATG.Data SATG.Data.Character.intervalResidue_isUnit SATG.Data.Character.intervalUnit SATG.Data.factPrime SATG.Data.intervalResidue	11	10	0	0	0
+SATG.Data.Character.tripleUnit	SATG.L1Character	SATG.Data SATG.Data.Character.Triple SATG.Data.Character.intervalUnit SATG.Data.factPrime	15	11	0	0	0
+SATG.Data.Character.tripleUnit_coe	SATG.L1Character	SATG.Data SATG.Data.Character.Triple SATG.Data.Character.intervalUnit SATG.Data.Character.intervalUnit_coe SATG.Data.Character.tripleUnit SATG.Data.factPrime SATG.Data.intervalResidue	29	13	0	0	0
+SATG.Data.Character.tripleWeight	SATG.L1Character	SATG.Data SATG.Data.Character.Triple SATG.UnitDisc SATG.Weight	13	4	0	0	0
+SATG.Data.Character.sum_triple	SATG.L1Character	SATG.Data SATG.Data.Character.Triple	15	2	0	0	0
+SATG.Data.Character.trilinearSum_eq_triple	SATG.L1Character	SATG.Data SATG.Data.Character.Triple SATG.Data.Character.sum_triple SATG.Data.Character.tripleUnit SATG.Data.Character.tripleUnit_coe SATG.Data.Character.tripleWeight SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.trilinearSum SATG.UnitDisc SATG.Weight	57	21	0	0	0
+SATG.Data.Character.D_mul_D_pair	SATG.L1Character	SATG.Data SATG.Data.Character.intervalUnit SATG.Data.Character.intervalUnit_coe SATG.Data.D SATG.Data.factPrime SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	100	14	0	0	0
+SATG.Data.Character.D_mul_D_mul_D	SATG.L1Character	SATG.Data SATG.Data.Character.D_mul_D_pair SATG.Data.Character.Triple SATG.Data.Character.intervalUnit SATG.Data.Character.intervalUnit_coe SATG.Data.Character.tripleUnit SATG.Data.Character.tripleWeight SATG.Data.D SATG.Data.factPrime SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	101	18	0	0	0
+SATG.Data.Character.trilinear_character_expansion	SATG.L1Character	SATG.Data SATG.Data.Character.D_mul_D_mul_D SATG.Data.Character.Triple SATG.Data.Character.character_inversion SATG.Data.Character.trilinearSum_eq_triple SATG.Data.Character.tripleUnit SATG.Data.Character.tripleWeight SATG.Data.D SATG.Data.charCoefficient SATG.Data.expP SATG.Data.factPrime SATG.Data.trilinearSum SATG.Weight	76	34	0	0	0
+SATG.Data.Character.parseval_units_complex	SATG.L1Character	SATG.Data SATG.Data.Character.sum_characters_mul_conj SATG.Data.N SATG.Data.factPrime SATG.Data.neZeroP	140	6	0	0	0
+SATG.Data.Character.parseval_units	SATG.L1Character	SATG.Data SATG.Data.Character.parseval_units_complex SATG.Data.N SATG.Data.factPrime SATG.Data.neZeroP	95	7	0	0	0
+SATG.Data.Character.expP_norm	SATG.L1Character	SATG.Data SATG.Data.expP SATG.Data.neZeroP	49	3	0	0	0
+SATG.Data.Character.productCount	SATG.L1Character	SATG.Data SATG.Data.Character.Triple SATG.Data.Character.tripleUnit SATG.Data.factPrime	18	12	0	0	0
+SATG.Data.Character.sum_productCount	SATG.L1Character	SATG.Data SATG.Data.Character.Triple SATG.Data.Character.productCount SATG.Data.Character.tripleUnit SATG.Data.factPrime SATG.Data.neZeroP	72	14	0	0	0
+SATG.Data.Character.sum_triple_fiber	SATG.L1Character	SATG.Data SATG.Data.Character.Triple SATG.Data.Character.productCount SATG.Data.Character.tripleUnit SATG.Data.factPrime SATG.Data.neZeroP	66	14	0	0	0
+SATG.Data.Character.common_character_trilinear	SATG.L1Character	SATG.Data SATG.Data.Character.Triple SATG.Data.Character.characterWeight SATG.Data.Character.productCount SATG.Data.Character.sum_triple_fiber SATG.Data.Character.trilinearSum_eq_triple SATG.Data.Character.tripleUnit SATG.Data.Character.tripleUnit_coe SATG.Data.Character.tripleWeight SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.neZeroP SATG.Data.trilinearSum	97	25	0	0	0
+SATG.Data.Character.common_character_parseval	SATG.L1Character	SATG.Data SATG.Data.Character.characterWeight SATG.Data.Character.common_character_trilinear SATG.Data.Character.expP_norm SATG.Data.Character.parseval_units SATG.Data.Character.productCount SATG.Data.N SATG.Data.expP SATG.Data.factPrime SATG.Data.neZeroP SATG.Data.trilinearSum	77	32	0	0	0
+SATG.Data.Character.productCount_cauchy	SATG.L1Character	SATG.Data SATG.Data.Character.productCount SATG.Data.Character.sum_productCount SATG.Data.N SATG.Data.factPrime SATG.Data.neZeroP	145	16	0	0	0
+SATG.Data.Character.sum_common_character_norm_sq_lower	SATG.L1Character	SATG.Data SATG.Data.Character.characterWeight SATG.Data.Character.common_character_parseval SATG.Data.Character.productCount SATG.Data.Character.productCount_cauchy SATG.Data.N SATG.Data.factPrime SATG.Data.neZeroP SATG.Data.trilinearSum	43	35	0	0	0
+SATG.Data.Character.card_dirichletCharacters	SATG.L1Character	SATG.Data SATG.Data.Character.N_eq_totient SATG.Data.N SATG.Data.neZeroP	43	4	0	0	0
+SATG.Data.Character.common_character_witness	SATG.L1Character	SATG.Data SATG.Data.Character.card_dirichletCharacters SATG.Data.Character.characterWeight SATG.Data.Character.sum_common_character_norm_sq_lower SATG.Data.N SATG.Data.trilinearSum	99	37	0	0	0
+SATG.Data.Character.Q0_nonneg	SATG.L1Character	SATG.Data SATG.Data.N SATG.Data.Q0	39	3	0	0	0
+SATG.Data.Character.Q0_sq	SATG.L1Character	SATG.Data SATG.Data.Character.N_pos SATG.Data.N SATG.Data.Q0	121	4	0	0	0
+SATG.Data.Character.common_character_Q0_witness	SATG.L1Character	SATG.Data SATG.Data.Character.N_pos SATG.Data.Character.Q0_nonneg SATG.Data.Character.Q0_sq SATG.Data.Character.characterWeight SATG.Data.Character.common_character_witness SATG.Data.N SATG.Data.Q0 SATG.Data.trilinearSum	108	42	0	0	0
+SATG.Data.Character.Q_lower_bound	SATG.L1Character	SATG.Data SATG.Data.Character.characterWeight SATG.Data.Character.common_character_Q0_witness SATG.Data.Q SATG.Data.Q0 SATG.Data.norm_trilinearSum_le_Q SATG.Data.trilinearSum	16	49	0	0	0
+SATG.Data.Character.norm_sub_circle_conj_sq	SATG.L1Character		142	0	0	0	0
+SATG.Data.Character.phaseDistance_eq	SATG.L1Character	SATG.Data SATG.Data.Character.character_interval_norm SATG.Data.Character.norm_sub_circle_conj_sq SATG.Data.D SATG.Data.intervalResidue SATG.Data.phaseDistance SATG.Data.x SATG.UnitDisc SATG.Weight	292	16	0	0	0
+SATG.Data.Character.circle_conj_mul_re_le_norm	SATG.L1Character		62	0	0	0	0
+SATG.Data.Character.optimalPhase_spec	SATG.L1Character		123	0	0	0	0
+SATG.Data.Character.phaseMin_eq	SATG.L1Character	SATG.Data SATG.Data.Character.circle_conj_mul_re_le_norm SATG.Data.Character.optimalPhase_spec SATG.Data.Character.phaseDistance_eq SATG.Data.phaseDistance SATG.Data.phaseMin SATG.Data.x SATG.UnitDisc SATG.Weight	235	20	0	0	0
+SATG.Data.Character.phaseMin_attained	SATG.L1Character	SATG.Data SATG.Data.Character.optimalPhase_spec SATG.Data.Character.phaseDistance_eq SATG.Data.Character.phaseMin_eq SATG.Data.phaseDistance SATG.Data.phaseMin SATG.Data.x SATG.UnitDisc SATG.Weight	86	21	0	0	0
+SATG.Data.Character.phaseMin_of_x_eq_zero	SATG.L1Character	SATG.Data SATG.Data.Character.phaseMin_eq SATG.Data.phaseMin SATG.Data.x SATG.UnitDisc SATG.Weight	136	21	0	0	0
+SATG.Data.Character.phaseMin_attained_triple	SATG.L1Character	SATG.Data SATG.Data.Character.phaseMin_attained SATG.Data.phaseDistance SATG.Data.phaseMin SATG.Weight	15	22	0	0	0
+SATG.Data.Q0_pos	SATG.L1Character	SATG.Data SATG.Data.Character.N_pos SATG.Data.N SATG.Data.Q0	61	4	0	0	0
+SATG.Data.N_pos	SATG.L1Energy	SATG.Data SATG.Data.N	87	2	0	0	0
+SATG.Data.N_ne_zero	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.N_pos	26	3	0	0	0
+SATG.Data.N_real_ne_zero	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.N_pos	32	3	0	0	0
+SATG.Data.L_ne_zero	SATG.L1Energy	SATG.Data	28	1	0	0	0
+SATG.Data.L_real_ne_zero	SATG.L1Energy	SATG.Data	34	1	0	0	0
+SATG.Data.p_ne_zero	SATG.L1Energy	SATG.Data	27	1	0	0	0
+SATG.Data.p_real_ne_zero	SATG.L1Energy	SATG.Data	33	1	0	0	0
+SATG.Data.N_totient	SATG.L1Energy	SATG.Data SATG.Data.N	15	2	0	0	0
+SATG.Data.card_units	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.N_totient SATG.Data.factPrime SATG.Data.neZeroP	22	5	0	0	0
+SATG.Data.card_dirichletCharacters	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.N_totient SATG.Data.neZeroP	43	4	0	0	0
+SATG.Data.nonprincipal_nonempty	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.card_dirichletCharacters	112	5	0	0	0
+SATG.Data.intervalResidue_ne_zero	SATG.L1Energy	SATG.Data SATG.Data.factPrime SATG.Data.intervalIndex SATG.Data.intervalResidue SATG.intervalIndex_bounds	109	5	0	0	0
+SATG.Data.intervalResidue_isUnit	SATG.L1Energy	SATG.Data SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.intervalResidue_ne_zero	21	6	0	0	0
+SATG.Data.intervalUnit	SATG.L1Energy	SATG.Data SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.intervalResidue_isUnit	10	7	0	0	0
+SATG.Data.coe_intervalUnit	SATG.L1Energy	SATG.Data SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.intervalResidue_isUnit SATG.Data.intervalUnit	11	8	0	0	0
+SATG.Data.sum_expP_mul	SATG.L1Energy	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.neZeroP	83	4	0	0	0
+SATG.Data.sum_expP_units	SATG.L1Energy	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.neZeroP SATG.Data.sum_expP_mul	157	5	0	0	0
+SATG.Data.weight_norm_le_one	SATG.L1Energy	SATG.UnitDisc SATG.Weight	34	2	0	0	0
+SATG.Data.trilinear_eq_sum_bilinear_first	SATG.L1Energy	SATG.Data SATG.Data.bilinear SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.trilinearSum SATG.UnitDisc SATG.Weight	72	10	0	0	0
+SATG.Data.norm_sum_weight_bilinear_sq_le	SATG.L1Energy	SATG.Data SATG.Data.bilinear SATG.Data.energyAt SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.weight_norm_le_one SATG.UnitDisc SATG.Weight	141	11	0	0	0
+SATG.Data.sum_char_conj_mul	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.N_totient SATG.Data.factPrime SATG.Data.neZeroP	100	5	0	0	0
+SATG.Data.sum4_reorder	SATG.L1Energy		14	0	0	0	0
+SATG.Data.sum4_reorder_kjr	SATG.L1Energy		14	0	0	0	0
+SATG.Data.sum3_rotate	SATG.L1Energy		14	0	0	0	0
+SATG.Data.additive_parseval_complex	SATG.L1Energy	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.neZeroP SATG.Data.sum3_rotate SATG.Data.sum_expP_mul	200	6	0	0	0
+SATG.Data.multiplicative_parseval_complex	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.factPrime SATG.Data.sum3_rotate SATG.Data.sum_char_conj_mul	137	7	0	0	0
+SATG.Data.completed_dual_all	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.bilinear SATG.Data.expP SATG.Data.factPrime SATG.Data.gaussNormalised SATG.Data.intervalResidue SATG.Data.intervalResidue_isUnit SATG.Data.neZeroP SATG.Data.sum4_reorder_kjr SATG.Data.sum_char_conj_mul SATG.Data.x SATG.UnitDisc SATG.Weight	248	19	0	0	0
+SATG.Data.D_one	SATG.L1Energy	SATG.Data SATG.Data.D SATG.Data.intervalResidue SATG.Data.intervalResidue_isUnit SATG.UnitDisc SATG.Weight	48	10	0	0	0
+SATG.Data.bilinear_zero	SATG.L1Energy	SATG.Data SATG.Data.A0 SATG.Data.D SATG.Data.D_one SATG.Data.bilinear SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.neZeroP SATG.UnitDisc SATG.Weight	72	15	0	0	0
+SATG.Data.bilinear_eq_pair_sum	SATG.L1Energy	SATG.Data SATG.Data.bilinear SATG.Data.coe_intervalUnit SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.intervalUnit SATG.UnitDisc SATG.Weight	57	14	0	0	0
+SATG.Data.D_mul_eq_pair_sum	SATG.L1Energy	SATG.Data SATG.Data.D SATG.Data.coe_intervalUnit SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.intervalUnit SATG.UnitDisc SATG.Weight	101	12	0	0	0
+SATG.Data.physical_parseval	SATG.L1Energy	SATG.Data SATG.Data.D SATG.Data.D_mul_eq_pair_sum SATG.Data.N SATG.Data.N_ne_zero SATG.Data.additive_parseval_complex SATG.Data.bilinear SATG.Data.bilinear_eq_pair_sum SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalUnit SATG.Data.multiplicative_parseval_complex SATG.Data.neZeroP SATG.UnitDisc SATG.Weight	155	26	0	0	0
+SATG.Data.character_pair_energy_split	SATG.L1Energy	SATG.Data SATG.Data.A0 SATG.Data.D SATG.Data.L_real_ne_zero SATG.Data.P SATG.Data.x SATG.Weight SATG.characterDecidableEq	171	12	0	0	0
+SATG.Data.sum_ite_zero_eq_sub	SATG.L1Energy		147	0	0	0	0
+SATG.Data.N_real_add_one	SATG.L1Energy	SATG.Data SATG.Data.N	98	2	0	0	0
+SATG.Data.second_dual	SATG.L1Energy	SATG.Data SATG.Data.A0 SATG.Data.D SATG.Data.N SATG.Data.N_real_add_one SATG.Data.N_real_ne_zero SATG.Data.P SATG.Data.bilinear SATG.Data.bilinear_zero SATG.Data.character_pair_energy_split SATG.Data.energyFull SATG.Data.factPrime SATG.Data.neZeroP SATG.Data.physical_parseval SATG.Data.sum_ite_zero_eq_sub SATG.Weight	201	39	0	0	0
+SATG.Data.gaussNormalised_one	SATG.L1Energy	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.gaussNormalised SATG.Data.neZeroP SATG.Data.sum_expP_units	151	7	0	0	0
+SATG.Data.completed_dual_unit	SATG.L1Energy	SATG.Data SATG.Data.A0 SATG.Data.D SATG.Data.N SATG.Data.bilinear SATG.Data.completed_dual_all SATG.Data.dualB SATG.Data.factPrime SATG.Data.gaussNormalised SATG.Data.gaussNormalised_one SATG.Data.x SATG.Weight SATG.characterDecidableEq	190	27	0	0	0
+SATG.Data.completed_dual_interval	SATG.L1Energy	SATG.Data SATG.Data.A0 SATG.Data.N SATG.Data.bilinear SATG.Data.completed_dual_unit SATG.Data.dualB SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.intervalResidue_isUnit SATG.Weight	43	28	0	0	0
+SATG.Data.dual_norm_sq_interval	SATG.L1Energy	SATG.Data SATG.Data.A0 SATG.Data.N SATG.Data.bilinear SATG.Data.completed_dual_interval SATG.Data.dualB SATG.Data.factPrime SATG.Data.intervalResidue SATG.Weight	191	29	0	0	0
+SATG.Data.dual_energy_sum	SATG.L1Energy	SATG.Data SATG.Data.A0 SATG.Data.N SATG.Data.bilinear SATG.Data.dualB SATG.Data.dual_norm_sq_interval SATG.Data.energyAt SATG.Data.factPrime SATG.Data.intervalResidue SATG.Weight	118	31	0	0	0
+SATG.Data.withH	SATG.L1Energy	SATG.Data SATG.Data.factPrime	30	2	0	0	0
+SATG.Data.withH_N	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.factPrime SATG.Data.withH	10	4	0	0	0
+SATG.Data.withH_energyAt	SATG.L1Energy	SATG.Data SATG.Data.bilinear SATG.Data.energyAt SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.withH SATG.Weight	31	11	0	0	0
+SATG.Data.withH_energyFull	SATG.L1Energy	SATG.Data SATG.Data.energyFull SATG.Data.factPrime SATG.Data.withH SATG.Weight	11	11	0	0	0
+SATG.Data.withH_centredDefect	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.bilinear SATG.Data.centredDefect SATG.Data.energyFull SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.withH SATG.Weight	41	14	0	0	0
+SATG.Data.energyFull_eq_sum_units	SATG.L1Energy	SATG.Data SATG.Data.bilinear SATG.Data.energyFull SATG.Data.factPrime SATG.Data.neZeroP SATG.Weight	77	10	0	0	0
+SATG.Data.P_nonneg	SATG.L1Energy	SATG.Data SATG.Data.P SATG.Data.x SATG.Weight SATG.characterDecidableEq	80	10	0	0	0
+SATG.Data.bilinear_unit_eq_zero_of_energyFull_eq_zero	SATG.L1Energy	SATG.Data SATG.Data.bilinear SATG.Data.energyFull SATG.Data.energyFull_eq_sum_units SATG.Data.factPrime SATG.Data.neZeroP SATG.Weight	85	11	0	0	0
+SATG.Data.A0_eq_zero_of_energyFull_eq_zero	SATG.L1Energy	SATG.Data SATG.Data.A0 SATG.Data.N SATG.Data.N_pos SATG.Data.N_real_ne_zero SATG.Data.P SATG.Data.P_nonneg SATG.Data.energyFull SATG.Data.second_dual SATG.Weight	248	41	0	0	0
+SATG.Data.sum_energyAt_units	SATG.L1Energy	SATG.Data SATG.Data.bilinear SATG.Data.coe_intervalUnit SATG.Data.energyAt SATG.Data.energyFull SATG.Data.energyFull_eq_sum_units SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.intervalUnit SATG.Data.neZeroP SATG.Data.withH SATG.Weight	79	18	0	0	0
+SATG.Data.centredDefect_mean_zero	SATG.L1Energy	SATG.Data SATG.Data.L_real_ne_zero SATG.Data.N SATG.Data.bilinear SATG.Data.card_units SATG.Data.centredDefect SATG.Data.energyAt SATG.Data.energyFull SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.neZeroP SATG.Data.sum_energyAt_units SATG.Data.withH SATG.Weight	238	24	0	0	0
+SATG.Data.Q0_sq	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.Q0	105	3	0	0	0
+SATG.Data.trilinear_eq_sum_bilinear_second	SATG.L1Energy	SATG.Data SATG.Data.bilinear SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.trilinearSum SATG.UnitDisc SATG.Weight	73	10	0	0	0
+SATG.Data.trilinear_eq_sum_bilinear_third	SATG.L1Energy	SATG.Data SATG.Data.bilinear SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.trilinearSum SATG.UnitDisc SATG.Weight	75	10	0	0	0
+SATG.Data.pair_cauchy_first	SATG.L1Energy	SATG.Data SATG.Data.L_real_ne_zero SATG.Data.N SATG.Data.N_real_ne_zero SATG.Data.Q0 SATG.Data.Q0_sq SATG.Data.bilinear SATG.Data.energyAt SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.norm_sum_weight_bilinear_sq_le SATG.Data.trilinearSum SATG.Data.trilinear_eq_sum_bilinear_first SATG.UnitDisc SATG.Weight	155	20	0	0	0
+SATG.Data.pair_cauchy_second	SATG.L1Energy	SATG.Data SATG.Data.L_real_ne_zero SATG.Data.N SATG.Data.N_real_ne_zero SATG.Data.Q0 SATG.Data.Q0_sq SATG.Data.bilinear SATG.Data.energyAt SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.norm_sum_weight_bilinear_sq_le SATG.Data.trilinearSum SATG.Data.trilinear_eq_sum_bilinear_second SATG.UnitDisc SATG.Weight	155	20	0	0	0
+SATG.Data.pair_cauchy_third	SATG.L1Energy	SATG.Data SATG.Data.L_real_ne_zero SATG.Data.N SATG.Data.N_real_ne_zero SATG.Data.Q0 SATG.Data.Q0_sq SATG.Data.bilinear SATG.Data.energyAt SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.norm_sum_weight_bilinear_sq_le SATG.Data.trilinearSum SATG.Data.trilinear_eq_sum_bilinear_third SATG.UnitDisc SATG.Weight	155	20	0	0	0
+SATG.Data.one_le_pair_energy_first_of_Q0_sq_le	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.Q0 SATG.Data.Q0_pos SATG.Data.energyAt SATG.Data.pair_cauchy_first SATG.Data.trilinearSum SATG.Weight	64	23	0	0	0
+SATG.Data.one_le_pair_energy_second_of_Q0_sq_le	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.Q0 SATG.Data.Q0_pos SATG.Data.energyAt SATG.Data.pair_cauchy_second SATG.Data.trilinearSum SATG.Weight	64	23	0	0	0
+SATG.Data.one_le_pair_energy_third_of_Q0_sq_le	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.Q0 SATG.Data.Q0_pos SATG.Data.energyAt SATG.Data.pair_cauchy_third SATG.Data.trilinearSum SATG.Weight	64	23	0	0	0
+SATG.Data.uncentred_obstruction_of_attained	SATG.L1Energy	SATG.Data SATG.Data.Character.Q_lower_bound SATG.Data.N SATG.Data.Q SATG.Data.Q0 SATG.Data.Q0_pos SATG.Data.energyAt SATG.Data.one_le_pair_energy_first_of_Q0_sq_le SATG.Data.one_le_pair_energy_second_of_Q0_sq_le SATG.Data.one_le_pair_energy_third_of_Q0_sq_le SATG.Data.trilinearSum SATG.Weight	43	68	0	0	0
+SATG.Data.centredDefect_eq_zero_of_energyFull_eq_zero	SATG.L1Energy	SATG.Data SATG.Data.N SATG.Data.bilinear SATG.Data.bilinear_unit_eq_zero_of_energyFull_eq_zero SATG.Data.centredDefect SATG.Data.coe_intervalUnit SATG.Data.energyAt SATG.Data.energyFull SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.intervalUnit SATG.Weight	170	20	0	0	0
+SATG.Data.offDiagonal_eq_centred	SATG.L1Energy	SATG.Data SATG.Data.A0 SATG.Data.L_real_ne_zero SATG.Data.N SATG.Data.N_real_ne_zero SATG.Data.P SATG.Data.bilinear SATG.Data.centredDefect SATG.Data.dualB SATG.Data.dual_energy_sum SATG.Data.energyAt SATG.Data.energyFull SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.offDiagonal SATG.Data.p_real_ne_zero SATG.Data.second_dual SATG.Weight	244	55	0	0	0
+SATG.Data.scaleWeight	SATG.L1Energy	SATG.Data.weight_norm_le_one SATG.UnitDisc SATG.Weight	62	3	0	0	0
+SATG.Data.scaleWeight_apply	SATG.L1Energy	SATG.Data.scaleWeight SATG.UnitDisc SATG.Weight	21	4	0	0	0
+SATG.Data.trilinearSum_scaleWeight	SATG.L1Energy	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.scaleWeight SATG.Data.trilinearSum SATG.UnitDisc SATG.Weight	92	11	0	0	0
+SATG.Data.norm_trilinearSum_scaleWeight	SATG.L1Energy	SATG.Data SATG.Data.scaleWeight SATG.Data.trilinearSum SATG.Data.trilinearSum_scaleWeight SATG.Weight	44	12	0	0	0
+SATG.Data.phaseDistance_scaleWeight_ge	SATG.L1Energy	SATG.Data SATG.Data.L_real_ne_zero SATG.Data.coe_intervalUnit SATG.Data.intervalResidue SATG.Data.intervalUnit SATG.Data.neZeroP SATG.Data.phaseDistance SATG.Data.scaleWeight SATG.Data.scaleWeight_apply SATG.Data.weight_norm_le_one SATG.UnitDisc SATG.Weight	270	17	0	0	0
+SATG.Data.phaseMin_scaleWeight_ge	SATG.L1Energy	SATG.Data SATG.Data.phaseDistance SATG.Data.phaseDistance_scaleWeight_ge SATG.Data.phaseMin SATG.Data.scaleWeight SATG.Weight	45	19	0	0	0
+SATG.Data.defect_scaleWeight_ge	SATG.L1Energy	SATG.Data SATG.Data.defect SATG.Data.nonprincipal_nonempty SATG.Data.phaseMin SATG.Data.phaseMin_scaleWeight_ge SATG.Data.scaleWeight SATG.Weight	54	25	0	0	0
+SATG.Data.scaled_maximiser_example	SATG.L1Energy	SATG.Data SATG.Data.Character.Q_lower_bound SATG.Data.Q SATG.Data.Q0 SATG.Data.Q0_pos SATG.Data.Q_attained SATG.Data.defect SATG.Data.defect_scaleWeight_ge SATG.Data.norm_trilinearSum_scaleWeight SATG.Data.scaleWeight SATG.Data.trilinearSum SATG.Weight	114	73	0	0	0
+SATG.Data.scaled_maximiser_log_example	SATG.L1Energy	SATG.Data SATG.Data.Q SATG.Data.defect SATG.Data.scaled_maximiser_example SATG.Data.trilinearSum SATG.Weight	223	74	0	0	0
+SATG.Data.tendsto_log_scaled_ratio	SATG.L1Energy		98	0	0	0	0
+SATG.Data.tendsto_log_scaled_ratio_along	SATG.L1Energy	SATG.Data SATG.Data.tendsto_log_scaled_ratio	40	2	0	0	0
+SATG.Data.eventually_power_lt_inv_log_sq	SATG.L1Energy		277	0	0	0	0
+SATG.Data.no_uniform_power_rate_for_scaled_maximisers	SATG.L1Energy	SATG.Data SATG.Data.Q SATG.Data.defect SATG.Data.eventually_power_lt_inv_log_sq SATG.Data.scaled_maximiser_log_example SATG.Data.trilinearSum SATG.Weight	79	76	0	0	0
+SATG.Data.no_fixed_power_rate_for_scaled_maximisers	SATG.L1Energy	SATG.Data SATG.Data.Q SATG.Data.defect SATG.Data.no_uniform_power_rate_for_scaled_maximisers SATG.Data.trilinearSum SATG.Weight	66	77	0	0	0
+SATG.Data.offDiagonal_eq_zero_of_energyFull_eq_zero	SATG.L1Energy	SATG.Data SATG.Data.A0 SATG.Data.A0_eq_zero_of_energyFull_eq_zero SATG.Data.N SATG.Data.bilinear SATG.Data.centredDefect SATG.Data.centredDefect_eq_zero_of_energyFull_eq_zero SATG.Data.energyFull SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.offDiagonal SATG.Data.offDiagonal_eq_centred SATG.Weight	109	61	0	0	0
+SATG.Finset.sum_union_le_of_nonneg	SATG.L2CGL		161	0	0	0	0
+SATG.Finset.sum_biUnion_le_of_nonneg	SATG.L2CGL	SATG.Finset.sum_union_le_of_nonneg	44	1	0	0	0
+SATG.sum_sq_three_half_le	SATG.L2CGL		92	0	0	0	0
+SATG.sum_f_gh_le	SATG.L2CGL		139	0	0	0	0
+SATG.sum_three_mul_le	SATG.L2CGL	SATG.sum_f_gh_le SATG.sum_sq_three_half_le	136	2	0	0	0
+SATG.cglPolynomial	SATG.L2CGL		35	0	0	0	0
+SATG.CGLAllCasesStatement	SATG.L2CGL	SATG.cglPolynomial	69	1	1	0	0
+SATG.Data.A	SATG.L2CGL	SATG.Data	29	1	0	0	0
+SATG.Data.FrozenRange	SATG.L2CGL	SATG.Data	22	1	0	0	0
+SATG.Data.largeValueSet	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Weight SATG.characterDecidableEq	34	8	0	0	0
+SATG.Data.UniformLargeValuesStatement	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.FrozenRange SATG.Data.largeValueSet SATG.Weight	47	11	0	0	0
+SATG.Data.extendWeight	SATG.L2CGL	SATG.Data SATG.UnitDisc SATG.Weight	99	3	0	0	0
+SATG.Data.extendWeight_norm_le_one	SATG.L2CGL	SATG.Data SATG.Data.extendWeight SATG.UnitDisc SATG.Weight	134	4	0	0	0
+SATG.Data.extendWeight_intervalIndex	SATG.L2CGL	SATG.Data SATG.Data.extendWeight SATG.Data.intervalIndex SATG.UnitDisc SATG.Weight SATG.intervalIndex_bounds	113	6	0	0	0
+SATG.Data.cglPolynomial_zero_extendWeight	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Data.extendWeight SATG.Data.factPrime SATG.Data.intervalIndex SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight SATG.cglPolynomial SATG.intervalIndex_bounds	170	10	0	0	0
+SATG.Data.truncatedSet	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Weight SATG.characterDecidableEq	34	8	0	0	0
+SATG.Data.lowSet	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Weight SATG.characterDecidableEq	34	8	0	0	0
+SATG.Data.dyadicBand	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Weight SATG.characterDecidableEq	56	8	0	0	0
+SATG.Data.dyadicLevels	SATG.L2CGL		16	0	0	0	0
+SATG.Data.UniformTruncatedThirdMomentStatement	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.FrozenRange SATG.Data.truncatedSet SATG.Weight	46	11	0	0	0
+SATG.Data.truncated_subset_low_union_bands	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Data.dyadicBand SATG.Data.dyadicLevels SATG.Data.lowSet SATG.Data.truncatedSet SATG.Weight SATG.characterDecidableEq	296	12	0	0	0
+SATG.Data.truncated_sum_cube_le_decomposition	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Data.dyadicBand SATG.Data.dyadicLevels SATG.Data.lowSet SATG.Data.truncatedSet SATG.Data.truncated_subset_low_union_bands SATG.Finset.sum_biUnion_le_of_nonneg SATG.Finset.sum_union_le_of_nonneg SATG.Weight SATG.characterDecidableEq	74	15	0	0	0
+SATG.Data.isPrimitive_of_prime_ne_one	SATG.L2CGL		37	0	0	0	0
+SATG.Data.cgl_length_condition	SATG.L2CGL	SATG.Data SATG.Data.FrozenRange	93	2	0	0	0
+SATG.Data.cgl_loss_le	SATG.L2CGL	SATG.Data SATG.Data.FrozenRange	132	2	0	0	0
+SATG.Data.uniformLargeValues_of_cgl	SATG.L2CGL	SATG.CGLAllCasesStatement SATG.Data SATG.Data.A SATG.Data.D SATG.Data.FrozenRange SATG.Data.UniformLargeValuesStatement SATG.Data.cglPolynomial_zero_extendWeight SATG.Data.cgl_length_condition SATG.Data.cgl_loss_le SATG.Data.extendWeight SATG.Data.extendWeight_norm_le_one SATG.Data.isPrimitive_of_prime_ne_one SATG.Data.largeValueSet SATG.Data.neZeroP SATG.Weight SATG.cglPolynomial SATG.characterDecidableEq	229	22	1	0	0
+SATG.Data.V0	SATG.L2CGL	SATG.Data SATG.Data.A	12	2	0	0	0
+SATG.Data.A_pos	SATG.L2CGL	SATG.Data SATG.Data.A	75	2	0	0	0
+SATG.Data.V0_pos	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.A_pos SATG.Data.V0	64	4	0	0	0
+SATG.Data.one_le_V0	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.V0	232	3	0	0	0
+SATG.Data.dyadicLevels_le_clog	SATG.L2CGL	SATG.Data SATG.Data.V0 SATG.Data.dyadicLevels SATG.Data.one_le_V0	157	5	0	0	0
+SATG.Data.V0_mul_pL	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.A_pos SATG.Data.V0	138	4	0	0	0
+SATG.Data.A_div_V0	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.A_pos SATG.Data.V0 SATG.Data.V0_mul_pL SATG.Data.V0_pos	130	6	0	0	0
+SATG.Data.N_real_le_p	SATG.L2CGL	SATG.Data SATG.Data.N	34	2	0	0	0
+SATG.Data.nonprincipal_sum_le	SATG.L2CGL	SATG.Data SATG.characterDecidableEq	59	2	0	0	0
+SATG.Data.nonprincipal_parseval_le	SATG.L2CGL	SATG.Data SATG.Data.Character.parseval_le SATG.Data.D SATG.Data.N SATG.Data.nonprincipal_sum_le SATG.Weight SATG.characterDecidableEq	69	23	0	0	0
+SATG.Data.lowSet_sum_cube_le	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.N SATG.Data.N_real_le_p SATG.Data.V0 SATG.Data.V0_mul_pL SATG.Data.V0_pos SATG.Data.lowSet SATG.Data.nonprincipal_parseval_le SATG.Weight SATG.characterDecidableEq	219	31	0	0	0
+SATG.Data.cube_mul_rpow_neg_two	SATG.L2CGL		72	0	0	0	0
+SATG.Data.cube_mul_rpow_neg_four	SATG.L2CGL		75	0	0	0	0
+SATG.Data.dyadicBand_sum_cube_le	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.A_pos SATG.Data.D SATG.Data.cube_mul_rpow_neg_four SATG.Data.cube_mul_rpow_neg_two SATG.Data.dyadicBand SATG.Data.largeValueSet SATG.Weight SATG.characterDecidableEq	328	14	0	0	0
+SATG.Data.truncated_third_moment_fixed	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.A_div_V0 SATG.Data.D SATG.Data.V0 SATG.Data.V0_pos SATG.Data.dyadicBand SATG.Data.dyadicBand_sum_cube_le SATG.Data.dyadicLevels SATG.Data.largeValueSet SATG.Data.lowSet SATG.Data.lowSet_sum_cube_le SATG.Data.truncatedSet SATG.Data.truncated_sum_cube_le_decomposition SATG.Weight	177	44	0	0	0
+SATG.Data.clog_two_add_one_le_rpow	SATG.L2CGL		275	0	0	0	0
+SATG.Data.uniformTruncatedThirdMoment_of_largeValues	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.FrozenRange SATG.Data.UniformLargeValuesStatement SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.V0 SATG.Data.clog_two_add_one_le_rpow SATG.Data.dyadicLevels SATG.Data.dyadicLevels_le_clog SATG.Data.largeValueSet SATG.Data.truncatedSet SATG.Data.truncated_third_moment_fixed SATG.Weight	255	51	0	0	0
+SATG.Data.uniformTruncatedThirdMoment_of_cgl	SATG.L2CGL	SATG.CGLAllCasesStatement SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.uniformLargeValues_of_cgl SATG.Data.uniformTruncatedThirdMoment_of_largeValues	0	61	1	0	0
+SATG.Data.character_sum_split	SATG.L2CGL	SATG.Data SATG.characterDecidableEq	70	2	0	0	0
+SATG.Data.truncatedSet_eq_univ_at_L	SATG.L2CGL	SATG.Data SATG.Data.Character.D_norm_le SATG.Data.D SATG.Data.truncatedSet SATG.Weight SATG.characterDecidableEq	45	17	0	0	0
+SATG.Data.cubeRoot_three_mul	SATG.L2CGL		88	0	0	0	0
+SATG.Data.nonprincipal_character_term_norm_le	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.Character.norm_charCoefficient_of_ne_one SATG.Data.D SATG.Data.N SATG.Data.charCoefficient SATG.Data.cubeRoot_three_mul SATG.Weight SATG.characterDecidableEq SATG.sum_three_mul_le	196	22	0	0	0
+SATG.Data.principal_character_term_norm_le	SATG.L2CGL	SATG.Data SATG.Data.Character.D_norm_le SATG.Data.Character.N_pos SATG.Data.Character.charCoefficient_principal SATG.Data.D SATG.Data.N SATG.Data.charCoefficient SATG.Weight	190	24	0	0	0
+SATG.Data.trilinear_norm_le_of_thirdMoment	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.Character.trilinear_character_expansion SATG.Data.D SATG.Data.FrozenRange SATG.Data.N SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.charCoefficient SATG.Data.character_sum_split SATG.Data.nonprincipal_character_term_norm_le SATG.Data.principal_character_term_norm_le SATG.Data.trilinearSum SATG.Data.truncatedSet SATG.Data.truncatedSet_eq_univ_at_L SATG.Weight SATG.characterDecidableEq	107	58	0	0	0
+SATG.Data.E	SATG.L2CGL	SATG.Data SATG.Data.A	19	2	0	0	0
+SATG.Data.errorTerms	SATG.L2CGL	SATG.Data	21	1	0	0	0
+SATG.Data.A_mul_pL_eq	SATG.L2CGL	SATG.Data SATG.Data.A	140	2	0	0	0
+SATG.Data.error_first_term	SATG.L2CGL	SATG.Data	164	1	0	0	0
+SATG.Data.error_second_term	SATG.L2CGL	SATG.Data	147	1	0	0	0
+SATG.Data.error_third_term	SATG.L2CGL	SATG.Data	150	1	0	0	0
+SATG.Data.E_le_errorTerms	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.A_mul_pL_eq SATG.Data.E SATG.Data.errorTerms SATG.Data.error_first_term SATG.Data.error_second_term SATG.Data.error_third_term	129	8	0	0	0
+SATG.Data.generalTerms	SATG.L2CGL	SATG.Data	27	1	0	0	0
+SATG.Data.p_le_two_N	SATG.L2CGL	SATG.Data SATG.Data.N	114	2	0	0	0
+SATG.Data.sqrt_p_le_two_N	SATG.L2CGL	SATG.Data SATG.Data.N SATG.Data.p_le_two_N	211	3	0	0	0
+SATG.Data.inv_N_le_two_inv_sqrt_p	SATG.L2CGL	SATG.Data SATG.Data.Character.N_pos SATG.Data.N SATG.Data.sqrt_p_le_two_N	87	5	0	0	0
+SATG.Data.sqrt_p_div_N_le_two_div_sqrt_p	SATG.L2CGL	SATG.Data SATG.Data.Character.N_pos SATG.Data.N SATG.Data.p_le_two_N	78	4	0	0	0
+SATG.Data.L15_mul_L15	SATG.L2CGL	SATG.Data	94	1	0	0	0
+SATG.Data.L3_div_L15	SATG.L2CGL	SATG.Data SATG.Data.L15_mul_L15	67	2	0	0	0
+SATG.Data.L15_mul_E	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.E SATG.Data.L15_mul_L15	199	4	0	0	0
+SATG.Data.scaled_error_first	SATG.L2CGL	SATG.Data	148	1	0	0	0
+SATG.Data.scaled_error_second	SATG.L2CGL	SATG.Data	157	1	0	0	0
+SATG.Data.scaled_error_third	SATG.L2CGL	SATG.Data	148	1	0	0	0
+SATG.Data.scaled_one_add_errorTerms	SATG.L2CGL	SATG.Data SATG.Data.errorTerms SATG.Data.generalTerms SATG.Data.scaled_error_first SATG.Data.scaled_error_second SATG.Data.scaled_error_third	103	6	0	0	0
+SATG.Data.UniformGeneralUpperBoundStatement	SATG.L2CGL	SATG.Data SATG.Data.FrozenRange SATG.Data.M SATG.Data.generalTerms	19	14	0	0	0
+SATG.Data.normalized_trilinear_le_of_thirdMoment	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.E SATG.Data.E_le_errorTerms SATG.Data.FrozenRange SATG.Data.L15_mul_E SATG.Data.L3_div_L15 SATG.Data.N SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.errorTerms SATG.Data.generalTerms SATG.Data.inv_N_le_two_inv_sqrt_p SATG.Data.scaled_one_add_errorTerms SATG.Data.sqrt_p_div_N_le_two_div_sqrt_p SATG.Data.trilinearSum SATG.Data.trilinear_norm_le_of_thirdMoment SATG.Weight	291	78	0	0	0
+SATG.Data.generalUpperBound_of_thirdMoment	SATG.L2CGL	SATG.Data SATG.Data.FrozenRange SATG.Data.M SATG.Data.Q SATG.Data.Q_attained SATG.Data.UniformGeneralUpperBoundStatement SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.generalTerms SATG.Data.normalized_trilinear_le_of_thirdMoment SATG.Data.trilinearSum SATG.Weight	43	89	0	0	0
+SATG.Data.generalUpperBound_of_cgl	SATG.L2CGL	SATG.CGLAllCasesStatement SATG.Data.UniformGeneralUpperBoundStatement SATG.Data.generalUpperBound_of_thirdMoment SATG.Data.uniformTruncatedThirdMoment_of_cgl	0	130	1	0	0
+SATG.Data.eta	SATG.L2CGL		18	0	0	0	0
+SATG.Data.smallSet	SATG.L2CGL	SATG.Data SATG.Data.eta SATG.Data.x SATG.Weight SATG.characterDecidableEq	41	10	0	0	0
+SATG.Data.smallUnion	SATG.L2CGL	SATG.Data SATG.Data.smallSet SATG.Weight SATG.characterDecidableEq	19	11	0	0	0
+SATG.Data.simultaneousLargeSet	SATG.L2CGL	SATG.Data SATG.Data.eta SATG.Data.x SATG.Weight SATG.characterDecidableEq	43	10	0	0	0
+SATG.Data.mem_simultaneousLargeSet_iff	SATG.L2CGL	SATG.Data SATG.Data.eta SATG.Data.simultaneousLargeSet SATG.Data.smallSet SATG.Data.x SATG.Weight SATG.characterDecidableEq	79	12	0	0	0
+SATG.Data.simultaneousLargeSet_eq_compl	SATG.L2CGL	SATG.Data SATG.Data.eta SATG.Data.simultaneousLargeSet SATG.Data.smallSet SATG.Data.smallUnion SATG.Data.x SATG.Weight SATG.characterDecidableEq	93	13	0	0	0
+SATG.Data.D_eq_x_mul_L	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Data.x SATG.Weight	105	8	0	0	0
+SATG.Data.norm_D_eq_L_norm_x	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Data.D_eq_x_mul_L SATG.Data.x SATG.Weight	63	9	0	0	0
+SATG.Data.L_mul_neg_eta	SATG.L2CGL	SATG.Data SATG.Data.eta	68	2	0	0	0
+SATG.Data.smallSet_subset_truncated	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Data.L_mul_neg_eta SATG.Data.eta SATG.Data.norm_D_eq_L_norm_x SATG.Data.smallSet SATG.Data.truncatedSet SATG.Data.x SATG.Weight SATG.characterDecidableEq	74	15	0	0	0
+SATG.Data.one_le_cutoff	SATG.L2CGL	SATG.Data SATG.Data.eta	81	2	0	0	0
+SATG.Data.cutoff_le_L	SATG.L2CGL	SATG.Data SATG.Data.eta	84	2	0	0	0
+SATG.Data.smallSet_thirdMoment_fixed	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.E SATG.Data.cutoff_le_L SATG.Data.eta SATG.Data.norm_D_eq_L_norm_x SATG.Data.one_le_cutoff SATG.Data.smallSet SATG.Data.smallSet_subset_truncated SATG.Data.truncatedSet SATG.Data.x SATG.Weight	268	20	0	0	0
+SATG.Data.full_thirdMoment_fixed	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.E SATG.Data.norm_D_eq_L_norm_x SATG.Data.truncatedSet SATG.Data.truncatedSet_eq_univ_at_L SATG.Data.x SATG.Weight SATG.characterDecidableEq	260	23	0	0	0
+SATG.Data.simultaneousLargeSet_subset_largeValueSet	SATG.L2CGL	SATG.Data SATG.Data.D SATG.Data.L_mul_neg_eta SATG.Data.eta SATG.Data.largeValueSet SATG.Data.norm_D_eq_L_norm_x SATG.Data.simultaneousLargeSet SATG.Data.x SATG.Weight SATG.characterDecidableEq	83	15	0	0	0
+SATG.Data.largeValueBracket_cutoff	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.eta	190	3	0	0	0
+SATG.Data.simultaneousLargeSet_card_fixed	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.eta SATG.Data.largeValueBracket_cutoff SATG.Data.largeValueSet SATG.Data.simultaneousLargeSet SATG.Data.simultaneousLargeSet_subset_largeValueSet SATG.Weight	87	18	0	0	0
+SATG.Data.product_sum_smallUnion_add_largeSet	SATG.L2CGL	SATG.Data SATG.Data.simultaneousLargeSet SATG.Data.simultaneousLargeSet_eq_compl SATG.Data.smallUnion SATG.Data.x SATG.Weight SATG.characterDecidableEq	48	14	0	0	0
+SATG.Data.sum_small_first_three_mul_le	SATG.L2CGL	SATG.sum_three_mul_le	97	3	0	0	0
+SATG.Data.smallUnion_product_le	SATG.L2CGL	SATG.Data SATG.Data.smallSet SATG.Data.smallUnion SATG.Data.sum_small_first_three_mul_le SATG.Data.x SATG.Finset.sum_union_le_of_nonneg SATG.Weight SATG.characterDecidableEq	122	17	0	0	0
+SATG.Data.UniformSmallThirdMomentStatement	SATG.L2CGL	SATG.Data SATG.Data.E SATG.Data.FrozenRange SATG.Data.eta SATG.Data.smallSet SATG.Data.x SATG.Weight	46	14	0	0	0
+SATG.Data.UniformFullThirdMomentStatement	SATG.L2CGL	SATG.Data SATG.Data.E SATG.Data.FrozenRange SATG.Data.x SATG.Weight SATG.characterDecidableEq	55	12	0	0	0
+SATG.Data.uniformSmallThirdMoment_of_thirdMoment	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.E SATG.Data.FrozenRange SATG.Data.UniformSmallThirdMomentStatement SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.eta SATG.Data.smallSet SATG.Data.smallSet_thirdMoment_fixed SATG.Data.truncatedSet SATG.Data.x SATG.Weight	52	24	0	0	0
+SATG.Data.uniformFullThirdMoment_of_thirdMoment	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.E SATG.Data.FrozenRange SATG.Data.UniformFullThirdMomentStatement SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.full_thirdMoment_fixed SATG.Data.truncatedSet SATG.Data.x SATG.Weight SATG.characterDecidableEq	60	27	0	0	0
+SATG.Data.rpow_div_le_rpow_of_le	SATG.L2CGL		54	0	0	0	0
+SATG.Data.SubcriticalRange	SATG.L2CGL	SATG.Data	25	1	0	0	0
+SATG.Data.error_first_le_slack	SATG.L2CGL	SATG.Data SATG.Data.SubcriticalRange SATG.Data.rpow_div_le_rpow_of_le	171	3	0	0	0
+SATG.Data.error_second_le_slack	SATG.L2CGL	SATG.Data SATG.Data.SubcriticalRange SATG.Data.rpow_div_le_rpow_of_le	169	3	0	0	0
+SATG.Data.error_third_le_slack	SATG.L2CGL	SATG.Data SATG.Data.SubcriticalRange SATG.Data.rpow_div_le_rpow_of_le	168	3	0	0	0
+SATG.Data.errorTerms_le_slack	SATG.L2CGL	SATG.Data SATG.Data.SubcriticalRange SATG.Data.errorTerms SATG.Data.error_first_le_slack SATG.Data.error_second_le_slack SATG.Data.error_third_le_slack	41	7	0	0	0
+SATG.Data.E_le_slack	SATG.L2CGL	SATG.Data SATG.Data.E SATG.Data.E_le_errorTerms SATG.Data.SubcriticalRange SATG.Data.errorTerms SATG.Data.errorTerms_le_slack	35	15	0	0	0
+SATG.Data.A_div_L4_eq	SATG.L2CGL	SATG.Data SATG.Data.A	198	2	0	0	0
+SATG.Data.A_div_L4_le_three	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.A_div_L4_eq SATG.Data.SubcriticalRange SATG.Data.rpow_div_le_rpow_of_le	246	5	0	0	0
+SATG.Data.simultaneousLargeSet_card_subcritical	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.A_div_L4_le_three SATG.Data.SubcriticalRange SATG.Data.eta SATG.Data.largeValueSet SATG.Data.simultaneousLargeSet SATG.Data.simultaneousLargeSet_card_fixed SATG.Weight	267	23	0	0	0
+SATG.Data.nonprincipal_character_term_norm_x_eq	SATG.L2CGL	SATG.Data SATG.Data.Character.norm_charCoefficient_of_ne_one SATG.Data.D SATG.Data.N SATG.Data.charCoefficient SATG.Data.norm_D_eq_L_norm_x SATG.Data.x SATG.Weight SATG.characterDecidableEq	138	20	0	0	0
+SATG.Data.normalized_upper_algebra	SATG.L2CGL	SATG.Data SATG.Data.Character.N_pos SATG.Data.N SATG.Data.Q0	185	4	0	0	0
+SATG.Data.trilinear_norm_div_Q0_le_smallUnion_add_largeSet	SATG.L2CGL	SATG.Data SATG.Data.Character.trilinear_character_expansion SATG.Data.D SATG.Data.N SATG.Data.Q0 SATG.Data.Q0_pos SATG.Data.charCoefficient SATG.Data.character_sum_split SATG.Data.nonprincipal_character_term_norm_x_eq SATG.Data.normalized_upper_algebra SATG.Data.principal_character_term_norm_le SATG.Data.product_sum_smallUnion_add_largeSet SATG.Data.simultaneousLargeSet SATG.Data.smallUnion SATG.Data.trilinearSum SATG.Data.x SATG.Weight SATG.characterDecidableEq	104	61	0	0	0
+SATG.Data.CriticalRange	SATG.L2CGL	SATG.Data	26	1	0	0	0
+SATG.Data.Q0_div_L15	SATG.L2CGL	SATG.Data SATG.Data.Character.N_pos SATG.Data.L15_mul_L15 SATG.Data.N SATG.Data.Q0	132	5	0	0	0
+SATG.Data.critical_lower_bound	SATG.L2CGL	SATG.Data SATG.Data.Character.N_pos SATG.Data.Character.Q_lower_bound SATG.Data.CriticalRange SATG.Data.M SATG.Data.N SATG.Data.N_real_le_p SATG.Data.Q SATG.Data.Q0 SATG.Data.Q0_div_L15	181	55	0	0	0
+SATG.Data.critical_p_rpow_le	SATG.L2CGL	SATG.Data	124	1	0	0	0
+SATG.Data.critical_first_term_le	SATG.L2CGL	SATG.Data SATG.Data.CriticalRange	179	2	0	0	0
+SATG.Data.critical_second_term_le	SATG.L2CGL	SATG.Data SATG.Data.CriticalRange SATG.Data.critical_p_rpow_le	146	3	0	0	0
+SATG.Data.critical_fourth_term_le	SATG.L2CGL	SATG.Data SATG.Data.CriticalRange SATG.Data.critical_p_rpow_le	146	3	0	0	0
+SATG.Data.generalTerms_le_critical	SATG.L2CGL	SATG.Data SATG.Data.CriticalRange SATG.Data.critical_first_term_le SATG.Data.critical_fourth_term_le SATG.Data.critical_p_rpow_le SATG.Data.critical_second_term_le SATG.Data.generalTerms	221	7	0	0	0
+SATG.Data.CriticalUpperBoundStatement	SATG.L2CGL	SATG.Data SATG.Data.CriticalRange SATG.Data.FrozenRange SATG.Data.M	32	14	0	0	0
+SATG.Data.criticalUpperBound_of_generalUpper	SATG.L2CGL	SATG.Data SATG.Data.CriticalRange SATG.Data.CriticalUpperBoundStatement SATG.Data.FrozenRange SATG.Data.M SATG.Data.UniformGeneralUpperBoundStatement SATG.Data.generalTerms SATG.Data.generalTerms_le_critical	149	22	0	0	0
+SATG.Data.criticalUpperBound_of_cgl	SATG.L2CGL	SATG.CGLAllCasesStatement SATG.Data.CriticalUpperBoundStatement SATG.Data.criticalUpperBound_of_generalUpper SATG.Data.generalUpperBound_of_cgl	6	139	1	0	0
+SATG.Data.UniformLargeSetCardStatement	SATG.L2CGL	SATG.Data SATG.Data.SubcriticalRange SATG.Data.simultaneousLargeSet SATG.Weight	47	12	0	0	0
+SATG.Data.uniformLargeSetCard_of_largeValues	SATG.L2CGL	SATG.Data SATG.Data.A SATG.Data.FrozenRange SATG.Data.SubcriticalRange SATG.Data.UniformLargeSetCardStatement SATG.Data.UniformLargeValuesStatement SATG.Data.largeValueSet SATG.Data.simultaneousLargeSet SATG.Data.simultaneousLargeSet_card_subcritical SATG.Weight	219	27	0	0	0
+SATG.Data.uniformLargeSetCard_of_cgl	SATG.L2CGL	SATG.CGLAllCasesStatement SATG.Data.UniformLargeSetCardStatement SATG.Data.uniformLargeSetCard_of_largeValues SATG.Data.uniformLargeValues_of_cgl	6	39	1	0	0
+SATG.Data.uniformSmallThirdMoment_of_cgl	SATG.L2CGL	SATG.CGLAllCasesStatement SATG.Data.UniformSmallThirdMomentStatement SATG.Data.uniformSmallThirdMoment_of_thirdMoment SATG.Data.uniformTruncatedThirdMoment_of_cgl	0	75	1	0	0
+SATG.Data.uniformFullThirdMoment_of_cgl	SATG.L2CGL	SATG.CGLAllCasesStatement SATG.Data.UniformFullThirdMomentStatement SATG.Data.uniformFullThirdMoment_of_thirdMoment SATG.Data.uniformTruncatedThirdMoment_of_cgl	0	72	1	0	0
+SATG.Data.l2_opNorm_le_one_add_card_mul_of_unit_diagonal	SATG.L2Gram		247	0	0	0	0
+SATG.Data.sum_norm_mulVec_sq_le	SATG.L2Gram		86	0	0	0	0
+SATG.Data.sum_norm_mulVec_sq_le_of_gram	SATG.L2Gram	SATG.Data.sum_norm_mulVec_sq_le	97	1	0	0	0
+SATG.Data.PolyaVinogradovIntervalBound	SATG.L2Gram		49	0	0	0	0
+SATG.Data.LargeSet	SATG.L2Gram	SATG.Data	8	1	0	0	0
+SATG.Data.transformMatrix	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.intervalResidue	19	5	0	0	0
+SATG.Data.gram	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.intervalResidue	37	5	0	0	0
+SATG.Data.gram_intervalResidue_ne_zero	SATG.L2Gram	SATG.Data SATG.Data.factPrime SATG.Data.intervalIndex SATG.Data.intervalResidue SATG.intervalIndex_bounds	110	5	0	0	0
+SATG.Data.gram_intervalResidue_isUnit	SATG.L2Gram	SATG.Data SATG.Data.factPrime SATG.Data.gram_intervalResidue_ne_zero SATG.Data.intervalResidue	21	6	0	0	0
+SATG.Data.gram_norm_character_intervalResidue	SATG.L2Gram	SATG.Data SATG.Data.factPrime SATG.Data.gram_intervalResidue_isUnit SATG.Data.intervalResidue	35	7	0	0	0
+SATG.Data.transformMatrix_mulVec	SATG.L2Gram	SATG.Data SATG.Data.D SATG.Data.LargeSet SATG.Data.intervalResidue SATG.Data.transformMatrix SATG.UnitDisc SATG.Weight	75	9	0	0	0
+SATG.Data.transformMatrix_mul_conjTranspose	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.gram SATG.Data.intervalResidue SATG.Data.transformMatrix	90	7	0	0	0
+SATG.Data.gram_diagonal	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.gram SATG.Data.gram_norm_character_intervalResidue SATG.Data.intervalResidue	136	10	0	0	0
+SATG.Data.gram_off_diagonal_eq_quotient	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.gram SATG.Data.intervalResidue	67	6	0	0	0
+SATG.Data.gram_quotient_ne_one	SATG.L2Gram		39	0	0	0	0
+SATG.Data.gram_sum_interval_eq_Icc	SATG.L2Gram	SATG.Data SATG.Data.factPrime SATG.Data.intervalResidue	166	4	0	0	0
+SATG.Data.gram_norm_sum_interval_le	SATG.L2Gram	SATG.Data SATG.Data.PolyaVinogradovIntervalBound SATG.Data.factPrime SATG.Data.gram_sum_interval_eq_Icc SATG.Data.intervalResidue SATG.Data.neZeroP	57	7	0	0	0
+SATG.Data.norm_gram_off_diagonal_le	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.PolyaVinogradovIntervalBound SATG.Data.gram SATG.Data.gram_norm_sum_interval_le SATG.Data.gram_off_diagonal_eq_quotient SATG.Data.gram_quotient_ne_one SATG.Data.intervalResidue	174	12	0	0	0
+SATG.Data.gram_operator_norm_le	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.PolyaVinogradovIntervalBound SATG.Data.gram SATG.Data.gram_diagonal SATG.Data.l2_opNorm_le_one_add_card_mul_of_unit_diagonal SATG.Data.norm_gram_off_diagonal_le SATG.characterDecidableEq	95	20	0	0	0
+SATG.Data.largeSet_transform_energy_le	SATG.L2Gram	SATG.Data SATG.Data.D SATG.Data.LargeSet SATG.Data.PolyaVinogradovIntervalBound SATG.Data.gram SATG.Data.gram_operator_norm_le SATG.Data.sum_norm_mulVec_sq_le_of_gram SATG.Data.transformMatrix SATG.Data.transformMatrix_mulVec SATG.Data.transformMatrix_mul_conjTranspose SATG.UnitDisc SATG.Weight SATG.characterDecidableEq	111	29	0	0	0
+SATG.Data.gram_weight_norm_le_one	SATG.L2Gram	SATG.Data SATG.UnitDisc SATG.Weight	40	3	0	0	0
+SATG.Data.gram_weight_sum_norm_sq_le	SATG.L2Gram	SATG.Data SATG.Data.gram_weight_norm_le_one SATG.UnitDisc SATG.Weight	107	4	0	0	0
+SATG.Data.D_eq_L_mul_x	SATG.L2Gram	SATG.Data SATG.Data.D SATG.Data.x SATG.Weight	104	8	0	0	0
+SATG.Data.largeSet_energy_le_of_gram_bound	SATG.L2Gram	SATG.Data SATG.Data.D SATG.Data.D_eq_L_mul_x SATG.Data.LargeSet SATG.Data.gram SATG.Data.gram_weight_sum_norm_sq_le SATG.Data.sum_norm_mulVec_sq_le_of_gram SATG.Data.transformMatrix SATG.Data.transformMatrix_mulVec SATG.Data.transformMatrix_mul_conjTranspose SATG.Data.x SATG.UnitDisc SATG.Weight SATG.characterDecidableEq	178	19	0	0	0
+SATG.Data.largeSet_energy_le	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.PolyaVinogradovIntervalBound SATG.Data.gram_operator_norm_le SATG.Data.largeSet_energy_le_of_gram_bound SATG.Data.x SATG.Weight	93	34	0	0	0
+SATG.Data.gram_operator_norm_le_one_of_card_le_one	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.gram SATG.Data.gram_diagonal SATG.Data.l2_opNorm_le_one_add_card_mul_of_unit_diagonal SATG.characterDecidableEq	65	13	0	0	0
+SATG.Data.largeSet_energy_le_one_of_card_le_one	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.gram_operator_norm_le_one_of_card_le_one SATG.Data.largeSet_energy_le_of_gram_bound SATG.Data.x SATG.Weight	35	27	0	0	0
+SATG.Data.largeSet_energy_empty	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.x SATG.Weight	46	9	0	0	0
+SATG.Data.largeSet_energy_singleton	SATG.L2Gram	SATG.Data SATG.Data.LargeSet SATG.Data.largeSet_energy_le_one_of_card_le_one SATG.Data.x SATG.Weight	43	28	0	0	0
+SATG.exists_nat_neg_rpow_le	SATG.L3Asymptotic		77	0	0	0	0
+SATG.Data.UniformErrorVanishingStatement	SATG.L3Asymptotic	SATG.Data SATG.Data.E SATG.Data.SubcriticalRange	11	4	0	0	0
+SATG.Data.E_nonneg	SATG.L3Asymptotic	SATG.Data SATG.Data.A SATG.Data.E	51	3	0	0	0
+SATG.Data.uniformErrorVanishing	SATG.L3Asymptotic	SATG.Data SATG.Data.E SATG.Data.E_le_slack SATG.Data.SubcriticalRange SATG.Data.UniformErrorVanishingStatement SATG.exists_nat_neg_rpow_le	237	18	0	0	0
+SATG.cubeRoot_nat_cube	SATG.L3Asymptotic		80	0	0	0	0
+SATG.cubeRoot_C_rpow_product	SATG.L3Asymptotic	SATG.cubeRoot_nat_cube	91	1	0	0	0
+SATG.cubeRoot_eight_neg	SATG.L3Asymptotic	SATG.cubeRoot_nat_cube	154	1	0	0	0
+SATG.cubeRoot_sixtyFour_neg	SATG.L3Asymptotic	SATG.cubeRoot_nat_cube	154	1	0	0	0
+SATG.cubeRoot_triple_bound	SATG.L3Asymptotic	SATG.cubeRoot_C_rpow_product SATG.cubeRoot_sixtyFour_neg	215	3	0	0	0
+SATG.Data.frozenRange_of_subcritical	SATG.L3Asymptotic	SATG.Data SATG.Data.FrozenRange SATG.Data.SubcriticalRange	183	3	0	0	0
+SATG.Data.small_leg_holder_bound	SATG.L3Asymptotic	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.E SATG.Data.E_nonneg SATG.Data.eta SATG.Data.full_thirdMoment_fixed SATG.Data.smallSet SATG.Data.smallSet_thirdMoment_fixed SATG.Data.truncatedSet SATG.Data.x SATG.Weight SATG.characterDecidableEq SATG.cubeRoot_triple_bound	206	36	0	0	0
+SATG.Data.smallUnion_product_le_fixed	SATG.L3Asymptotic	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.E SATG.Data.eta SATG.Data.smallSet SATG.Data.smallUnion SATG.Data.smallUnion_product_le SATG.Data.small_leg_holder_bound SATG.Data.truncatedSet SATG.Data.x SATG.Weight SATG.characterDecidableEq	199	44	0	0	0
+SATG.Data.UniformSmallUnionVanishingStatement	SATG.L3Asymptotic	SATG.Data SATG.Data.SubcriticalRange SATG.Data.smallUnion SATG.Data.x SATG.Weight	32	13	0	0	0
+SATG.Data.uniformSmallUnionVanishing_of_thirdMoment	SATG.L3Asymptotic	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.E SATG.Data.E_le_slack SATG.Data.FrozenRange SATG.Data.SubcriticalRange SATG.Data.UniformSmallUnionVanishingStatement SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.eta SATG.Data.frozenRange_of_subcritical SATG.Data.smallUnion SATG.Data.smallUnion_product_le_fixed SATG.Data.truncatedSet SATG.Data.x SATG.Weight SATG.exists_nat_neg_rpow_le	339	63	0	0	0
+SATG.Data.UniformTUpperStatement	SATG.L3Asymptotic	SATG.Data SATG.Data.N SATG.Data.Q0 SATG.Data.SubcriticalRange SATG.Data.simultaneousLargeSet SATG.Data.trilinearSum SATG.Data.x SATG.Weight	43	17	0	0	0
+SATG.Data.uniformTUpper_of_thirdMoment	SATG.L3Asymptotic	SATG.Data SATG.Data.N SATG.Data.Q0 SATG.Data.SubcriticalRange SATG.Data.UniformTUpperStatement SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.simultaneousLargeSet SATG.Data.smallUnion SATG.Data.trilinearSum SATG.Data.trilinear_norm_div_Q0_le_smallUnion_add_largeSet SATG.Data.uniformSmallUnionVanishing_of_thirdMoment SATG.Data.x SATG.Weight	58	105	0	0	0
+SATG.Data.uniformSmallUnionVanishing_of_cgl	SATG.L3Asymptotic	SATG.CGLAllCasesStatement SATG.Data.UniformSmallUnionVanishingStatement SATG.Data.uniformSmallUnionVanishing_of_thirdMoment SATG.Data.uniformTruncatedThirdMoment_of_cgl	6	107	1	0	0
+SATG.Data.uniformTUpper_of_cgl	SATG.L3Asymptotic	SATG.CGLAllCasesStatement SATG.Data.UniformTUpperStatement SATG.Data.uniformTUpper_of_thirdMoment SATG.Data.uniformTruncatedThirdMoment_of_cgl	6	145	1	0	0
+SATG.Data.stability_D_norm_le	SATG.L3Stability	SATG.Data SATG.Data.D SATG.Data.gram_norm_character_intervalResidue SATG.Data.gram_weight_norm_le_one SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	93	12	0	0	0
+SATG.Data.stability_x_norm_le_one	SATG.L3Stability	SATG.Data SATG.Data.D SATG.Data.stability_D_norm_le SATG.Data.x SATG.Weight	83	14	0	0	0
+SATG.Data.legEnergy	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.x SATG.Weight	19	9	0	0	0
+SATG.Data.tripleProductSum	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.x SATG.Weight	15	9	0	0	0
+SATG.Data.tripleProductSum_le_cubeRoots	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.tripleProductSum SATG.Data.x SATG.Weight SATG.sum_three_mul_le	60	13	0	0	0
+SATG.Data.maximumModulus	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.x SATG.Weight	19	9	0	0	0
+SATG.Data.maximumModulus_empty	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.maximumModulus SATG.Data.x SATG.Weight	29	10	0	0	0
+SATG.Data.maximumModulus_nonneg	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.maximumModulus SATG.Data.x SATG.Weight	51	10	0	0	0
+SATG.Data.norm_x_le_maximumModulus	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.maximumModulus SATG.Data.x SATG.Weight	35	10	0	0	0
+SATG.Data.maximumModulus_le_one	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.maximumModulus SATG.Data.stability_x_norm_le_one SATG.Data.x SATG.Weight	38	17	0	0	0
+SATG.Data.exists_maximumModulus	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.maximumModulus SATG.Data.x SATG.Weight	41	10	0	0	0
+SATG.Data.centralMode	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.exists_maximumModulus SATG.Data.maximumModulus SATG.Data.x SATG.Weight	26	11	0	0	0
+SATG.Data.centralMode_mem	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.centralMode SATG.Data.exists_maximumModulus SATG.Data.maximumModulus SATG.Data.x SATG.Weight	40	12	0	0	0
+SATG.Data.maximumModulus_centralMode	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.centralMode SATG.Data.exists_maximumModulus SATG.Data.maximumModulus SATG.Data.x SATG.Weight	40	12	0	0	0
+SATG.Data.centralMode_ne_one	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.centralMode SATG.Data.centralMode_mem SATG.Weight	18	13	0	0	0
+SATG.Data.legEnergy_eq_subtype	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.legEnergy SATG.Data.x SATG.Weight	30	10	0	0	0
+SATG.Data.legEnergy_le	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.PolyaVinogradovIntervalBound SATG.Data.largeSet_energy_le SATG.Data.legEnergy SATG.Data.legEnergy_eq_subtype SATG.Data.x SATG.Weight	55	37	0	0	0
+SATG.Data.tripleProductSum_le_maximum	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.legEnergy SATG.Data.maximumModulus SATG.Data.maximumModulus_nonneg SATG.Data.norm_x_le_maximumModulus SATG.Data.tripleProductSum SATG.Data.x SATG.Weight	107	14	0	0	0
+SATG.Data.legEnergy_erase_add_central	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.legEnergy SATG.Data.x SATG.Weight SATG.characterDecidableEq	27	11	0	0	0
+SATG.Data.tripleProductSum_erase_add_central	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.tripleProductSum SATG.Data.x SATG.Weight SATG.characterDecidableEq	23	11	0	0	0
+SATG.Data.tripleProductSum_erase_le	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.legEnergy SATG.Data.stability_x_norm_le_one SATG.Data.tripleProductSum SATG.Data.x SATG.Weight SATG.characterDecidableEq	126	19	0	0	0
+SATG.Data.legEnergy_erase_eq_sub	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.legEnergy SATG.Data.legEnergy_erase_add_central SATG.Data.maximumModulus SATG.Data.x SATG.Weight SATG.characterDecidableEq	141	13	0	0	0
+SATG.Data.central_product_lower	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.legEnergy SATG.Data.tripleProductSum SATG.Data.tripleProductSum_erase_add_central SATG.Data.tripleProductSum_erase_le SATG.Data.x SATG.Weight SATG.characterDecidableEq	137	21	0	0	0
+SATG.Data.le_left_norm_of_le_product_norm	SATG.L3Stability		90	0	0	0	0
+SATG.Data.le_middle_norm_of_le_product_norm	SATG.L3Stability	SATG.Data.le_left_norm_of_le_product_norm	31	1	0	0	0
+SATG.Data.le_right_norm_of_le_product_norm	SATG.L3Stability	SATG.Data.le_left_norm_of_le_product_norm	31	1	0	0	0
+SATG.Data.central_moduli_lower	SATG.L3Stability	SATG.Data SATG.Data.le_left_norm_of_le_product_norm SATG.Data.le_middle_norm_of_le_product_norm SATG.Data.le_right_norm_of_le_product_norm SATG.Data.stability_x_norm_le_one SATG.Data.x SATG.Weight	17	18	0	0	0
+SATG.Data.stabilityAlignedPhase	SATG.L3Stability		95	0	0	0	0
+SATG.Data.stabilityAlignedPhase_coe_of_ne_zero	SATG.L3Stability	SATG.Data.stabilityAlignedPhase	103	1	0	0	0
+SATG.Data.stability_conjAlignedPhase_mul_self	SATG.L3Stability	SATG.Data.stabilityAlignedPhase SATG.Data.stabilityAlignedPhase_coe_of_ne_zero	246	2	0	0	0
+SATG.Data.stability_norm_weight_sub_phase_sq	SATG.L3Stability	SATG.Data SATG.Data.gram_norm_character_intervalResidue SATG.Data.intervalResidue SATG.UnitDisc SATG.Weight	114	10	0	0	0
+SATG.Data.stability_phaseDistance_expansion	SATG.L3Stability	SATG.Data SATG.Data.D SATG.Data.intervalResidue SATG.Data.phaseDistance SATG.Data.stability_norm_weight_sub_phase_sq SATG.UnitDisc SATG.Weight	150	13	0	0	0
+SATG.Data.phaseDistance_stabilityAlignedPhase	SATG.L3Stability	SATG.Data SATG.Data.D SATG.Data.D_eq_L_mul_x SATG.Data.phaseDistance SATG.Data.stabilityAlignedPhase SATG.Data.stability_conjAlignedPhase_mul_self SATG.Data.stability_phaseDistance_expansion SATG.Data.x SATG.UnitDisc SATG.Weight	148	19	0	0	0
+SATG.Data.phaseDistance_stabilityAlignedPhase_le	SATG.L3Stability	SATG.Data SATG.Data.gram_weight_sum_norm_sq_le SATG.Data.phaseDistance SATG.Data.phaseDistance_stabilityAlignedPhase SATG.Data.stabilityAlignedPhase SATG.Data.x SATG.UnitDisc SATG.Weight	246	22	0	0	0
+SATG.Data.stability_phaseDistance_nonneg	SATG.L3Stability	SATG.Data SATG.Data.intervalResidue SATG.Data.phaseDistance SATG.UnitDisc SATG.Weight	145	7	0	0	0
+SATG.Data.stability_phaseMin_le_phaseDistance	SATG.L3Stability	SATG.Data SATG.Data.phaseDistance SATG.Data.phaseMin SATG.Data.stability_phaseDistance_nonneg SATG.Weight	32	9	0	0	0
+SATG.Data.stability_phaseMin_nonneg	SATG.L3Stability	SATG.Data SATG.Data.phaseDistance SATG.Data.phaseMin SATG.Data.stability_phaseDistance_nonneg SATG.Weight	40	9	0	0	0
+SATG.Data.stability_defect_le_central	SATG.L3Stability	SATG.Data SATG.Data.defect SATG.Data.phaseDistance SATG.Data.phaseMin SATG.Data.stabilityAlignedPhase SATG.Data.stability_phaseMin_le_phaseDistance SATG.Data.stability_phaseMin_nonneg SATG.Data.x SATG.Weight	54	15	0	0	0
+SATG.Data.stability_defect_le_of_central_product	SATG.L3Stability	SATG.Data SATG.Data.central_moduli_lower SATG.Data.defect SATG.Data.phaseDistance SATG.Data.phaseDistance_stabilityAlignedPhase_le SATG.Data.stabilityAlignedPhase SATG.Data.stability_defect_le_central SATG.Data.x SATG.Weight	152	35	0	0	0
+SATG.Data.stability_defect_nonneg	SATG.L3Stability	SATG.Data SATG.Data.defect SATG.Data.phaseMin SATG.Data.stability_phaseMin_nonneg SATG.Weight	57	11	0	0	0
+SATG.Data.tendsto_defect_of_eventually_bound	SATG.L3Stability		56	0	0	0	0
+SATG.Data.tendsto_defect_of_central_product	SATG.L3Stability	SATG.Data SATG.Data.defect SATG.Data.stability_defect_le_of_central_product SATG.Data.stability_defect_nonneg SATG.Data.tendsto_defect_of_eventually_bound SATG.Data.x SATG.Weight	49	38	0	0	0
+SATG.Data.tendsto_maximum_of_le_mul	SATG.L3Stability		104	0	0	0	0
+SATG.Data.tendsto_defect_of_largeSet_estimates	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.centralMode SATG.Data.centralMode_mem SATG.Data.centralMode_ne_one SATG.Data.defect SATG.Data.legEnergy SATG.Data.legEnergy_erase_eq_sub SATG.Data.maximumModulus SATG.Data.maximumModulus_centralMode SATG.Data.maximumModulus_le_one SATG.Data.maximumModulus_nonneg SATG.Data.stability_defect_le_of_central_product SATG.Data.stability_defect_nonneg SATG.Data.tendsto_defect_of_eventually_bound SATG.Data.tendsto_maximum_of_le_mul SATG.Data.tripleProductSum SATG.Data.tripleProductSum_erase_add_central SATG.Data.tripleProductSum_erase_le SATG.Data.tripleProductSum_le_maximum SATG.Data.x SATG.Weight SATG.characterDecidableEq	258	57	0	0	0
+SATG.Data.nonprincipalCharacters	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.characterDecidableEq	24	3	0	0	0
+SATG.Data.discardedCharacters	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.nonprincipalCharacters SATG.characterDecidableEq	9	4	0	0	0
+SATG.Data.mem_nonprincipalCharacters	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.nonprincipalCharacters SATG.characterDecidableEq	43	4	0	0	0
+SATG.Data.discarded_subset_nonprincipal	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.discardedCharacters SATG.Data.nonprincipalCharacters SATG.characterDecidableEq	12	5	0	0	0
+SATG.Data.discardedCharacters_nonprincipal	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.discardedCharacters SATG.Data.discarded_subset_nonprincipal SATG.Data.mem_nonprincipalCharacters SATG.Data.nonprincipalCharacters	18	7	0	0	0
+SATG.Data.stability_tripleProductSum_nonprincipal_split	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.discardedCharacters SATG.Data.nonprincipalCharacters SATG.Data.tripleProductSum SATG.Data.x SATG.Weight SATG.characterDecidableEq	23	13	0	0	0
+SATG.Data.tripleProductSum_nonprincipal_eq_subtype	SATG.L3Stability	SATG.Data SATG.Data.mem_nonprincipalCharacters SATG.Data.nonprincipalCharacters SATG.Data.tripleProductSum SATG.Data.x SATG.Weight SATG.characterDecidableEq	32	13	0	0	0
+SATG.Data.trilinear_character_expansion_split	SATG.L3Stability	SATG.Data SATG.Data.Character.trilinear_character_expansion SATG.Data.D SATG.Data.charCoefficient SATG.Data.trilinearSum SATG.Weight SATG.characterDecidableEq	35	36	0	0	0
+SATG.Data.D_product_eq_L3_x_product	SATG.L3Stability	SATG.Data SATG.Data.D SATG.Data.D_eq_L_mul_x SATG.Data.x SATG.Weight	67	9	0	0	0
+SATG.Data.norm_nonprincipal_term	SATG.L3Stability	SATG.Data SATG.Data.Character.norm_charCoefficient_of_ne_one SATG.Data.D SATG.Data.D_product_eq_L3_x_product SATG.Data.N SATG.Data.charCoefficient SATG.Data.x SATG.Weight	130	19	0	0	0
+SATG.Data.norm_principal_term_le	SATG.L3Stability	SATG.Data SATG.Data.Character.D_norm_le SATG.Data.Character.N_pos SATG.Data.Character.charCoefficient_principal SATG.Data.D SATG.Data.N SATG.Data.charCoefficient SATG.Weight	221	24	0	0	0
+SATG.Data.trilinear_norm_le_expansion_bound	SATG.L3Stability	SATG.Data SATG.Data.D SATG.Data.N SATG.Data.charCoefficient SATG.Data.nonprincipalCharacters SATG.Data.norm_nonprincipal_term SATG.Data.norm_principal_term_le SATG.Data.trilinearSum SATG.Data.trilinear_character_expansion_split SATG.Data.tripleProductSum SATG.Data.tripleProductSum_nonprincipal_eq_subtype SATG.Data.x SATG.Weight SATG.characterDecidableEq	96	57	0	0	0
+SATG.Data.Q0_pos_assembly	SATG.L3Stability	SATG.Data SATG.Data.Character.N_pos SATG.Data.N SATG.Data.Q0	68	4	0	0	0
+SATG.Data.trilinear_norm_div_Q0_le	SATG.L3Stability	SATG.Data SATG.Data.Character.N_pos SATG.Data.N SATG.Data.Q0 SATG.Data.Q0_pos_assembly SATG.Data.nonprincipalCharacters SATG.Data.trilinearSum SATG.Data.trilinear_norm_le_expansion_bound SATG.Data.tripleProductSum SATG.Weight	167	60	0	0	0
+SATG.Data.trilinear_norm_div_Q0_le_retained	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.N SATG.Data.Q0 SATG.Data.discardedCharacters SATG.Data.nonprincipalCharacters SATG.Data.stability_tripleProductSum_nonprincipal_split SATG.Data.trilinearSum SATG.Data.trilinear_norm_div_Q0_le SATG.Data.tripleProductSum SATG.Weight	34	63	0	0	0
+SATG.Data.tendsto_retained_of_upper	SATG.L3Stability		224	0	0	0	0
+SATG.Data.tendsto_inv_sqrt_L	SATG.L3Stability	SATG.Data	71	1	0	0	0
+SATG.Data.tendsto_principal_coefficient	SATG.L3Stability	SATG.Data SATG.Data.L_le_N SATG.Data.N SATG.Data.tendsto_inv_sqrt_L	86	4	0	0	0
+SATG.Data.tendsto_nonprincipal_coefficient	SATG.L3Stability	SATG.Data SATG.Data.N SATG.Data.sqrt_ratio_bounds SATG.Data.sqrt_ratio_error_le_one_div_L	205	11	0	0	0
+SATG.Data.Q_pos_of_lower	SATG.L3Stability	SATG.Data SATG.Data.Character.Q_lower_bound SATG.Data.Q SATG.Data.Q0 SATG.Data.Q0_pos_assembly	8	51	0	0	0
+SATG.Data.tendsto_norm_trilinear_div_Q0	SATG.L3Stability	SATG.Data SATG.Data.Q SATG.Data.Q0 SATG.Data.Q_pos_of_lower SATG.Data.trilinearSum SATG.Weight	114	52	0	0	0
+SATG.Data.tendsto_defect_of_nearMaximiser_largeSet	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.N SATG.Data.Q SATG.Data.Q0 SATG.Data.defect SATG.Data.discardedCharacters SATG.Data.legEnergy SATG.Data.maximumModulus SATG.Data.maximumModulus_le_one SATG.Data.maximumModulus_nonneg SATG.Data.mem_nonprincipalCharacters SATG.Data.nonprincipalCharacters SATG.Data.tendsto_defect_of_largeSet_estimates SATG.Data.tendsto_nonprincipal_coefficient SATG.Data.tendsto_norm_trilinear_div_Q0 SATG.Data.tendsto_principal_coefficient SATG.Data.tendsto_retained_of_upper SATG.Data.trilinearSum SATG.Data.trilinear_norm_div_Q0_le_retained SATG.Data.tripleProductSum SATG.Data.tripleProductSum_le_maximum SATG.Weight	125	147	0	0	0
+SATG.Data.uniformStability_of_sequenceStability	SATG.L3Stability	SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.Q_pos_of_lower SATG.Data.SequenceStabilityStatement SATG.Data.UniformStabilityStatement SATG.Data.defect SATG.Data.norm_trilinearSum_le_Q SATG.Data.trilinearSum SATG.Weight	194	58	0	0	0
+SATG.Data.uniformStability_iff_sequenceStability	SATG.L3Stability	SATG.Data.SequenceStabilityStatement SATG.Data.UniformStabilityStatement SATG.Data.uniformStability_implies_sequenceStability SATG.Data.uniformStability_of_sequenceStability	3	66	0	0	0
+SATG.Data.tendsto_Q_div_Q0_of_uniformMagnitude	SATG.L3Stability	SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.Q0 SATG.Data.UniformMagnitudeStatement	89	15	0	0	0
+SATG.Data.tendsto_defect_of_nearMaximiser_largeSet_gram	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.Q SATG.Data.Q0 SATG.Data.defect SATG.Data.discardedCharacters SATG.Data.largeSet_energy_le_checked SATG.Data.legEnergy SATG.Data.legEnergy_eq_subtype SATG.Data.nonprincipalCharacters SATG.Data.tendsto_defect_of_nearMaximiser_largeSet SATG.Data.trilinearSum SATG.Data.tripleProductSum SATG.Data.x SATG.Weight	210	169	0	0	1
+SATG.Data.tendsto_defect_of_nearMaximiser_largeSet_of_uniformMagnitude	SATG.L3Stability	SATG.Data SATG.Data.InRange SATG.Data.LargeSet SATG.Data.Q SATG.Data.UniformMagnitudeStatement SATG.Data.defect SATG.Data.discardedCharacters SATG.Data.legEnergy SATG.Data.nonprincipalCharacters SATG.Data.tendsto_Q_div_Q0_of_uniformMagnitude SATG.Data.tendsto_defect_of_nearMaximiser_largeSet SATG.Data.trilinearSum SATG.Data.tripleProductSum SATG.Weight	31	151	0	0	0
+SATG.Data.gramError_le_of_card_le	SATG.L3Stability	SATG.Data SATG.Data.LargeSet	231	2	0	0	0
+SATG.Data.tendsto_gramError_of_card_le	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.gramError_le_of_card_le	227	3	0	0	0
+SATG.Data.gram_margin_one_hundredth	SATG.L3Stability		185	0	0	0	0
+SATG.Data.tendsto_defect_of_nearMaximiser_largeSet_card	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.Q SATG.Data.Q0 SATG.Data.defect SATG.Data.discardedCharacters SATG.Data.nonprincipalCharacters SATG.Data.tendsto_defect_of_nearMaximiser_largeSet_gram SATG.Data.tendsto_gramError_of_card_le SATG.Data.trilinearSum SATG.Data.tripleProductSum SATG.Weight	54	172	0	0	1
+SATG.Data.errorTerms_le_three_rpow_neg	SATG.L3Stability	SATG.Data SATG.Data.InRange SATG.Data.errorTerms	232	3	0	0	0
+SATG.Data.stability_E_nonneg	SATG.L3Stability	SATG.Data SATG.Data.A SATG.Data.E	59	3	0	0	0
+SATG.Data.E_le_three_rpow_neg	SATG.L3Stability	SATG.Data SATG.Data.E SATG.Data.E_le_errorTerms SATG.Data.InRange SATG.Data.errorTerms SATG.Data.errorTerms_le_three_rpow_neg	34	11	0	0	0
+SATG.Data.tendsto_E_of_subcritical	SATG.L3Stability	SATG.Data SATG.Data.E SATG.Data.E_le_three_rpow_neg SATG.Data.InRange SATG.Data.stability_E_nonneg	201	13	0	0	0
+SATG.Data.discardedMajorant	SATG.L3Stability	SATG.Data SATG.Data.E	28	3	0	0	0
+SATG.Data.discardedMajorant_le_power	SATG.L3Stability	SATG.Data SATG.Data.E SATG.Data.discardedMajorant SATG.Data.stability_E_nonneg	271	5	0	0	0
+SATG.Data.frozenRange_of_inRange_of_beta_le	SATG.L3Stability	SATG.Data SATG.Data.FrozenRange SATG.Data.InRange	52	3	0	0	0
+SATG.Data.tendsto_discardedMajorant_of_subcritical	SATG.L3Stability	SATG.Data SATG.Data.E SATG.Data.E_le_three_rpow_neg SATG.Data.InRange SATG.Data.discardedMajorant SATG.Data.discardedMajorant_le_power SATG.Data.stability_E_nonneg	275	15	0	0	0
+SATG.Data.plainCharacterSet	SATG.L3Stability		21	0	0	0	0
+SATG.Data.tripleProductSum_plainCharacterSet	SATG.L3Stability	SATG.Data SATG.Data.plainCharacterSet SATG.Data.tripleProductSum SATG.Data.x SATG.Weight	50	11	0	0	0
+SATG.Data.plainCharacterSet_card	SATG.L3Stability	SATG.Data.plainCharacterSet	30	1	0	0	0
+SATG.Data.plainCharacterSet_subset_nonprincipal	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.mem_nonprincipalCharacters SATG.Data.nonprincipalCharacters SATG.Data.plainCharacterSet	42	6	0	0	0
+SATG.Data.discarded_plain_simultaneousLargeSet	SATG.L3Stability	SATG.Data SATG.Data.LargeSet SATG.Data.discardedCharacters SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.plainCharacterSet SATG.Data.simultaneousLargeSet SATG.Data.smallSet SATG.Data.smallUnion SATG.Data.x SATG.Weight SATG.characterDecidableEq	117	17	0	0	0
+SATG.Data.plain_simultaneousLargeSet_card_subcritical_of_largeValues	SATG.L3Stability	SATG.Data SATG.Data.A SATG.Data.FrozenRange SATG.Data.InRange SATG.Data.SubcriticalRange SATG.Data.UniformLargeValuesStatement SATG.Data.frozenRange_of_inRange_of_beta_le SATG.Data.largeValueSet SATG.Data.plainCharacterSet SATG.Data.plainCharacterSet_card SATG.Data.simultaneousLargeSet SATG.Data.simultaneousLargeSet_card_subcritical SATG.Weight	247	30	0	0	0
+SATG.Data.smallUnion_product_le_discardedMajorant	SATG.L3Stability	SATG.Data SATG.Data.E SATG.Data.FrozenRange SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.discardedMajorant SATG.Data.eta SATG.Data.smallSet SATG.Data.smallUnion SATG.Data.smallUnion_product_le SATG.Data.stability_E_nonneg SATG.Data.uniformFullThirdMoment_of_thirdMoment SATG.Data.uniformSmallThirdMoment_of_thirdMoment SATG.Data.x SATG.Weight SATG.characterDecidableEq	198	46	0	0	0
+SATG.Data.tendsto_plain_discarded_tripleProductSum_of_thirdMoment	SATG.L3Stability	SATG.Data SATG.Data.FrozenRange SATG.Data.InRange SATG.Data.LargeSet SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.discardedCharacters SATG.Data.discardedMajorant SATG.Data.discarded_plain_simultaneousLargeSet SATG.Data.frozenRange_of_inRange_of_beta_le SATG.Data.plainCharacterSet SATG.Data.simultaneousLargeSet SATG.Data.smallUnion SATG.Data.smallUnion_product_le_discardedMajorant SATG.Data.tendsto_discardedMajorant_of_subcritical SATG.Data.tripleProductSum SATG.Data.tripleProductSum_plainCharacterSet SATG.Data.x SATG.Weight	252	67	0	0	0
+SATG.Data.tendsto_defect_of_cgl_and_magnitude_direct	SATG.L3Stability	SATG.CGLAllCasesStatement SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.Q0 SATG.Data.defect SATG.Data.discardedCharacters SATG.Data.gram_margin_one_hundredth SATG.Data.plainCharacterSet SATG.Data.plainCharacterSet_subset_nonprincipal SATG.Data.plain_simultaneousLargeSet_card_subcritical_of_largeValues SATG.Data.simultaneousLargeSet SATG.Data.tendsto_defect_of_nearMaximiser_largeSet_card SATG.Data.tendsto_plain_discarded_tripleProductSum_of_thirdMoment SATG.Data.trilinearSum SATG.Data.tripleProductSum SATG.Data.uniformLargeValues_of_cgl SATG.Data.uniformTruncatedThirdMoment_of_cgl SATG.Weight	193	271	1	0	1
+SATG.Data.sequenceStability_of_cgl_and_uniformMagnitude_direct	SATG.L3Stability	SATG.CGLAllCasesStatement SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.SequenceStabilityStatement SATG.Data.UniformMagnitudeStatement SATG.Data.tendsto_Q_div_Q0_of_uniformMagnitude SATG.Data.tendsto_defect_of_cgl_and_magnitude_direct SATG.Data.trilinearSum SATG.Weight	26	275	1	0	1
+SATG.Data.uniformStability_of_cgl_and_uniformMagnitude_direct	SATG.L3Stability	SATG.CGLAllCasesStatement SATG.Data.UniformMagnitudeStatement SATG.Data.UniformStabilityStatement SATG.Data.sequenceStability_of_cgl_and_uniformMagnitude_direct SATG.Data.uniformStability_of_sequenceStability	16	278	1	0	1
+SATG.Data.tendsto_one_div_sqrt_N	SATG.MagnitudeAssembly	SATG.Data SATG.Data.L_le_N SATG.Data.N	92	3	0	0	0
+SATG.Data.tendsto_sqrt_p_div_sqrt_N	SATG.MagnitudeAssembly	SATG.Data SATG.Data.L_le_N SATG.Data.N SATG.Data.p_div_N_eq	120	7	0	0	0
+SATG.Data.tripleProductSum_large_le_one_add_gram	SATG.MagnitudeAssembly	SATG.Data SATG.Data.LargeSet SATG.Data.largeSet_energy_le_checked SATG.Data.legEnergy SATG.Data.legEnergy_eq_subtype SATG.Data.maximumModulus SATG.Data.maximumModulus_le_one SATG.Data.tripleProductSum SATG.Data.tripleProductSum_le_maximum SATG.Data.x SATG.Weight	183	48	0	0	1
+SATG.Data.trilinear_div_Q0_le_majorant	SATG.MagnitudeAssembly	SATG.Data SATG.Data.LargeSet SATG.Data.N SATG.Data.Q0 SATG.Data.discardedCharacters SATG.Data.nonprincipalCharacters SATG.Data.simultaneousLarge SATG.Data.simultaneousLarge_subset_nonprincipal SATG.Data.trilinearSum SATG.Data.trilinear_norm_div_Q0_le_retained SATG.Data.tripleProductSum SATG.Data.tripleProductSum_large_le_one_add_gram SATG.Weight	190	102	0	0	1
+SATG.Data.tendsto_Q_div_Q0_of_cgl	SATG.MagnitudeAssembly	SATG.CGLAllCasesStatement SATG.Data SATG.Data.Character.Q_lower_bound SATG.Data.InRange SATG.Data.LargeSet SATG.Data.N SATG.Data.Q SATG.Data.Q0 SATG.Data.Q0_pos_assembly SATG.Data.Q_attained SATG.Data.discardedCharacters SATG.Data.gram_margin_one_hundredth SATG.Data.simultaneousLarge SATG.Data.simultaneousLarge_card_subcritical_of_largeValues SATG.Data.tendsto_discarded_subcritical SATG.Data.tendsto_gramError_of_card_le SATG.Data.tendsto_one_div_sqrt_N SATG.Data.tendsto_sqrt_p_div_sqrt_N SATG.Data.trilinearSum SATG.Data.trilinear_div_Q0_le_majorant SATG.Data.tripleProductSum SATG.Data.uniformLargeValues_of_cgl SATG.Data.uniformTruncatedThirdMoment_of_cgl SATG.Weight	259	239	1	0	1
+SATG.Data.uniformMagnitude_of_sequenceMagnitude	SATG.MagnitudeAssembly	SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.Q0 SATG.Data.UniformMagnitudeStatement	93	15	0	0	0
+SATG.Data.uniformMagnitude_of_cgl	SATG.MagnitudeAssembly	SATG.CGLAllCasesStatement SATG.Data.UniformMagnitudeStatement SATG.Data.tendsto_Q_div_Q0_of_cgl SATG.Data.uniformMagnitude_of_sequenceMagnitude	16	242	1	0	1
+SATG.Data.sharp_magnitude_of_cgl	SATG.MainTheorem	SATG.CGLAllCasesStatement SATG.Data.UniformMagnitudeStatement SATG.Data.uniformMagnitude_of_cgl	16	243	1	0	1
+SATG.Data.sharp_magnitude_M_of_cgl	SATG.MainTheorem	SATG.CGLAllCasesStatement SATG.Data.UniformMStatement SATG.Data.UniformMagnitudeStatement SATG.Data.sharp_magnitude_of_cgl SATG.Data.uniformMagnitude_iff_uniformM	17	260	1	0	1
+SATG.Data.common_character_stability_of_cgl	SATG.MainTheorem	SATG.CGLAllCasesStatement SATG.Data.SequenceStabilityStatement SATG.Data.sequenceStability_of_cgl_and_uniformMagnitude SATG.Data.sharp_magnitude_of_cgl	16	299	1	0	1
+SATG.Data.common_character_stability_uniform_of_cgl	SATG.MainTheorem	SATG.CGLAllCasesStatement SATG.Data.UniformStabilityStatement SATG.Data.common_character_stability_of_cgl SATG.Data.uniformStability_of_sequenceStability	16	302	1	0	1
+SATG.Data.main_magnitude_and_stability_of_cgl	SATG.MainTheorem	SATG.CGLAllCasesStatement SATG.Data.SequenceStabilityStatement SATG.Data.UniformMStatement SATG.Data.UniformMagnitudeStatement SATG.Data.common_character_stability_of_cgl SATG.Data.sharp_magnitude_M_of_cgl SATG.Data.sharp_magnitude_of_cgl	18	313	1	0	1
+SATG.Data.main_magnitude_and_uniform_stability_of_cgl	SATG.MainTheorem	SATG.CGLAllCasesStatement SATG.Data.UniformMStatement SATG.Data.UniformMagnitudeStatement SATG.Data.UniformStabilityStatement SATG.Data.common_character_stability_uniform_of_cgl SATG.Data.sharp_magnitude_M_of_cgl SATG.Data.sharp_magnitude_of_cgl	18	316	1	0	1
+SATG.Data.Q_pos	SATG.Maximum	SATG.Data SATG.Data.Character.Q_lower_bound SATG.Data.Q SATG.Data.Q0 SATG.Data.Q0_pos_norm	8	55	0	0	0
+SATG.Data.trilinear_ratio_nonneg	SATG.Maximum	SATG.Data SATG.Data.Q SATG.Data.Q_pos SATG.Data.trilinearSum SATG.Weight	39	56	0	0	0
+SATG.Data.trilinear_ratio_le_one	SATG.Maximum	SATG.Data SATG.Data.Q SATG.Data.Q_pos SATG.Data.norm_trilinearSum_le_Q SATG.Data.trilinearSum SATG.Weight	39	56	0	0	0
+SATG.Data.trilinear_ratio_eq_one_of_attained	SATG.Maximum	SATG.Data SATG.Data.Q SATG.Data.Q_pos SATG.Data.trilinearSum SATG.Weight	26	56	0	0	0
+SATG.Data.N_pos_norm	SATG.Normalisation	SATG.Data SATG.Data.N SATG.Data.two_lt_p	73	3	0	0	0
+SATG.Data.N_real_pos_norm	SATG.Normalisation	SATG.Data SATG.Data.N SATG.Data.N_pos_norm	37	4	0	0	0
+SATG.Data.L_real_pos_norm	SATG.Normalisation	SATG.Data	37	1	0	0	0
+SATG.Data.p_real_pos_norm	SATG.Normalisation	SATG.Data	39	1	0	0	0
+SATG.Data.Q0_pos_norm	SATG.Normalisation	SATG.Data SATG.Data.L_real_pos_norm SATG.Data.N SATG.Data.N_real_pos_norm SATG.Data.Q0	37	7	0	0	0
+SATG.Data.L_rpow_three_halves_pos	SATG.Normalisation	SATG.Data SATG.Data.L_real_pos_norm	21	2	0	0	0
+SATG.Data.L_rpow_three_halves_sq	SATG.Normalisation	SATG.Data	77	1	0	0	0
+SATG.Data.M_ratio_identity	SATG.Normalisation	SATG.Data SATG.Data.L_real_pos_norm SATG.Data.L_rpow_three_halves_pos SATG.Data.L_rpow_three_halves_sq SATG.Data.M SATG.Data.N SATG.Data.N_real_pos_norm SATG.Data.Q SATG.Data.Q0 SATG.Data.p_real_pos_norm	132	21	0	0	0
+SATG.Data.p_div_N_eq	SATG.Normalisation	SATG.Data SATG.Data.N SATG.Data.N_real_pos_norm	175	5	0	0	0
+SATG.Data.sqrt_ratio_eq	SATG.Normalisation	SATG.Data SATG.Data.N SATG.Data.p_div_N_eq	30	6	0	0	0
+SATG.Data.sqrt_ratio_bounds	SATG.Normalisation	SATG.Data SATG.Data.N SATG.Data.sqrt_ratio_eq	219	7	0	0	0
+SATG.Data.mul_sub_one_abs_le	SATG.Normalisation		142	0	0	0	0
+SATG.Data.L_le_N	SATG.Normalisation	SATG.Data SATG.Data.N	88	2	0	0	0
+SATG.Data.sqrt_ratio_error_le_one_div_L	SATG.Normalisation	SATG.Data SATG.Data.L_le_N SATG.Data.L_real_pos_norm SATG.Data.N SATG.Data.sqrt_ratio_bounds	177	10	0	0	0
+SATG.Data.div_sub_one_abs_le	SATG.Normalisation		233	0	0	0	0
+SATG.Data.uniformMagnitude_implies_uniformM	SATG.Normalisation	SATG.Data SATG.Data.InRange SATG.Data.L_real_pos_norm SATG.Data.M SATG.Data.M_ratio_identity SATG.Data.N SATG.Data.Q SATG.Data.Q0 SATG.Data.UniformMStatement SATG.Data.UniformMagnitudeStatement SATG.Data.mul_sub_one_abs_le SATG.Data.sqrt_ratio_bounds SATG.Data.sqrt_ratio_error_le_one_div_L	307	31	0	0	0
+SATG.Data.uniformM_implies_uniformMagnitude	SATG.Normalisation	SATG.Data SATG.Data.InRange SATG.Data.L_real_pos_norm SATG.Data.M SATG.Data.M_ratio_identity SATG.Data.N SATG.Data.N_real_pos_norm SATG.Data.Q SATG.Data.Q0 SATG.Data.Q0_pos_norm SATG.Data.UniformMStatement SATG.Data.UniformMagnitudeStatement SATG.Data.div_sub_one_abs_le SATG.Data.p_real_pos_norm SATG.Data.sqrt_ratio_bounds SATG.Data.sqrt_ratio_error_le_one_div_L	311	32	0	0	0
+SATG.Data.uniformMagnitude_iff_uniformM	SATG.Normalisation	SATG.Data.UniformMStatement SATG.Data.UniformMagnitudeStatement SATG.Data.uniformM_implies_uniformMagnitude SATG.Data.uniformMagnitude_implies_uniformM	3	35	0	0	0
+SATG.Data.intervalIndex_bijective	SATG.PaperBridges	SATG.Data SATG.Data.intervalIndex SATG.intervalIndex_bounds	122	3	0	0	0
+SATG.Data.twisted_interval_injective	SATG.PaperBridges	SATG.Data SATG.Data.Character.intervalResidue_injective SATG.Data.factPrime SATG.Data.intervalResidue	24	7	0	0	0
+SATG.Data.expP_intCast	SATG.PaperBridges	SATG.Data SATG.Data.expP SATG.Data.factPrime SATG.Data.neZeroP	31	4	0	0	0
+SATG.Data.defect_common_witness	SATG.PaperBridges	SATG.Data SATG.Data.Character.phaseMin_attained_triple SATG.Data.defect SATG.Data.defect_attained SATG.Data.phaseDistance SATG.Data.phaseMin SATG.Weight	29	31	0	0	0
+SATG.Data.gram_hermitian	SATG.PaperBridges	SATG.Data SATG.Data.LargeSet SATG.Data.gram SATG.Data.intervalResidue	96	6	0	0	0
+SATG.Data.gram_singleton_norm	SATG.PaperBridges	SATG.Data SATG.Data.LargeSet SATG.Data.gram SATG.Data.gram_diagonal SATG.characterDecidableEq	58	12	0	0	0
+SATG.Data.gram_empty_norm	SATG.PaperBridges	SATG.Data SATG.Data.LargeSet SATG.Data.gram SATG.characterDecidableEq	49	7	0	0	0
+SATG.Data.charCoefficient_eq_gaussNormalised	SATG.PaperBridges	SATG.Data SATG.Data.Character.charCoefficient_eq_gaussSum SATG.Data.Character.sum_units_eq_gaussSum SATG.Data.N SATG.Data.N_ne_zero SATG.Data.charCoefficient SATG.Data.expP SATG.Data.factPrime SATG.Data.gaussNormalised SATG.Data.neZeroP	177	11	0	0	0
+SATG.Data.full_zero_consequences	SATG.PaperBridges	SATG.Data SATG.Data.A0 SATG.Data.A0_eq_zero_of_energyFull_eq_zero SATG.Data.N SATG.Data.N_pos SATG.Data.P SATG.Data.bilinear SATG.Data.bilinear_unit_eq_zero_of_energyFull_eq_zero SATG.Data.bilinear_zero SATG.Data.centredDefect SATG.Data.centredDefect_eq_zero_of_energyFull_eq_zero SATG.Data.energyFull SATG.Data.factPrime SATG.Data.offDiagonal SATG.Data.offDiagonal_eq_zero_of_energyFull_eq_zero SATG.Data.second_dual SATG.Weight	134	62	0	0	0
+SATG.Data.leastPairEnergy	SATG.PaperBridges	SATG.Data SATG.Data.N SATG.Data.energyAt SATG.Weight	20	11	0	0	0
+SATG.Data.one_le_leastPairEnergy	SATG.PaperBridges	SATG.Data SATG.Data.N SATG.Data.Q SATG.Data.energyAt SATG.Data.leastPairEnergy SATG.Data.trilinearSum SATG.Data.uncentred_obstruction_of_attained SATG.Weight	32	70	0	0	0
+SATG.Data.leastPairEnergy_not_tendsto_zero	SATG.PaperBridges	SATG.Data SATG.Data.Q SATG.Data.leastPairEnergy SATG.Data.one_le_leastPairEnergy SATG.Data.trilinearSum SATG.Weight	57	71	0	0	0
+SATG.Data.central_moduli_tendsto_one	SATG.PaperBridges	SATG.Data SATG.Data.central_moduli_lower SATG.Data.stability_x_norm_le_one SATG.Data.x SATG.Weight	36	19	0	0	0
+SATG.Data.deficit_bound_at_maximiser	SATG.PaperBridges	SATG.Data SATG.Data.Q SATG.Data.defect SATG.Data.defect_nonneg SATG.Data.trilinearSum SATG.Data.trilinear_ratio_eq_one_of_attained SATG.Weight	48	65	0	0	0
+SATG.Data.eventually_admissible	SATG.PaperBridges	SATG.Data SATG.Data.InRange	210	2	0	0	0
+SATG.Data.admissible_sequence	SATG.PaperBridges	SATG.Data SATG.Data.InRange SATG.Data.eventually_admissible	107	3	0	0	0
+SATG.Data.scaled_sequence_obstruction	SATG.PaperBridges	SATG.Data SATG.Data.Q SATG.Data.Q_attained SATG.Data.defect SATG.Data.eventually_power_lt_inv_log_sq SATG.Data.scaled_maximiser_log_example SATG.Data.tendsto_log_scaled_ratio_along SATG.Data.trilinearSum SATG.Weight	79	78	0	0	0
+SATG.Data.eventually_critical_frozen	SATG.PaperBridges	SATG.Data SATG.Data.CriticalRange SATG.Data.FrozenRange	138	3	0	0	0
+SATG.Data.critical_window_of_cgl	SATG.PaperBridges	SATG.CGLAsymptoticStatement SATG.CGLAsymptoticStatement.toAll SATG.Data SATG.Data.CriticalRange SATG.Data.FrozenRange SATG.Data.M SATG.Data.criticalUpperBound_of_cgl SATG.Data.critical_lower_bound SATG.Data.eventually_critical_frozen	40	166	1	1	0
+SATG.Data.critical_exponent_gap	SATG.PaperBridges		63	0	0	0	0
+SATG.Data.completed_dual_zero_example	SATG.PaperBridges	SATG.Data SATG.Data.A0 SATG.Data.D SATG.Data.D_one SATG.Data.L_ne_zero SATG.Data.N SATG.Data.bilinear SATG.Data.bilinear_zero SATG.Data.dualB SATG.Data.factPrime SATG.Data.spectralPair SATG.UnitDisc SATG.Weight SATG.characterDecidableEq	333	23	0	0	0
+SATG.Data.moment_powers_of_cgl	SATG.PaperBridges	SATG.CGLAsymptoticStatement SATG.CGLAsymptoticStatement.toAll SATG.Data SATG.Data.E SATG.Data.E_le_three_rpow_neg SATG.Data.FrozenRange SATG.Data.InRange SATG.Data.eta SATG.Data.frozenRange_of_inRange_of_beta_le SATG.Data.smallSet SATG.Data.uniformFullThirdMoment_of_cgl SATG.Data.uniformSmallThirdMoment_of_cgl SATG.Data.x SATG.Weight SATG.characterDecidableEq	300	97	1	1	0
+SATG.Data.discarded_power_of_cgl	SATG.PaperBridges	SATG.CGLAsymptoticStatement SATG.CGLAsymptoticStatement.toAll SATG.Data SATG.Data.E_le_three_rpow_neg SATG.Data.FrozenRange SATG.Data.InRange SATG.Data.discardedMajorant SATG.Data.discardedMajorant_le_power SATG.Data.frozenRange_of_inRange_of_beta_le SATG.Data.smallUnion SATG.Data.smallUnion_product_le_discardedMajorant SATG.Data.uniformTruncatedThirdMoment_of_cgl SATG.Data.x SATG.Weight	272	105	1	1	0
+SATG.Data.gram_exponent_calculation	SATG.PaperBridges		82	0	0	0	0
+SATG.Data.paper_main	SATG.PaperBridges	SATG.CGLAsymptoticStatement SATG.CGLAsymptoticStatement.toAll SATG.Data.SequenceStabilityStatement SATG.Data.UniformMStatement SATG.Data.UniformMagnitudeStatement SATG.Data.UniformStabilityStatement SATG.Data.common_character_stability_of_cgl SATG.Data.common_character_stability_uniform_of_cgl SATG.Data.sharp_magnitude_M_of_cgl SATG.Data.sharp_magnitude_of_cgl	18	320	1	1	1
+SATG.Data.sum_Icc_eq_sum_intervalResidue	SATG.PolyaVinogradov	SATG.Data SATG.Data.factPrime SATG.Data.intervalResidue	192	4	0	0	0
+SATG.Data.ratioCharacter	SATG.PolyaVinogradov	SATG.Data	15	1	0	0	0
+SATG.Data.ratioCharacter_ne_one	SATG.PolyaVinogradov	SATG.Data SATG.Data.ratioCharacter	35	2	0	0	0
+SATG.Data.ratioCharacter_apply	SATG.PolyaVinogradov	SATG.Data SATG.Data.intervalResidue SATG.Data.ratioCharacter	50	5	0	0	0
+SATG.Data.norm_sum_ratioCharacter_le	SATG.PolyaVinogradov	Cslib.ForMathlib.NumberTheory.PolyaVinogradov.norm_sum_Icc_le SATG.Data SATG.Data.factPrime SATG.Data.intervalResidue SATG.Data.neZeroP SATG.Data.ratioCharacter SATG.Data.ratioCharacter_apply SATG.Data.ratioCharacter_ne_one SATG.Data.sum_Icc_eq_sum_intervalResidue	74	10	0	0	1
+SATG.Data.third_root_factor	SATG.SmallSetLimits		127	0	0	0	0
+SATG.Data.tendsto_discarded_of_error_bound	SATG.SmallSetLimits	SATG.Data SATG.Data.E SATG.Data.FrozenRange SATG.Data.LargeSet SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.discardedCharacters SATG.Data.discarded_tripleProductSum_le_of_thirdMoment SATG.Data.eta SATG.Data.simultaneousLarge SATG.Data.stability_E_nonneg SATG.Data.third_root_factor SATG.Data.tripleProductSum SATG.Data.x SATG.Weight	304	52	0	0	0
+SATG.Data.smallCoefficients	SATG.SmallSets	SATG.Data SATG.Data.LargeSet SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.x SATG.Weight	21	12	0	0	0
+SATG.Data.simultaneousLarge	SATG.SmallSets	SATG.Data SATG.Data.LargeSet SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.x SATG.Weight	23	12	0	0	0
+SATG.Data.mem_smallCoefficients	SATG.SmallSets	SATG.Data SATG.Data.LargeSet SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.smallCoefficients SATG.Data.x SATG.Weight SATG.characterDecidableEq	57	13	0	0	0
+SATG.Data.mem_simultaneousLarge	SATG.SmallSets	SATG.Data SATG.Data.LargeSet SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.simultaneousLarge SATG.Data.x SATG.Weight SATG.characterDecidableEq	68	13	0	0	0
+SATG.Data.smallCoefficients_subset_nonprincipal	SATG.SmallSets	SATG.Data SATG.Data.LargeSet SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.smallCoefficients SATG.Data.x SATG.Weight	24	13	0	0	0
+SATG.Data.simultaneousLarge_subset_nonprincipal	SATG.SmallSets	SATG.Data SATG.Data.LargeSet SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.simultaneousLarge SATG.Data.x SATG.Weight	27	13	0	0	0
+SATG.Data.discardedCharacters_eq_small_union	SATG.SmallSets	SATG.Data SATG.Data.LargeSet SATG.Data.discardedCharacters SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.simultaneousLarge SATG.Data.smallCoefficients SATG.Data.x SATG.Weight SATG.characterDecidableEq	101	15	0	0	0
+SATG.Data.tripleProductSum_discarded_le	SATG.SmallSets	SATG.Data SATG.Data.LargeSet SATG.Data.discardedCharacters SATG.Data.discardedCharacters_eq_small_union SATG.Data.simultaneousLarge SATG.Data.smallCoefficients SATG.Data.tripleProductSum SATG.Data.x SATG.Finset.sum_union_le_of_nonneg SATG.Weight SATG.characterDecidableEq	129	18	0	0	0
+SATG.Data.truncatedCharacters	SATG.SmallSets	SATG.Data SATG.Data.D SATG.Data.LargeSet SATG.Data.nonprincipalCharacters SATG.Weight	14	10	0	0	0
+SATG.Data.thirdMoment	SATG.SmallSets	SATG.Data SATG.Data.LargeSet SATG.Data.x SATG.Weight	19	9	0	0	0
+SATG.Data.thirdMomentD	SATG.SmallSets	SATG.Data SATG.Data.D SATG.Data.LargeSet SATG.Weight	19	8	0	0	0
+SATG.Data.thirdMomentD_truncatedCharacters	SATG.SmallSets	SATG.Data SATG.Data.D SATG.Data.LargeSet SATG.Data.mem_nonprincipalCharacters SATG.Data.nonprincipalCharacters SATG.Data.thirdMomentD SATG.Data.truncatedCharacters SATG.Data.truncatedSet SATG.Weight SATG.characterDecidableEq	62	14	0	0	0
+SATG.Data.L_cube_mul_neg_eta	SATG.SmallSets	SATG.Data SATG.Data.eta	150	2	0	0	0
+SATG.Data.smallCoefficients_eq_truncatedCharacters	SATG.SmallSets	SATG.Data SATG.Data.D SATG.Data.LargeSet SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.smallCoefficients SATG.Data.truncatedCharacters SATG.Data.x SATG.Weight SATG.characterDecidableEq	184	14	0	0	0
+SATG.Data.thirdMoment_eq_div_cube	SATG.SmallSets	SATG.Data SATG.Data.D SATG.Data.LargeSet SATG.Data.thirdMoment SATG.Data.thirdMomentD SATG.Data.x SATG.Weight	152	11	0	0	0
+SATG.Data.small_thirdMoment_le_of_thirdMoment	SATG.SmallSets	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.E SATG.Data.FrozenRange SATG.Data.L_cube_mul_neg_eta SATG.Data.LargeSet SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.eta SATG.Data.smallCoefficients SATG.Data.smallCoefficients_eq_truncatedCharacters SATG.Data.thirdMoment SATG.Data.thirdMomentD SATG.Data.thirdMomentD_truncatedCharacters SATG.Data.thirdMoment_eq_div_cube SATG.Data.truncatedCharacters SATG.Data.truncatedSet SATG.Weight	234	26	0	0	0
+SATG.Data.truncatedCharacters_at_L	SATG.SmallSets	SATG.Data SATG.Data.Character.D_norm_le SATG.Data.D SATG.Data.LargeSet SATG.Data.nonprincipalCharacters SATG.Data.truncatedCharacters SATG.Weight SATG.characterDecidableEq	56	19	0	0	0
+SATG.Data.full_thirdMoment_le_of_thirdMoment	SATG.SmallSets	SATG.Data SATG.Data.A SATG.Data.D SATG.Data.E SATG.Data.FrozenRange SATG.Data.LargeSet SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.nonprincipalCharacters SATG.Data.thirdMoment SATG.Data.thirdMomentD SATG.Data.thirdMomentD_truncatedCharacters SATG.Data.thirdMoment_eq_div_cube SATG.Data.truncatedCharacters SATG.Data.truncatedCharacters_at_L SATG.Data.truncatedSet SATG.Weight	203	31	0	0	0
+SATG.Data.thirdMoment_mono_of_subset	SATG.SmallSets	SATG.Data SATG.Data.LargeSet SATG.Data.thirdMoment SATG.Data.x SATG.Weight	48	10	0	0	0
+SATG.Data.tripleProductSum_small_le	SATG.SmallSets	SATG.Data SATG.Data.A SATG.Data.E SATG.Data.LargeSet SATG.Data.eta SATG.Data.nonprincipalCharacters SATG.Data.smallCoefficients SATG.Data.smallCoefficients_subset_nonprincipal SATG.Data.thirdMoment SATG.Data.thirdMoment_mono_of_subset SATG.Data.tripleProductSum SATG.Data.x SATG.Weight SATG.sum_three_mul_le	148	22	0	0	0
+SATG.Data.discarded_tripleProductSum_le_of_thirdMoment	SATG.SmallSets	SATG.Data SATG.Data.E SATG.Data.FrozenRange SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.discardedCharacters SATG.Data.eta SATG.Data.full_thirdMoment_le_of_thirdMoment SATG.Data.nonprincipalCharacters SATG.Data.simultaneousLarge SATG.Data.smallCoefficients SATG.Data.small_thirdMoment_le_of_thirdMoment SATG.Data.thirdMoment SATG.Data.tripleProductSum SATG.Data.tripleProductSum_discarded_le SATG.Data.tripleProductSum_small_le SATG.Data.x SATG.Weight	203	49	0	0	0
+SATG.Data.tendsto_discarded_tripleProductSum_of_thirdMoment	SATG.StabilityAssembly	SATG.Data SATG.Data.E SATG.Data.FrozenRange SATG.Data.InRange SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.discardedCharacters SATG.Data.discardedMajorant SATG.Data.discarded_tripleProductSum_le_of_thirdMoment SATG.Data.eta SATG.Data.frozenRange_of_inRange_of_beta_le SATG.Data.simultaneousLarge SATG.Data.tendsto_discardedMajorant_of_subcritical SATG.Data.tripleProductSum SATG.Data.x SATG.Weight	248	64	0	0	0
+SATG.Data.tendsto_defect_of_cgl_and_magnitude	SATG.StabilityAssembly	SATG.CGLAllCasesStatement SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.Q0 SATG.Data.defect SATG.Data.discardedCharacters SATG.Data.gram_margin_one_hundredth SATG.Data.simultaneousLarge SATG.Data.simultaneousLarge_card_subcritical_of_largeValues SATG.Data.simultaneousLarge_subset_nonprincipal SATG.Data.tendsto_defect_of_nearMaximiser_largeSet_card SATG.Data.tendsto_discarded_tripleProductSum_of_thirdMoment SATG.Data.trilinearSum SATG.Data.tripleProductSum SATG.Data.uniformLargeValues_of_cgl SATG.Data.uniformTruncatedThirdMoment_of_cgl SATG.Weight	193	272	1	0	1
+SATG.Data.sequenceStability_of_cgl_and_uniformMagnitude	SATG.StabilityAssembly	SATG.CGLAllCasesStatement SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.SequenceStabilityStatement SATG.Data.UniformMagnitudeStatement SATG.Data.tendsto_Q_div_Q0_of_uniformMagnitude SATG.Data.tendsto_defect_of_cgl_and_magnitude SATG.Data.trilinearSum SATG.Weight	26	276	1	0	1
+SATG.Data.uniformStability_of_cgl_and_uniformMagnitude	SATG.StabilityAssembly	SATG.CGLAllCasesStatement SATG.Data.UniformMagnitudeStatement SATG.Data.UniformStabilityStatement SATG.Data.sequenceStability_of_cgl_and_uniformMagnitude SATG.Data.uniformStability_of_sequenceStability	16	279	1	0	1
+SATG.Data.two_lt_p	SATG.Statements	SATG.Data	76	1	0	0	0
+SATG.Data.factTwoLtP	SATG.Statements	SATG.Data SATG.Data.two_lt_p	7	2	0	0	0
+SATG.Data.exists_nonprincipal_character	SATG.Statements	SATG.Data SATG.Data.factPrime SATG.Data.factTwoLtP SATG.Data.neZeroP	69	5	0	0	0
+SATG.Data.phaseDistance_nonneg	SATG.Statements	SATG.Data SATG.Data.intervalResidue SATG.Data.phaseDistance SATG.UnitDisc SATG.Weight	116	7	0	0	0
+SATG.Data.phaseMin_nonneg	SATG.Statements	SATG.Data SATG.Data.phaseDistance SATG.Data.phaseDistance_nonneg SATG.Data.phaseMin SATG.Weight	34	9	0	0	0
+SATG.Data.defect_nonneg	SATG.Statements	SATG.Data SATG.Data.defect SATG.Data.exists_nonprincipal_character SATG.Data.phaseMin SATG.Data.phaseMin_nonneg SATG.Weight	47	15	0	0	0
+SATG.Data.InRange	SATG.Statements	SATG.Data	9	1	0	0	0
+SATG.Data.UniformMagnitudeStatement	SATG.Statements	SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.Q0	23	14	0	0	0
+SATG.Data.UniformMStatement	SATG.Statements	SATG.Data SATG.Data.InRange SATG.Data.M	37	13	0	0	0
+SATG.Data.UniformStabilityStatement	SATG.Statements	SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.defect SATG.Data.trilinearSum SATG.Weight	24	15	0	0	0
+SATG.Data.SequenceStabilityStatement	SATG.Statements	SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.defect SATG.Data.trilinearSum SATG.Weight	21	15	0	0	0
+SATG.Data.uniformStability_implies_sequenceStability	SATG.Statements	SATG.Data SATG.Data.InRange SATG.Data.Q SATG.Data.SequenceStabilityStatement SATG.Data.UniformStabilityStatement SATG.Data.defect SATG.Data.defect_nonneg SATG.Data.trilinearSum SATG.Weight	171	23	0	0	0
+SATG.Data.frozenRange_of_subcritical_margin	SATG.Subcritical	SATG.Data SATG.Data.FrozenRange	188	2	0	0	0
+SATG.Data.error_first_subcritical	SATG.Subcritical	SATG.Data	183	1	0	0	0
+SATG.Data.error_second_subcritical	SATG.Subcritical	SATG.Data	183	1	0	0	0
+SATG.Data.error_third_subcritical	SATG.Subcritical	SATG.Data	168	1	0	0	0
+SATG.Data.errorTerms_le_subcritical	SATG.Subcritical	SATG.Data SATG.Data.errorTerms SATG.Data.error_first_subcritical SATG.Data.error_second_subcritical SATG.Data.error_third_subcritical	39	5	0	0	0
+SATG.Data.subcriticalMargin	SATG.Subcritical		24	0	0	0	0
+SATG.Data.subcriticalMargin_pos	SATG.Subcritical	SATG.Data.subcriticalMargin	67	1	0	0	0
+SATG.Data.E_le_three_margin	SATG.Subcritical	SATG.Data SATG.Data.E SATG.Data.E_le_errorTerms SATG.Data.errorTerms SATG.Data.errorTerms_le_subcritical SATG.Data.error_first_subcritical SATG.Data.error_second_subcritical SATG.Data.error_third_subcritical SATG.Data.subcriticalMargin	195	14	0	0	0
+SATG.Data.tendsto_discarded_subcritical	SATG.Subcritical	SATG.Data SATG.Data.E_le_three_margin SATG.Data.UniformTruncatedThirdMomentStatement SATG.Data.discardedCharacters SATG.Data.frozenRange_of_subcritical_margin SATG.Data.simultaneousLarge SATG.Data.subcriticalMargin SATG.Data.subcriticalMargin_pos SATG.Data.tendsto_discarded_of_error_bound SATG.Data.tripleProductSum SATG.Weight	46	67	0	0	0
+SATG.Data.spectralTripleSumD	SATG.TrilinearBounds	SATG.Data SATG.Data.D SATG.Weight SATG.characterDecidableEq	34	8	0	0	0
+SATG.Data.spectralTripleSum	SATG.TrilinearBounds	SATG.Data SATG.Data.x SATG.Weight SATG.characterDecidableEq	34	9	0	0	0
+SATG.Data.nonprincipalLargeSet	SATG.TrilinearBounds	SATG.Data SATG.Data.LargeSet SATG.characterDecidableEq	24	3	0	0	0
+SATG.Data.spectralTripleSum_eq_tripleProductSum	SATG.TrilinearBounds	SATG.Data SATG.Data.LargeSet SATG.Data.nonprincipalLargeSet SATG.Data.spectralTripleSum SATG.Data.tripleProductSum SATG.Data.x SATG.Weight SATG.characterDecidableEq	58	13	0	0	0
+SATG.Data.discardedLargeSet	SATG.TrilinearBounds	SATG.Data SATG.Data.LargeSet SATG.Data.nonprincipalLargeSet SATG.characterDecidableEq	9	4	0	0	0
+SATG.Data.discardedLargeSet_nonprincipal	SATG.TrilinearBounds	SATG.Data SATG.Data.LargeSet SATG.Data.discardedLargeSet SATG.characterDecidableEq	33	5	0	0	0
+SATG.Data.tripleProductSum_nonprincipal_split	SATG.TrilinearBounds	SATG.Data SATG.Data.LargeSet SATG.Data.discardedLargeSet SATG.Data.nonprincipalLargeSet SATG.Data.tripleProductSum SATG.Data.x SATG.Weight SATG.characterDecidableEq	23	13	0	0	0
+SATG.Data.trilinear_eq_principal_add_nonprincipal	SATG.TrilinearBounds	SATG.Data SATG.Data.Character.charCoefficient_principal SATG.Data.Character.trilinear_character_expansion SATG.Data.D SATG.Data.N SATG.Data.charCoefficient SATG.Data.trilinearSum SATG.Weight SATG.characterDecidableEq	130	40	0	0	0
+SATG.Data.norm_principal_le	SATG.TrilinearBounds	SATG.Data SATG.Data.Character.D_norm_le SATG.Data.D SATG.Data.N SATG.Data.N_real_pos_norm SATG.Weight	143	19	0	0	0
+SATG.Data.norm_nonprincipal_le	SATG.TrilinearBounds	SATG.Data SATG.Data.Character.norm_charCoefficient_of_ne_one SATG.Data.D SATG.Data.N SATG.Data.charCoefficient SATG.Data.spectralTripleSumD SATG.Weight SATG.characterDecidableEq	143	18	0	0	0
+SATG.Data.norm_trilinear_le_principal_add_nonprincipal	SATG.TrilinearBounds	SATG.Data SATG.Data.D SATG.Data.N SATG.Data.charCoefficient SATG.Data.norm_nonprincipal_le SATG.Data.norm_principal_le SATG.Data.spectralTripleSumD SATG.Data.trilinearSum SATG.Data.trilinear_eq_principal_add_nonprincipal SATG.Weight SATG.characterDecidableEq	80	53	0	0	0
+SATG.Data.spectralTripleSumD_eq	SATG.TrilinearBounds	SATG.Data SATG.Data.D SATG.Data.L_real_pos_norm SATG.Data.spectralTripleSum SATG.Data.spectralTripleSumD SATG.Data.x SATG.Weight SATG.characterDecidableEq	150	12	0	0	0
+SATG.Data.norm_trilinear_le_principal_add_spectral	SATG.TrilinearBounds	SATG.Data SATG.Data.N SATG.Data.norm_trilinear_le_principal_add_nonprincipal SATG.Data.spectralTripleSum SATG.Data.spectralTripleSumD SATG.Data.spectralTripleSumD_eq SATG.Data.trilinearSum SATG.Weight	32	58	0	0	0
+SATG.Data.principal_div_Q0	SATG.TrilinearBounds	SATG.Data SATG.Data.L_real_pos_norm SATG.Data.N SATG.Data.N_real_pos_norm SATG.Data.Q0	124	7	0	0	0
+SATG.Data.nonprincipal_div_Q0	SATG.TrilinearBounds	SATG.Data SATG.Data.L_real_pos_norm SATG.Data.N SATG.Data.N_real_pos_norm SATG.Data.Q0 SATG.Data.spectralTripleSum SATG.Weight	158	16	0	0	0
+SATG.Data.norm_trilinear_div_Q0_le	SATG.TrilinearBounds	SATG.Data SATG.Data.N SATG.Data.Q0 SATG.Data.Q0_pos_norm SATG.Data.nonprincipal_div_Q0 SATG.Data.norm_trilinear_le_principal_add_spectral SATG.Data.principal_div_Q0 SATG.Data.spectralTripleSum SATG.Data.trilinearSum SATG.Weight	57	63	0	0	0
+SATG.Data.norm_trilinear_div_Q0_le_retained	SATG.TrilinearBounds	SATG.Data SATG.Data.LargeSet SATG.Data.N SATG.Data.Q0 SATG.Data.discardedLargeSet SATG.Data.nonprincipalLargeSet SATG.Data.norm_trilinear_div_Q0_le SATG.Data.spectralTripleSum SATG.Data.spectralTripleSum_eq_tripleProductSum SATG.Data.trilinearSum SATG.Data.tripleProductSum SATG.Data.tripleProductSum_nonprincipal_split SATG.Weight	34	70	0	0	0
+Cslib.ForMathlib.NumberTheory.PolyaVinogradov.norm_sum_Icc_le	CslibFrontier.Foundations.NumberTheory.PolyaVinogradov		1031	0	0	0	1

@@ -1,0 +1,14 @@
+# Pinned sources and mathematical dependencies
+
+SATG 02-A1 · KIMI K3.1 Pro, GEMINI 4 Neon, GPT Astra 6.3 and Igniz · 23 December 2026
+
+## Build inputs
+
+* [Lean 4.37.0](https://github.com/leanprover/lean4/releases/tag/v4.37.0), commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, with its bundled Lake and LeanChecker. The local build used the official Darwin arm64 tarball. Its SHA-256 is c2873ef9f2c3432ce57ae33a5a177cc5bb3a1e7d566c154ba3af5b85f0c68676. Other architectures should use their native 4.37.0 distribution.
+* [Mathlib](https://github.com/leanprover-community/mathlib4/tree/6766d27c57404d1449a7a0d5e1da2e2ed0dace05) is the sole direct Git dependency. The Lake manifest fixes eight inherited dependencies. The 9,225 module archive names, sizes and digests used locally are in [mathlib-cache.tsv](mathlib-cache.tsv). Their URL prefix is `https://cache.mathlib.org/mathlib4-master/f/`. Standard cache objects accelerate compilation. A build from pinned sources can also regenerate them.
+* Four files under [Cslib](Cslib/) form the entire local closure of Cslib.Init at [3567d6a501955e1d676f5b5a5723dbbded4c75fe](https://github.com/leanprover/cslib/tree/3567d6a501955e1d676f5b5a5723dbbded4c75fe). These files are unmodified and covered by the [Apache 2.0 licence](Cslib/LICENSE). The upstream full workspace asks for Mathlib d9b52be35d67acc443d5524b8c8766ce6c777716. This project compiles only that verified closure against A1's specified Mathlib. No compiled library from the second revision is used. The [file inventory](../SHA256SUMS) identifies the distributed bytes.
+* The five [CSLib Frontier](CslibFrontier/) sources are from [3d94854f2eb15385c6d24ca9e00f36be3abea1c5](https://github.com/cslib-community/cslib-frontier/tree/3d94854f2eb15385c6d24ca9e00f36be3abea1c5). See [licence](CslibFrontier/LICENSE) and [upstream notices](CslibFrontier/NOTICE). The compatibility [patch](CslibFrontier/LinarithCast.compat.diff) adapts the tactic to TaggedProof and preserves origin tags. The file inventory includes all five modules and the patch. The bound is `Cslib.ForMathlib.NumberTheory.PolyaVinogradov.norm_sum_Icc_le`. No independent hypothesis asserting this estimate survives in the main declarations.
+
+## Mathematical boundary
+
+The [CGL estimate](https://arxiv.org/pdf/2507.08296v2) enters through a proposition with a loss-dependent threshold and constant. The paper proves its bounded extension, uses the estimate at time zero and deduces the large-set, moment, uniform upper, magnitude and stability conclusions. No proof of the general CGL estimate is packaged. A theorem parameter appears in the type even when the axiom audit reports only the standard foundations. See [the proof map](README.md) and the references in the [paper](../trilinear_resonances.pdf). No GRH hypothesis is used.

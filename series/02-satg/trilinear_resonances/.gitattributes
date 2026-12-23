@@ -1,0 +1,8 @@
+# Keep the checksummed inputs byte-stable on checkout.
+* text=auto eol=lf
+*.pdf binary
+*.gif binary
+*.png binary
+*.zip binary
+# Preserve whitespace in the vendored tactic patch.
+*.diff -text whitespace=-blank-at-eol

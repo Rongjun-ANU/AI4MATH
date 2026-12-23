@@ -1,0 +1,62 @@
+AI4MATH
+© 2026 Igniz · AI4MATH
+
+Igniz licenses the original material in this repository under the terms
+below, to the extent that Igniz holds the relevant rights. The same terms
+apply to copies of these materials in the downloadable ZIP archives.
+
+Software and formal proofs — MIT
+
+The MIT License covers the original source code, including Lean
+formalizations, C++ programs, Python verifiers, build and audit scripts,
+and the software that runs the website and interactive guides.
+
+See LICENSES/MIT.txt for the full license.
+
+Papers and educational materials — CC BY 4.0
+
+The Creative Commons Attribution 4.0 International License covers the
+original papers (including LaTeX sources, PDFs and Markdown editions),
+translations, explanatory text, mathematical illustrations and animations.
+It also covers original data compilations where applicable rights exist.
+
+When sharing these materials, please credit the contributors listed in the
+relevant work, identify AI4MATH as the source, link to the work and the
+license, and indicate any changes. The license governs attribution.
+
+See LICENSES/CC-BY-4.0.txt for the full license or visit
+https://creativecommons.org/licenses/by/4.0/
+
+Mixed files and exceptions
+
+In an interactive guide, the program code is under MIT and the text,
+figures and animations are under CC BY 4.0. Each license applies to the
+corresponding parts of the file.
+
+Third-party materials retain their own licenses and notices. This includes
+the Apache 2.0 materials in the hatcher-at/ and openai-math/ directories
+under series/01-cubic-graphs/homological_snark/lean/vendor/. It also
+includes Cslib and CslibFrontier in the Series 02 A1 Lean sources.
+Their Apache 2.0 licence files, upstream notices and compatibility
+patch accompany the sources.
+
+The AI4MATH name and logo (assets/ai4math.svg) are excluded from these
+license grants. No trademark rights are granted.
+
+
+使用许可
+
+在 Igniz 享有相关权利的范围内，以下许可适用于本仓库及下载压缩包中的原创内容。
+
+原创代码及 Lean 形式化证明采用 MIT 许可证。论文及其 LaTeX 源文件、译文、
+导读文字、数学插图与动画采用知识共享署名 4.0 国际许可协议（CC BY 4.0）。
+该协议也适用于受相关权利保护的原创数据汇编。交互导读中的程序代码采用 MIT，
+文字、插图与动画采用 CC BY 4.0。
+
+分享论文或教学材料时，请按原作署名注明贡献者，标明来源为 AI4MATH，
+附上原作与许可协议的链接，并说明所作的修改。具体署名要求以许可协议为准。
+
+第三方材料保留各自的许可及声明。系列 02 的 A1 论文所附 Cslib 和
+CslibFrontier 源码保留 Apache 2.0 许可、相关声明及兼容性补丁。
+上述许可不涵盖 AI4MATH 名称与标志，
+也不授予任何商标权。

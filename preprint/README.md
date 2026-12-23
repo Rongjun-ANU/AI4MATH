@@ -18,3 +18,9 @@ Each PDF uses its paper’s BibTeX key as the filename. For guides, source files
 | [01-C1](https://rongjun-anu.github.io/AI4MATH/preprint/AI4MATH-01-C1.pdf) | Homological Sum-Free Obstructions to Tait Colorings of Snarks on Surfaces<br>曲面上斯纳克图泰特着色的同调无和障碍 |
 | [01-C2](https://rongjun-anu.github.io/AI4MATH/preprint/AI4MATH-01-C2.pdf) | Bounded and Unbounded Homological Sum-Free Obstructions on Snarks: Four-Pole Saturation, Exact Blanuša Plateaux, Goldberg Linear Divergence, and Orthogonality with Oddness and Resistance<br>斯纳克图上有界与无界的同调无和障碍：四极片段的饱和性、Blanuša 图族的精确秩平台值、Goldberg 图族的线性增长及与奇度、抵抗度的正交性 |
 | [01-C3](https://rongjun-anu.github.io/AI4MATH/preprint/AI4MATH-01-C3.pdf) | Equivariant SL(3) Foam Homology of Planar and Surface-Embedded Cubic Webs<br>平面及曲面嵌入三价网的等变 SL(3) 泡沫同调 |
+
+## Series 02 · Supercritical Arithmetic Tensor Geometry
+
+| PDF | Title · 题名 |
+| --- | --- |
+| [02-A1](https://rongjun-anu.github.io/AI4MATH/preprint/AI4MATH-02-A1.pdf) | Sharp magnitude and common-character stability for weighted trilinear exponential sums on intervals<br>区间上加权三线性指数和的精确渐近式与共同特征标稳定性 |
