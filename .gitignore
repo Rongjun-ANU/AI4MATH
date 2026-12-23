@@ -3,7 +3,7 @@
 # Local files and build caches
 AGENTS.md
 .local-history/
-/series/02-satg/trilinear_resonances/.referee/
+.referee/
 .lake/
 __pycache__/
 *.py[co]
